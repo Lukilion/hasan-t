@@ -115,7 +115,7 @@ export function HeroSection() {
         </div>
 
         {/* Right Column: Interactive 3D Rotating Cube */}
-        <div className="hidden md:flex items-center justify-center">
+        <div className="flex items-center justify-center pt-4 md:pt-0">
           <HeroCube />
         </div>
       </div>
