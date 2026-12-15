@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
+  themeColor: "#0E0F12",
   width: "device-width",
   initialScale: 1,
 };
@@ -41,6 +41,11 @@ export default function RootLayout({
           rel="preconnect"
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          crossOrigin="anonymous"
+          href="https://brand.reliablzz.com/v1/brand.css"
         />
         <link
           rel="stylesheet"
