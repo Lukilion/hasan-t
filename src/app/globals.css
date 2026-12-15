@@ -8,6 +8,10 @@
 }
 
 :root {
+  --font-cinzel-decorative: "Cinzel Decorative", Georgia, serif;
+  --font-montserrat: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-roboto: "Roboto", system-ui, -apple-system, sans-serif;
+  --font-poiret-one: "Poiret One", sans-serif;
   --bg-obsidian: #050505;
   --bg-deep: #06060c;
   --accent-gold: #ffa012;
