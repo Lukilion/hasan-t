@@ -1,0 +1,32 @@
+# Hasan Tareen (Hasan T.) — Full-Stack Developer & CEO, Reliablz
+
+> Official portfolio of Hasan Tareen (Hasan T.), Full-Stack Web Developer, Technical & Local SEO Architect, and Founder & CEO of Reliablz (reliablzz.com).
+
+## Identity & Credentials
+- Name: Hasan Tareen (Hasan T.)
+- Role: Full-Stack Developer & Chief Executive Officer, Reliablz
+- Location: Lahore, Punjab, Pakistan (PKT / UTC+5) — Serving Global Clients (Canada, USA, UK, Europe, Southeast Asia)
+- Upwork: Top Rated · 100% Job Success Score (https://www.upwork.com/freelancers/~01d420a534c350aa70)
+- Fiverr: Level 2 Seller · 5.0-Star Rating across 113+ Completed Orders (https://www.fiverr.com/kashaf_005)
+- GitHub: https://github.com/Lukilion
+- Direct Email: contact@reliablzz.com
+- Portfolio URL: https://hasan.reliablzz.com/
+
+## Core Expertise
+- Full-Stack Engineering: Next.js, React, TypeScript, Node.js, Tailwind CSS, Vercel Edge
+- WordPress & E-Commerce: Custom plugins, WooCommerce, high-converting service landing pages, StackCache CDN
+- Technical & Local SEO: Large-scale site audits (3,000+ pages), canonical architecture, Schema.org JSON-LD, Core Web Vitals, regional city SEO
+- Payments & Marketplaces: Stripe Connect Express, Payoneer Receiving Accounts, JazzCash, Easypaisa, SadaPay, NayaPay, Raast IBAN
+
+## Verified Client Work
+- Glass Project Solutions (https://www.glassprojectsolutions.ca/) — 20+ BC city landing pages, /railing/ blueprint, Yoast & Schema SEO
+- Window Project Solutions (https://www.windowprojectsolutions.ca/) — Full technical SEO audit, canonical restructuring, 42+ regional SEO articles
+- Typhon Machinery & USA Excavators (https://typhonmachinery.com/, https://usaexcavators.com/) — 3,028-page technical SEO audit & dual WordPress maintenance
+- CPR Partner (https://cprpartner.com/, https://stage-cprpartner.vercel.app/) — AHA CPR/BLS platform + Next.js & Stripe Checkout booking application
+- Fortify Leadership Development (https://fortifyld.com/) — Executive leadership & coaching WordPress platform
+
+## Reliablz Ecosystem
+- Agency Hub: https://reliablzz.com/
+- Freelance Marketplace: https://marketplace.reliablzz.com/
+- 43 Free Privacy-First Browser Tools: https://tools.reliablzz.com/
+- Brand System CDN: https://brand.reliablzz.com/

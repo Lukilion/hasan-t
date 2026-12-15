@@ -6,6 +6,7 @@ import { AchievementsBento } from "@/components/AchievementsBento";
 import { ExperienceTimeline } from "@/components/ExperienceTimeline";
 import { SkillsSection } from "@/components/SkillsSection";
 import { LeadershipCard } from "@/components/LeadershipCard";
+import { FaqSection } from "@/components/FaqSection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 import {
@@ -21,7 +22,7 @@ import {
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen w-full flex flex-col items-center">
+    <div id="top" className="min-h-screen w-full flex flex-col items-center">
       <Navbar />
       <main className="w-full flex flex-col items-center gap-8 sm:gap-16">
         <HeroSection />
@@ -38,6 +39,7 @@ export default function HomePage() {
           tools={TOOLS_SKILLS}
         />
         <LeadershipCard />
+        <FaqSection />
         <ContactSection />
       </main>
       <Footer />

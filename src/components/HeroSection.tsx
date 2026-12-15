@@ -66,23 +66,24 @@ export function HeroSection() {
           </h2>
 
           <p className="text-gray-300 leading-relaxed text-base sm:text-lg max-w-xl">
-            I architect high-performance{" "}
+            I&apos;m <b className="text-white font-semibold">Hasan Tareen</b> —
+            architecting high-performance{" "}
             <b className="text-white font-semibold">full-stack web applications</b>,{" "}
             <b className="text-white font-semibold">conversion-engineered WordPress &amp; Next.js platforms</b>, and{" "}
-            <b className="text-white font-semibold">technical SEO systems</b> for
-            global founders and businesses across Canada, the US, Europe, and
-            Southeast Asia. As Founder &amp; CEO of{" "}
+            <b className="text-white font-semibold">technical &amp; local SEO systems</b>{" "}
+            from Lahore, Pakistan for global founders across Canada, the US, UK,
+            Europe, and Southeast Asia. As Founder &amp; CEO of{" "}
             <a
               href="https://reliablzz.com"
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer me"
               className="text-[#FFA012] underline decoration-[#FFA012]/40 underline-offset-4 hover:text-[#FFD012]"
             >
               Reliablz
             </a>
             , I turn complex ideas into fast, reliable digital products with{" "}
             <b className="text-white font-semibold">100% Job Success</b> and{" "}
-            <b className="text-white font-semibold">110+ completed client deliveries</b>.
+            <b className="text-white font-semibold">113+ completed client deliveries</b>.
           </p>
 
           {/* Rotating 3D Flip Skill Pill */}
@@ -99,6 +100,8 @@ export function HeroSection() {
               <img
                 src={currentPill.icon}
                 alt=""
+                width={20}
+                height={20}
                 className="w-5 h-5 shrink-0"
               />
               <span

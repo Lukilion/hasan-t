@@ -10,6 +10,7 @@ const QUICK_LINKS = [
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
   { id: "leadership", label: "Venture" },
+  { id: "faq", label: "FAQ" },
 ];
 
 const FOOTER_SOCIALS = [
@@ -36,12 +37,15 @@ const FOOTER_SOCIALS = [
 ];
 
 export function Footer() {
-  const scrollTo = (id: string) => {
+  const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    e.preventDefault();
     if (id === "top") {
       window.scrollTo({ top: 0, behavior: "smooth" });
+      window.history.replaceState(null, "", "#top");
       return;
     }
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    window.history.replaceState(null, "", `#${id}`);
   };
 
   return (
@@ -57,7 +61,11 @@ export function Footer() {
               <div className="footer-logo-ring rounded-full w-16 h-16 shrink-0">
                 <img
                   src="/images/hasan.jpg"
-                  alt="Hasan T."
+                  alt="Hasan Tareen (Hasan T.) portrait"
+                  width={64}
+                  height={64}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full rounded-full object-cover"
                 />
               </div>
@@ -72,8 +80,9 @@ export function Footer() {
               </div>
             </div>
             <p className="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-sm">
-              Architecting reliable web platforms, e-commerce ecosystems, and
-              SEO-driven growth systems for businesses worldwide.
+              Hasan Tareen (Hasan T.) — Architecting reliable web platforms,
+              e-commerce ecosystems, and SEO-driven growth systems from Lahore,
+              Pakistan for businesses worldwide.
             </p>
             <p className="text-xs font-mono tracking-widest text-[#FFA012]">
               Build . Scale . Lead ;
@@ -88,13 +97,13 @@ export function Footer() {
             <ul className="grid grid-cols-2 gap-y-2 gap-x-4 text-sm text-gray-400">
               {QUICK_LINKS.map((link) => (
                 <li key={link.id}>
-                  <button
-                    type="button"
-                    onClick={() => scrollTo(link.id)}
+                  <a
+                    href={`#${link.id}`}
+                    onClick={(e) => scrollTo(e, link.id)}
                     className="hover:text-[#FFA012] transition cursor-pointer"
                   >
                     {link.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -114,12 +123,20 @@ export function Footer() {
                   rel={
                     s.href.startsWith("mailto:")
                       ? undefined
-                      : "noopener noreferrer"
+                      : "noopener noreferrer me"
                   }
                   aria-label={s.label}
                   className="w-11 h-11 rounded-xl border border-white/12 bg-white/[0.04] flex items-center justify-center hover:border-[#FFA012]/60 hover:bg-[#FFA012]/10 transition"
                 >
-                  <img src={s.icon} alt={s.label} className="w-5 h-5" />
+                  <img
+                    src={s.icon}
+                    alt={s.label}
+                    width={20}
+                    height={20}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-5 h-5"
+                  />
                 </a>
               ))}
             </div>
@@ -127,7 +144,7 @@ export function Footer() {
               <a
                 href="https://reliablzz.com"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer me"
                 className="hover:text-[#FFA012] transition"
               >
                 reliablzz.com
@@ -150,14 +167,23 @@ export function Footer() {
               >
                 tools.reliablzz.com
               </a>
+              <span>·</span>
+              <a
+                href="https://brand.reliablzz.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#FFA012] transition"
+              >
+                brand.reliablzz.com
+              </a>
             </div>
           </div>
         </div>
 
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
           <span>
-            Copyright &copy; {new Date().getFullYear()} Hasan T. All rights
-            reserved.
+            Copyright &copy; {new Date().getFullYear()} Hasan Tareen (Hasan T.).
+            Lahore, Pakistan · All rights reserved.
           </span>
           <span>
             Created by{" "}

@@ -214,13 +214,13 @@ export const FEATURED_PROJECTS: PortfolioProject[] = [
     duration: "Full Website Delivery",
     liveUrl: "https://fortifyld.com/",
     liveDomain: "fortifyld.com",
-    iconUrl: FAV("fortifyld.com"),
+    iconUrl: SI("wordpress", "EC4899"),
     rating: "5.0",
     resources: [
       {
         label: "Fortify Leadership Dev",
         href: "https://fortifyld.com/",
-        icon: FAV("fortifyld.com"),
+        icon: SI("wordpress", "EC4899"),
       },
     ],
     technologies: [

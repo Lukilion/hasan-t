@@ -176,7 +176,7 @@ function OrbitSphereCanvas() {
           key={node.title}
           href={node.href}
           target={node.href.startsWith("mailto:") ? undefined : "_blank"}
-          rel={node.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+          rel={node.href.startsWith("mailto:") ? undefined : "noopener noreferrer me"}
           title={node.title}
           className={`sc-badge absolute ${node.pos} z-20 w-11 h-11 rounded-xl flex items-center justify-center transition-transform hover:scale-110`}
           style={{
@@ -184,7 +184,15 @@ function OrbitSphereCanvas() {
             border: `1px solid ${node.accent}55`,
           }}
         >
-          <img src={node.icon} alt={node.title} className="w-5 h-5" />
+          <img
+            src={node.icon}
+            alt={node.title}
+            width={20}
+            height={20}
+            loading="lazy"
+            decoding="async"
+            className="w-5 h-5"
+          />
         </a>
       ))}
 
@@ -219,7 +227,7 @@ export function ContactSection() {
                 rel={
                   card.href.startsWith("mailto:")
                     ? undefined
-                    : "noopener noreferrer"
+                    : "noopener noreferrer me"
                 }
                 className="group relative flex items-center justify-between gap-4 rounded-2xl px-5 py-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5"
                 style={{
@@ -243,7 +251,15 @@ export function ContactSection() {
                       border: `1px solid ${card.accent}45`,
                     }}
                   >
-                    <img src={card.icon} alt="" className="w-5 h-5" />
+                    <img
+                      src={card.icon}
+                      alt=""
+                      width={20}
+                      height={20}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-5 h-5"
+                    />
                   </div>
                   <div className="min-w-0">
                     <div className="text-sm sm:text-base font-bold text-white group-hover:text-[#FFD012] transition">
@@ -264,8 +280,8 @@ export function ContactSection() {
             {/* Green Availability Status Pill */}
             <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#22c55e]/10 border border-[#22c55e]/30 text-xs sm:text-sm font-medium text-emerald-200">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#4ade80] animate-pulse shrink-0" />
-              Available for work — full-stack builds, freelance &amp; agency
-              partnerships
+              Available for work — Lahore, Pakistan (PKT) · Serving clients
+              worldwide
             </div>
 
             {/* Split Action Bar (matching Resume Split Bar) */}

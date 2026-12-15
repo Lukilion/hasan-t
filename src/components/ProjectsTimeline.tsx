@@ -21,7 +21,6 @@ interface ProjectsTimelineProps {
 
 export function ProjectsTimeline({ projects }: ProjectsTimelineProps) {
   const [showAll, setShowAll] = useState(false);
-  const visible = showAll ? projects : projects.slice(0, 6);
 
   return (
     <section
@@ -43,12 +42,17 @@ export function ProjectsTimeline({ projects }: ProjectsTimelineProps) {
           </div>
 
           <div className="flex flex-col gap-10 md:gap-14">
-            {visible.map((project, index) => {
+            {projects.map((project, index) => {
               const isLeft = index % 2 === 0;
+              const isCollapsed = !showAll && index >= 6;
               return (
                 <div
                   key={project.id}
-                  className="relative grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-center"
+                  className={
+                    isCollapsed
+                      ? "hidden"
+                      : "relative grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-center"
+                  }
                 >
                   {/* Timeline Node Dot (Desktop) */}
                   <div
@@ -107,6 +111,10 @@ export function ProjectsTimeline({ projects }: ProjectsTimelineProps) {
                               <img
                                 src={project.iconUrl}
                                 alt={`${project.title} icon`}
+                                width={28}
+                                height={28}
+                                loading="lazy"
+                                decoding="async"
                                 className="w-7 h-7 object-contain rounded"
                               />
                             ) : (
@@ -269,6 +277,10 @@ export function ProjectsTimeline({ projects }: ProjectsTimelineProps) {
                                 <img
                                   src={res.icon}
                                   alt=""
+                                  width={14}
+                                  height={14}
+                                  loading="lazy"
+                                  decoding="async"
                                   className="w-3.5 h-3.5 shrink-0"
                                 />
                                 {res.label}
@@ -297,6 +309,10 @@ export function ProjectsTimeline({ projects }: ProjectsTimelineProps) {
                               <img
                                 src={tech.icon}
                                 alt=""
+                                width={14}
+                                height={14}
+                                loading="lazy"
+                                decoding="async"
                                 className="w-3.5 h-3.5 shrink-0"
                               />
                               {tech.name}

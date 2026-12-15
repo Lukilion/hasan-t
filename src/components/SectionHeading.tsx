@@ -1,15 +1,16 @@
 import React from "react";
 
 interface SectionHeadingProps {
+  id?: string;
   highlight: string;
   rest: string;
   subtitle?: string;
 }
 
-export function SectionHeading({ highlight, rest, subtitle }: SectionHeadingProps) {
+export function SectionHeading({ id, highlight, rest, subtitle }: SectionHeadingProps) {
   return (
     <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
-      <h2 className="section-title text-3xl sm:text-4xl md:text-5xl font-black tracking-wider uppercase">
+      <h2 id={id} className="section-title text-3xl sm:text-4xl md:text-5xl font-black tracking-wider uppercase">
         <span className="section-highlight">{highlight}</span>{" "}
         <span className="text-white">{rest}</span>
       </h2>
