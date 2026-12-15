@@ -47,15 +47,7 @@ export function LeadershipCard() {
 
         <div
           ref={ref}
-          className="relative rounded-3xl overflow-hidden p-7 sm:p-10"
-          style={{
-            background: "rgba(10, 10, 16, 0.84)",
-            backdropFilter: "blur(28px) saturate(160%)",
-            WebkitBackdropFilter: "blur(28px) saturate(160%)",
-            border: "1px solid rgba(255, 160, 18, 0.28)",
-            boxShadow:
-              "0 24px 60px rgba(0,0,0,0.6), 0 0 40px rgba(255,160,18,0.12)",
-          }}
+          className="portfolio-card relative rounded-3xl overflow-hidden p-5 sm:p-8 lg:p-10 border border-[#E4E5E7] dark:border-[#FFA012]/28"
         >
           <div
             className="absolute top-0 inset-x-0 h-[2px]"
@@ -67,54 +59,54 @@ export function LeadershipCard() {
           />
           <div className="card-grain pointer-events-none absolute inset-0" />
 
-          <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 items-center">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
             {/* Left Column: Venture Details */}
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2.5">
                 <img
                   src="/images/reliablz-logo.png"
                   alt="Reliablz logo"
-                  className="w-9 h-9 rounded-full border border-[#FFA012]/40 object-contain bg-black/50 p-1"
+                  className="w-9 h-9 rounded-full border border-[#C87200]/35 dark:border-[#FFA012]/40 object-contain bg-[#F7F7F7] dark:bg-black/50 p-1 shrink-0"
                 />
-                <span className="text-xs font-bold uppercase tracking-[0.26em] text-[#FFA012]">
+                <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] sm:tracking-[0.26em] text-[#B45309] dark:text-[#FFA012]">
                   Founder &amp; Chief Executive Officer
                 </span>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+              <h3 className="text-xl sm:text-3xl font-extrabold text-[#222325] dark:text-white leading-tight">
                 Reliablz — Digital Transformation Studio &amp; Ecosystem
               </h3>
 
-              <p className="text-sm italic text-gray-400 leading-relaxed">
+              <p className="text-sm italic text-[#74767E] dark:text-gray-400 leading-relaxed">
                 &ldquo;Bringing Visions to Life!&rdquo; — Full-Stack Web
                 Engineering, Technical SEO, Custom Marketplaces, and
                 Privacy-First Browser Utilities.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 text-xs text-gray-300 pt-1">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-[#52545B] dark:text-gray-300 pt-1">
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#FFA012]" />
+                  <MapPin className="w-3.5 h-3.5 text-[#B45309] dark:text-[#FFA012] shrink-0" />
                   Lahore, Pakistan · Serving Global Clients
                 </span>
               </div>
 
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#FFA012]/35 bg-[#FFA012]/10 text-xs font-semibold text-[#FFD012]">
-                <Calendar className="w-3.5 h-3.5" />
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#C87200]/35 dark:border-[#FFA012]/35 bg-[#FFA012]/10 text-xs font-semibold text-[#9A4E00] dark:text-[#FFD012]">
+                <Calendar className="w-3.5 h-3.5 shrink-0" />
                 2024 – Present · Active Ecosystem
               </div>
             </div>
 
             {/* Right Column: Animated Circular Metric Ring + Ecosystem Links */}
-            <div className="md:border-l md:border-[#FFA012]/20 md:pl-10 space-y-6">
-              <div className="flex items-center gap-6">
-                <div className="relative w-32 h-32 shrink-0 flex items-center justify-center">
+            <div className="lg:border-l lg:border-[#E4E5E7] dark:lg:border-[#FFA012]/20 lg:pl-10 pt-6 lg:pt-0 border-t lg:border-t-0 border-[#E4E5E7] dark:border-white/10 space-y-6">
+              <div className="flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-4 sm:gap-6">
+                <div className="relative w-28 h-28 sm:w-32 sm:h-32 shrink-0 flex items-center justify-center">
                   <svg className="w-full h-full -rotate-90" viewBox="0 0 120 120">
                     <circle
                       cx="60"
                       cy="60"
                       r={radius}
                       fill="none"
-                      stroke="rgba(255,160,18,0.14)"
+                      stroke="rgba(200,114,0,0.16)"
                       strokeWidth="8"
                     />
                     <circle
@@ -128,43 +120,43 @@ export function LeadershipCard() {
                       strokeDasharray={circumference}
                       strokeDashoffset={dashOffset}
                       style={{
-                        filter: "drop-shadow(0 0 8px rgba(255,160,18,0.75))",
+                        filter: "drop-shadow(0 0 8px rgba(255,160,18,0.5))",
                         transition: "stroke-dashoffset 120ms linear",
                       }}
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="section-title text-2xl font-black text-[#FFD012]">
+                    <span className="section-title text-xl sm:text-2xl font-black text-[#B45309] dark:text-[#FFD012] tabular-nums">
                       {score}%
                     </span>
-                    <span className="text-[10px] uppercase tracking-widest text-white/50">
+                    <span className="text-[10px] uppercase tracking-widest text-[#74767E] dark:text-white/50">
                       Success
                     </span>
                   </div>
                 </div>
 
                 <div className="space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-white/40 block">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#74767E] dark:text-white/40 block">
                     Client Track Record
                   </span>
-                  <div className="text-lg font-bold text-white">
+                  <div className="text-base sm:text-lg font-bold text-[#222325] dark:text-white">
                     100% Job Success · 5.0★
                   </div>
-                  <p className="text-xs text-gray-400 leading-relaxed">
+                  <p className="text-xs text-[#74767E] dark:text-gray-400 leading-relaxed">
                     Upwork Top Rated &amp; Fiverr Level 2 across 110+ completed
                     orders worldwide.
                   </p>
                 </div>
               </div>
 
-              <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#FFA012]/30 to-transparent" />
+              <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#C87200]/30 dark:via-[#FFA012]/30 to-transparent" />
 
               <div className="space-y-3">
-                <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-white/40 block">
+                <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#74767E] dark:text-white/40 block">
                   Live Ecosystem Platforms
                 </span>
-                <div className="flex items-start gap-2 text-xs text-gray-300 leading-relaxed">
-                  <ShieldCheck className="w-4 h-4 text-[#FFA012] shrink-0 mt-0.5" />
+                <div className="flex items-start gap-2 text-xs text-[#52545B] dark:text-gray-300 leading-relaxed">
+                  <ShieldCheck className="w-4 h-4 text-[#B45309] dark:text-[#FFA012] shrink-0 mt-0.5" />
                   <span>
                     Operating 4 connected web properties spanning agency
                     delivery, a 2-sided freelance marketplace, and 43
@@ -192,7 +184,7 @@ export function LeadershipCard() {
                       href={site.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#FFD012] bg-[#FFA012]/10 border border-[#FFA012]/35 hover:bg-[#FFA012]/20 transition"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#9A4E00] dark:text-[#FFD012] bg-[#FFA012]/12 border border-[#C87200]/35 dark:border-[#FFA012]/35 hover:bg-[#FFA012]/20 transition"
                     >
                       {site.label}
                       <ExternalLink className="w-3 h-3" />

@@ -163,7 +163,7 @@ export function HeroCube() {
             role="region"
             aria-label="Interactive 3D portfolio cube. Drag or use arrow keys to rotate."
             tabIndex={0}
-            className="cube-scene cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012]/70 focus-visible:ring-offset-8 focus-visible:ring-offset-[#050505] rounded-2xl touch-none"
+            className="cube-scene cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012]/70 focus-visible:ring-offset-8 focus-visible:ring-offset-[#F7F7F7] dark:focus-visible:ring-offset-[#050505] rounded-2xl touch-none"
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
@@ -284,20 +284,20 @@ export function HeroCube() {
       </div>
 
       {/* Clean Editorial Readout & Accessible Face Controls */}
-      <div className="flex flex-col items-center gap-3.5 z-10 w-full max-w-xs">
+      <div className="flex flex-col items-center gap-3.5 z-10 w-full max-w-sm px-2">
         <div className="flex items-center justify-center gap-2 text-center">
           <span className="face-label">
             {activeFace.shortLabel} · {activeFace.title}
           </span>
         </div>
-        <p className="text-xs text-neutral-400 tracking-wide -mt-2">
+        <p className="text-xs text-[#74767E] dark:text-neutral-400 tracking-wide -mt-2 text-center">
           {activeFace.subtitle}
         </p>
 
         <div
           role="group"
           aria-label="Select 3D cube face"
-          className="flex items-center gap-1 p-1 rounded-xl bg-white/[0.03] border border-white/[0.08]"
+          className="flex items-center justify-center gap-0.5 sm:gap-1 p-1 rounded-xl bg-white/90 dark:bg-white/[0.03] border border-[#E4E5E7] dark:border-white/[0.08] shadow-sm dark:shadow-none max-w-full"
         >
           {CUBE_FACES.map((face) => {
             const isActive = activeIndex === face.id;
@@ -308,10 +308,10 @@ export function HeroCube() {
                 onClick={() => rotateToFace(face.id)}
                 aria-label={`Rotate to ${face.shortLabel} · ${face.title}`}
                 aria-pressed={isActive}
-                className={`min-w-[38px] h-9 px-2 rounded-lg text-[11px] font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012] ${
+                className={`min-w-[34px] sm:min-w-[38px] h-9 px-1.5 sm:px-2 rounded-lg text-[11px] font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012] ${
                   isActive
-                    ? "bg-[#FFA012]/20 text-[#FFD012] border border-[#FFA012]/50 shadow-[0_0_14px_rgba(255,160,18,0.2)]"
-                    : "text-neutral-400 hover:text-white hover:bg-white/[0.05] border border-transparent"
+                    ? "bg-[#FFA012]/18 dark:bg-[#FFA012]/20 text-[#9A4E00] dark:text-[#FFD012] border border-[#C87200]/45 dark:border-[#FFA012]/50 shadow-[0_0_12px_rgba(255,160,18,0.16)]"
+                    : "text-[#62646A] dark:text-neutral-400 hover:text-[#222325] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.05] border border-transparent"
                 }`}
               >
                 {face.shortLabel}
@@ -321,7 +321,7 @@ export function HeroCube() {
 
           <span
             aria-hidden="true"
-            className="w-px h-5 bg-white/10 mx-0.5 shrink-0"
+            className="w-px h-5 bg-[#E4E5E7] dark:bg-white/10 mx-0.5 shrink-0"
           />
 
           <button
@@ -330,13 +330,13 @@ export function HeroCube() {
             aria-label={isPaused ? "Resume cube rotation" : "Pause cube rotation"}
             aria-pressed={isPaused}
             title={isPaused ? "Resume auto-rotation" : "Pause auto-rotation"}
-            className="w-9 h-9 rounded-lg flex items-center justify-center text-neutral-400 hover:text-[#FFD012] hover:bg-white/[0.05] transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012]"
+            className="w-9 h-9 rounded-lg flex items-center justify-center text-[#62646A] dark:text-neutral-400 hover:text-[#B45309] dark:hover:text-[#FFD012] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012]"
           >
             {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
           </button>
         </div>
 
-        <span className="text-[11px] text-neutral-500 tracking-wide">
+        <span className="text-[11px] text-[#74767E] dark:text-neutral-500 tracking-wide text-center">
           Drag cube to inspect or choose a face
         </span>
       </div>

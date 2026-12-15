@@ -35,13 +35,9 @@ function FlipAchievementCard({
       <div className={`achievement-flipper ${revealed ? "" : "is-back"}`}>
         {/* Front Face */}
         <div
-          className="achievement-front relative rounded-2xl p-6 min-h-[196px] flex flex-col justify-between overflow-hidden transition-transform duration-300 hover:-translate-y-1"
+          className="achievement-front portfolio-card relative rounded-2xl p-6 min-h-[196px] flex flex-col justify-between overflow-hidden hover:-translate-y-1"
           style={{
-            background: "rgba(10, 10, 16, 0.78)",
-            backdropFilter: "blur(24px) saturate(160%)",
-            WebkitBackdropFilter: "blur(24px) saturate(160%)",
-            border: `1px solid ${item.accent}2a`,
-            boxShadow: `0 16px 40px rgba(0,0,0,0.45), 0 0 28px ${item.accent}12`,
+            border: `1px solid ${item.accent}35`,
           }}
         >
           <div
@@ -53,7 +49,7 @@ function FlipAchievementCard({
           />
 
           <div className="flex items-start justify-between gap-3">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#74767E] dark:text-white/50">
               {item.category}
             </span>
             <div
@@ -61,7 +57,7 @@ function FlipAchievementCard({
               style={{
                 background: `${item.accent}18`,
                 border: `1px solid ${item.accent}45`,
-                boxShadow: `0 0 16px ${item.accent}25`,
+                boxShadow: `0 0 16px ${item.accent}20`,
               }}
             >
               <img src={item.icon} alt="" className="w-5 h-5" />
@@ -73,23 +69,21 @@ function FlipAchievementCard({
               className="section-title text-3xl sm:text-4xl font-black tracking-wide"
               style={{
                 color: item.accent,
-                textShadow: `0 0 24px ${item.accent}55`,
               }}
             >
               {item.metric}
             </div>
           </div>
 
-          <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#52545B] dark:text-gray-300 leading-relaxed">
             {item.description}
           </p>
         </div>
 
         {/* Back Face (3D Flip Reveal) */}
         <div
-          className="achievement-back rounded-2xl"
+          className="achievement-back rounded-2xl bg-[#F7F7F7] dark:bg-[#090912]"
           style={{
-            background: `linear-gradient(135deg, #090912, ${item.accent}1a)`,
             border: `1px solid ${item.accent}35`,
           }}
         >
@@ -147,13 +141,17 @@ export function AchievementsBento({
             ))}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {bottomCards.map((card, i) => (
-              <FlipAchievementCard
+              <div
                 key={card.category}
-                item={card}
-                delayMs={i * 100}
-              />
+                className={i === 2 ? "sm:col-span-2 lg:col-span-1" : ""}
+              >
+                <FlipAchievementCard
+                  item={card}
+                  delayMs={i * 100}
+                />
+              </div>
             ))}
           </div>
         </div>
