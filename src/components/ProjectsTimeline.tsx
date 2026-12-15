@@ -21,7 +21,7 @@ interface ProjectsTimelineProps {
 
 export function ProjectsTimeline({ projects }: ProjectsTimelineProps) {
   const [showAll, setShowAll] = useState(false);
-  const visible = showAll ? projects : projects.slice(0, 6);
+  const visible = showAll ? projects : projects.slice(0, 4);
 
   return (
     <section
@@ -131,14 +131,10 @@ export function ProjectsTimeline({ projects }: ProjectsTimelineProps) {
                                 <UserCheck className="w-3.5 h-3.5 text-[#FFA012]" />
                                 {project.client}
                               </span>
-                              {project.location && (
-                                <>
-                                  <span>·</span>
-                                  <span className="text-gray-400">
-                                    {project.location}
-                                  </span>
-                                </>
-                              )}
+                              <span>·</span>
+                              <span className="px-2 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[10px] uppercase tracking-wider text-gray-300">
+                                {project.platform}
+                              </span>
                             </div>
                           </div>
                         </div>
@@ -316,7 +312,7 @@ export function ProjectsTimeline({ projects }: ProjectsTimelineProps) {
         </div>
 
         {/* Show More / Show Less */}
-        {projects.length > 6 && (
+        {projects.length > 4 && (
           <div className="mt-12 flex flex-col items-center gap-3">
             <button
               type="button"
@@ -329,7 +325,7 @@ export function ProjectsTimeline({ projects }: ProjectsTimelineProps) {
                 </>
               ) : (
                 <>
-                  Show More Work ({projects.length - 6} More){" "}
+                  Show More Work ({projects.length - 4} More){" "}
                   <ChevronDown className="w-4 h-4" />
                 </>
               )}

@@ -15,24 +15,24 @@ const FAV = (domain: string) =>
 
 export const FEATURED_PROJECTS: PortfolioProject[] = [
   {
-    id: "glass-project-solutions",
-    title: "Glass Project Solutions",
+    id: "glass-window-project-solutions",
+    title: "Glass & Window Project Solutions",
     client: "Mr. Harrison Pyykko · Glass Project Solutions Ltd.",
     platform: "Fiverr & Upwork",
     location: "British Columbia & Alberta, Canada",
     tagline:
-      "Commercial & architectural glazing platform featuring 20+ localized city landing pages, custom /railing/ blueprint templates, and technical SEO architecture.",
+      "Dual Canadian architectural glazing & window platforms with 20+ localized city landing pages, technical SEO re-architecture & 42+ published SEO guides.",
     description:
-      "Long-term full-stack WordPress development and local SEO growth partnership for Glass Project Solutions Ltd. Engineered high-converting service pages modeled on the /railing/ layout across Kelowna, West Kelowna, Summerland, Penticton & Vernon, integrated site-wide menu navigation, implemented schema markup, and optimized rankings across BC & Alberta.",
+      "Long-term full-stack WordPress & SEO engagement across Glass Project Solutions and Window Project Solutions (18+ Fiverr deliveries & 3 Upwork contracts). Built custom service landing pages modeled on the /railing/ blueprint across Kelowna, West Kelowna, Summerland, Penticton & Vernon, integrated site-wide menu hyperlinks, fixed canonical tags & schema markup, and delivered ongoing site audits.",
     highlights: [
       "20+ City Landing Pages (BC)",
-      "Custom /railing/ Blueprint",
-      "Schema & Yoast SEO Optimization",
-      "Ongoing Maintenance Partner",
+      "42+ SEO Articles Published",
+      "Canonical & Technical Audit",
+      "18+ Orders · Ongoing Retainer",
     ],
     accent: "#FFA012",
     dateRange: "Jan 2025 – Present",
-    duration: "Ongoing Multi-Milestone Partnership",
+    duration: "Ongoing (18+ Orders & 3 Contracts)",
     liveUrl: "https://www.glassprojectsolutions.ca/",
     liveDomain: "glassprojectsolutions.ca",
     iconUrl: FAV("glassprojectsolutions.ca"),
@@ -50,6 +50,16 @@ export const FEATURED_PROJECTS: PortfolioProject[] = [
         href: "https://www.glassprojectsolutions.ca/railing/",
         icon: SI("wordpress", "21759B"),
       },
+      {
+        label: "Window Project Solutions",
+        href: "https://www.windowprojectsolutions.ca/",
+        icon: FAV("windowprojectsolutions.ca"),
+      },
+      {
+        label: "Upwork Profile",
+        href: "https://www.upwork.com/freelancers/~01d420a534c350aa70",
+        icon: SI("upwork", "14A800"),
+      },
     ],
     technologies: [
       { name: "WordPress", icon: SI("wordpress", "21759B"), color: "#21759B" },
@@ -57,58 +67,19 @@ export const FEATURED_PROJECTS: PortfolioProject[] = [
       { name: "Schema Markup", icon: SI("json", "FFA012"), color: "#FFA012" },
       { name: "Yoast SEO", icon: SI("yoast", "A4286A"), color: "#A4286A" },
       { name: "HTML5 & CSS3", icon: SI("html5", "E34F26"), color: "#E34F26" },
-    ],
-  },
-  {
-    id: "window-project-solutions",
-    title: "Window Project Solutions",
-    client: "Mr. Harrison Pyykko · Glass Project Solutions Ltd.",
-    platform: "Fiverr & Upwork",
-    location: "British Columbia & Alberta, Canada",
-    tagline:
-      "Multi-family window & door packages platform with comprehensive technical SEO audit, canonical tag re-engineering, and 42+ published regional SEO guides.",
-    description:
-      "Executed a full technical site audit, canonical URL restructuring, internal linking architecture, and ongoing WordPress content engineering for Window Project Solutions. Delivered 42+ long-form, green-light SEO articles and service pages targeting multi-family residential and commercial window installations across Western Canada.",
-    highlights: [
-      "Comprehensive Technical Audit",
-      "42+ SEO Articles Published",
-      "Canonical Tag Re-Engineering",
-      "Multi-Family BC & Alberta SEO",
-    ],
-    accent: "#14B8A6",
-    dateRange: "Mar 2025 – Present",
-    duration: "Ongoing Multi-Milestone Partnership",
-    liveUrl: "https://www.windowprojectsolutions.ca/",
-    liveDomain: "windowprojectsolutions.ca",
-    iconUrl: FAV("windowprojectsolutions.ca"),
-    rating: "5.0",
-    clientQuote:
-      "Very Good Writing Skills. Thanks To Hasan And His Team For Writing Blog Content For Us.",
-    resources: [
-      {
-        label: "Window Project Solutions",
-        href: "https://www.windowprojectsolutions.ca/",
-        icon: FAV("windowprojectsolutions.ca"),
-      },
-    ],
-    technologies: [
-      { name: "WordPress", icon: SI("wordpress", "21759B"), color: "#21759B" },
-      { name: "Site Audit & Canonicals", icon: SI("googlesearchconsole", "34A853"), color: "#34A853" },
-      { name: "Core Web Vitals", icon: SI("speedtest", "14B8A6"), color: "#14B8A6" },
-      { name: "Yoast SEO", icon: SI("yoast", "A4286A"), color: "#A4286A" },
-      { name: "On-Page SEO", icon: SI("google", "4285F4"), color: "#4285F4" },
+      { name: "Core Web Vitals", icon: SI("speedtest", "F59E0B"), color: "#F59E0B" },
     ],
   },
   {
     id: "khmerdeals-typhon-usaexcavators",
     title: "USA Excavators & Typhon Machinery",
-    client: "Mr. Tan · Khmerdeals",
+    client: "Mr. Tan · Khmerdeals (typhonmachinery)",
     platform: "Fiverr",
-    location: "Heavy Equipment & E-Commerce",
+    location: "Fiverr Select / Pro Client",
     tagline:
       "Dual heavy-machinery WordPress maintenance, 49+ published equipment articles, and a 3,028-page technical SEO audit & remediation roadmap.",
     description:
-      "Managed and maintained two heavy-equipment e-commerce & content sites (USA Excavators & Typhon Machinery). Executed deep technical SEO audits resolving missing H1 tags, duplicate meta descriptions across 610 pages, 3,028 title tags, 450 thin pages, caching/speed bottlenecks, and 7 blocked crawl paths alongside scheduled WordPress publishing.",
+      "Managed and maintained two heavy-equipment e-commerce & content sites (USA Excavators & Typhon Machinery) across consecutive Fiverr Select engagements (Orders #FO41F8D7BAF06 & #FO71FE1381203). Executed deep technical SEO audits resolving missing H1 tags, duplicate meta descriptions across 610 pages, 3,028 title tags, 450 thin pages, caching/speed bottlenecks, and 7 blocked crawl paths alongside scheduled WordPress publishing.",
     highlights: [
       "3,028 Title Tags Audited",
       "610 Duplicate Metas Mapped",
@@ -117,7 +88,7 @@ export const FEATURED_PROJECTS: PortfolioProject[] = [
     ],
     accent: "#22C55E",
     dateRange: "Sep 12, 2024 – Dec 11, 2024",
-    duration: "3 Months · Dual-Site Retainer",
+    duration: "3 Months (2 Fiverr Select Orders)",
     liveUrl: "https://typhonmachinery.com/",
     liveDomain: "typhonmachinery.com",
     iconUrl: FAV("typhonmachinery.com"),
@@ -138,6 +109,11 @@ export const FEATURED_PROJECTS: PortfolioProject[] = [
         href: "https://usaexcavators.com/how-to-attach-a-hydraulic-auger-to-your-skid-steer-loader/",
         icon: SI("wordpress", "22C55E"),
       },
+      {
+        label: "Fiverr Client Link",
+        href: "https://www.fiverr.com/typhonmachinery",
+        icon: SI("fiverr", "1DBF73"),
+      },
     ],
     technologies: [
       { name: "WordPress CMS", icon: SI("wordpress", "21759B"), color: "#21759B" },
@@ -148,24 +124,24 @@ export const FEATURED_PROJECTS: PortfolioProject[] = [
     ],
   },
   {
-    id: "mark-nyemah-cprpartner",
-    title: "CPR Partner",
+    id: "mark-nyemah-cprpartner-fortifyld",
+    title: "CPR Partner & Fortify Leadership",
     client: "Mark Nyemah II",
     platform: "Fiverr & Upwork",
     location: "Brooklyn Center & Brooklyn Park, MN · USA",
     tagline:
-      "American Heart Association CPR, BLS, First Aid & AED training platform — live WordPress site plus a modern Next.js & Stripe Checkout booking application.",
+      "AHA CPR, BLS & First Aid training platform (live WordPress + Next.js Stripe Checkout rebuild) and Fortify Leadership Development web platform.",
     description:
-      "Built and modernized CPR Partner (cprpartner.com) alongside its next-generation Next.js + Stripe Checkout web app (stage-cprpartner.vercel.app) for Mark Nyemah II in Minnesota. Engineered instant online class enrollment, automated registration workflows, same-day 2-year AHA eCard delivery positioning, and local Minnesota SEO.",
+      "Built and modernized Mark Nyemah II's multi-brand web ecosystem in Minnesota: CPR Partner (cprpartner.com — live WordPress site for American Heart Association CPR, BLS, First Aid & AED classes with instant online registration and same-day 2-year eCards), its high-speed Next.js + Stripe Checkout web application (stage-cprpartner.vercel.app), and Fortify Leadership Development (fortifyld.com).",
     highlights: [
       "Live AHA CPR & BLS Booking",
       "Next.js + Stripe Checkout App",
-      "Same-Day 2-Yr eCard Flow",
-      "Local MN Search Optimization",
+      "Fortify Leadership Platform",
+      "Same-Day eCard Enrollment",
     ],
     accent: "#3B82F6",
     dateRange: "2024 – 2026",
-    duration: "WordPress + Next.js Rebuild",
+    duration: "Multi-Site Client Partnership",
     liveUrl: "https://cprpartner.com/",
     liveDomain: "cprpartner.com",
     iconUrl: FAV("cprpartner.com"),
@@ -183,6 +159,11 @@ export const FEATURED_PROJECTS: PortfolioProject[] = [
         href: "https://stage-cprpartner.vercel.app/",
         icon: SI("vercel", "FFFFFF"),
       },
+      {
+        label: "Fortify Leadership Dev",
+        href: "https://fortifyld.com/",
+        icon: FAV("fortifyld.com"),
+      },
     ],
     technologies: [
       { name: "Next.js", icon: SI("nextdotjs", "FFFFFF"), color: "#E5E7EB" },
@@ -191,44 +172,6 @@ export const FEATURED_PROJECTS: PortfolioProject[] = [
       { name: "TypeScript", icon: SI("typescript", "3178C6"), color: "#3178C6" },
       { name: "Tailwind CSS", icon: SI("tailwindcss", "38BDF8"), color: "#38BDF8" },
       { name: "Vercel", icon: SI("vercel", "FFFFFF"), color: "#E5E7EB" },
-    ],
-  },
-  {
-    id: "mark-nyemah-fortifyld",
-    title: "Fortify Leadership Development",
-    client: "Mark Nyemah II",
-    platform: "Fiverr & Upwork",
-    location: "United States · Leadership & Coaching",
-    tagline:
-      "Executive leadership coaching & personal development web platform engineered on WordPress with clear membership positioning and conversion-focused architecture.",
-    description:
-      "Designed and developed the Fortify Leadership Development web platform (fortifyld.com) for Mark Nyemah II. Structured responsive landing pages, program enrollment journeys, brand styling, and fast WordPress hosting configuration tailored for executive and community leadership development.",
-    highlights: [
-      "Leadership & Coaching Platform",
-      "Responsive WordPress Build",
-      "Conversion-Focused UX",
-      "Clean Brand Architecture",
-    ],
-    accent: "#EC4899",
-    dateRange: "2024 – 2026",
-    duration: "Full Website Delivery",
-    liveUrl: "https://fortifyld.com/",
-    liveDomain: "fortifyld.com",
-    iconUrl: FAV("fortifyld.com"),
-    rating: "5.0",
-    resources: [
-      {
-        label: "Fortify Leadership Dev",
-        href: "https://fortifyld.com/",
-        icon: FAV("fortifyld.com"),
-      },
-    ],
-    technologies: [
-      { name: "WordPress", icon: SI("wordpress", "21759B"), color: "#21759B" },
-      { name: "HTML5 & CSS3", icon: SI("html5", "E34F26"), color: "#E34F26" },
-      { name: "JavaScript", icon: SI("javascript", "F7DF1E"), color: "#F7DF1E" },
-      { name: "Responsive UI/UX", icon: SI("figma", "EC4899"), color: "#EC4899" },
-      { name: "On-Page SEO", icon: SI("googlesearchconsole", "34A853"), color: "#34A853" },
     ],
   },
   {
@@ -264,13 +207,18 @@ export const FEATURED_PROJECTS: PortfolioProject[] = [
         href: "https://marketplace.reliablzz.com/how-it-works",
         icon: SI("nextdotjs", "A855F7"),
       },
+      {
+        label: "GitHub Repository",
+        href: "https://github.com/Lukilion/reliablzz-wp-site",
+        icon: SI("github", "E8EDF2"),
+      },
     ],
     technologies: [
       { name: "Next.js 16", icon: SI("nextdotjs", "FFFFFF"), color: "#E5E7EB" },
       { name: "TypeScript", icon: SI("typescript", "3178C6"), color: "#3178C6" },
       { name: "Tailwind CSS", icon: SI("tailwindcss", "38BDF8"), color: "#38BDF8" },
       { name: "Stripe Connect", icon: SI("stripe", "635BFF"), color: "#635BFF" },
-      { name: "Payoneer", icon: SI("payoneer", "FF4800"), color: "#FF4800" },
+      { name: "Payoneer API", icon: SI("payoneer", "FF4800"), color: "#FF4800" },
       { name: "Vercel", icon: SI("vercel", "FFFFFF"), color: "#E5E7EB" },
     ],
   },
@@ -302,6 +250,11 @@ export const FEATURED_PROJECTS: PortfolioProject[] = [
         href: "https://tools.reliablzz.com/",
         icon: SI("vercel", "14B8A6"),
       },
+      {
+        label: "GitHub Repo",
+        href: "https://github.com/Lukilion/rz-tools",
+        icon: SI("github", "E8EDF2"),
+      },
     ],
     technologies: [
       { name: "Next.js 16", icon: SI("nextdotjs", "FFFFFF"), color: "#E5E7EB" },
@@ -327,7 +280,7 @@ export const FEATURED_PROJECTS: PortfolioProject[] = [
       "DMARC + DKIM + SPF Secured",
       "Sub-Second Cached TTFB",
     ],
-    accent: "#F59E0B",
+    accent: "#EC4899",
     dateRange: "2024 – Present",
     duration: "2+ Years Active",
     liveUrl: "https://reliablzz.com/",
@@ -360,26 +313,36 @@ export const FEATURED_PROJECTS: PortfolioProject[] = [
     platform: "Reliablz Flagship",
     location: "SaaS & Reseller Ordering Suite",
     tagline:
-      "Full-stack wholesale operating system (Sila BOS) and dedicated reseller ordering platform (OrderLA) engineered in TypeScript & React.",
+      "Full-stack business operations system (Sila BOS) and dedicated reseller ordering platform (OrderLA) engineered in TypeScript & React.",
     description:
-      "Designed and developed two companion business management applications: Sila BOS Wholesale Operating System (deployed live on Vercel) and OrderLA-App to streamline reseller order intake, tracking, and fulfillment workflows.",
+      "Designed and developed two companion business management applications: Sila Business Management OS (deployed live on Vercel) and OrderLA-App to streamline reseller order intake, tracking, and fulfillment workflows.",
     highlights: [
-      "Wholesale Operating System",
+      "Business Operations OS",
       "Reseller Ordering Engine",
       "Full TypeScript Stack",
       "Vercel Production Deploy",
     ],
-    accent: "#60A5FA",
+    accent: "#F59E0B",
     dateRange: "Aug 2026 – Sep 2026",
     duration: "2 Months",
     liveUrl: "https://sila-bos-repo.vercel.app/",
     liveDomain: "sila-bos-repo.vercel.app",
-    iconUrl: SI("typescript", "60A5FA"),
+    iconUrl: SI("typescript", "F59E0B"),
     resources: [
       {
         label: "Sila BOS Live",
         href: "https://sila-bos-repo.vercel.app/",
         icon: SI("vercel", "FFFFFF"),
+      },
+      {
+        label: "Sila BOS Repo",
+        href: "https://github.com/Lukilion/sila-bos-repo",
+        icon: SI("github", "E8EDF2"),
+      },
+      {
+        label: "OrderLA Repo",
+        href: "https://github.com/Lukilion/OrderLA-App",
+        icon: SI("github", "E8EDF2"),
       },
     ],
     technologies: [
@@ -546,7 +509,7 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
     mode: "Global Remote",
     accent: "#3B82F6",
     intro:
-      "Delivering end-to-end web development, site migrations, technical SEO audits, and WordPress maintenance for global clients.",
+      "Delivering end-to-end web development, site migrations, technical SEO audits, and WordPress maintenance for Fiverr Pro, Fiverr Select, and Upwork clients.",
     bullets: [
       "Maintained dual industrial equipment websites (usaexcavators.com & typhonmachinery.com) for Mr. Tan (Khmerdeals), auditing 3,028+ title tags and 610 meta descriptions.",
       "Built and modernized Mark Nyemah II's multi-brand US web platforms — CPR Partner (cprpartner.com + Next.js Stripe Checkout app at stage-cprpartner.vercel.app) and Fortify Leadership Development (fortifyld.com).",

@@ -45,7 +45,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative w-full mt-16 border-t border-[#2A2C30] bg-[#0E0F12] overflow-hidden">
+    <footer className="relative w-full mt-16 border-t border-white/10 bg-[#040408]/90 overflow-hidden">
       {/* Sliding Amber Light Beam Divider */}
       <div className="footer-light-beam" />
 
