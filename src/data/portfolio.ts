@@ -248,7 +248,7 @@ export const FEATURED_PROJECTS: PortfolioProject[] = [
       { name: "React 19", icon: SI("react", "61DAFB"), color: "#61DAFB" },
       { name: "TypeScript", icon: SI("typescript", "3178C6"), color: "#3178C6" },
       { name: "Tailwind CSS", icon: SI("tailwindcss", "38BDF8"), color: "#38BDF8" },
-      { name: "PDF.js / pdf-lib", icon: SI("adobeacrobatreader", "EC1C24"), color: "#EC1C24" },
+      { name: "PDF.js / pdf-lib", icon: SI("readthedocs", "EC1C24"), color: "#EC1C24" },
     ],
   },
   {
