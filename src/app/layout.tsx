@@ -4,10 +4,15 @@ import {
   OG_IMAGE_URL,
   SITE_URL,
 } from "@/lib/seo-schema";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import { THEME_INIT_SCRIPT } from "@/utils/theme";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#0E0F12",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0E0F12" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F7F7" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -114,8 +119,9 @@ export default function RootLayout({
   const jsonLd = buildPortfolioJsonLd();
 
   return (
-    <html lang="en">
+    <html lang="en" className="dark" data-theme="dark" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -140,8 +146,11 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="antialiased selection:bg-[#FFA012]/30 selection:text-white">
-        {children}
+      <body
+        suppressHydrationWarning
+        className="antialiased selection:bg-[#FFA012]/30 selection:text-[#222325] dark:selection:text-white"
+      >
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

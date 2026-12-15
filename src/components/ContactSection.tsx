@@ -98,14 +98,17 @@ function OrbitSphereCanvas() {
         };
       });
 
-      // Draw geodesic connections
-      ctx.lineWidth = 0.8;
+      // Draw geodesic connections (theme-aware contrast)
+      const isDark = document.documentElement.classList.contains("dark");
+      ctx.lineWidth = isDark ? 0.8 : 0.9;
       for (let i = 0; i < projected.length; i++) {
         const a = projected[i];
         const nextLon = i % lonSteps === lonSteps - 1 ? i - (lonSteps - 1) : i + 1;
         const b = projected[nextLon];
-        const alpha = Math.max(0.06, ((a.z + b.z) * 0.5 + 1.2) * 0.22);
-        ctx.strokeStyle = `rgba(255, 160, 18, ${alpha.toFixed(3)})`;
+        const alpha = Math.max(0.08, ((a.z + b.z) * 0.5 + 1.2) * (isDark ? 0.22 : 0.26));
+        ctx.strokeStyle = isDark
+          ? `rgba(255, 160, 18, ${alpha.toFixed(3)})`
+          : `rgba(180, 83, 9, ${alpha.toFixed(3)})`;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
@@ -122,8 +125,10 @@ function OrbitSphereCanvas() {
 
       // Draw glowing vertices
       for (const p of projected) {
-        const alpha = Math.max(0.12, (p.z + 1.2) * 0.38);
-        ctx.fillStyle = `rgba(255, 208, 18, ${alpha.toFixed(3)})`;
+        const alpha = Math.max(0.14, (p.z + 1.2) * (isDark ? 0.38 : 0.44));
+        ctx.fillStyle = isDark
+          ? `rgba(255, 208, 18, ${alpha.toFixed(3)})`
+          : `rgba(146, 64, 14, ${alpha.toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.z > 0 ? 1.9 : 1.2, 0, Math.PI * 2);
         ctx.fill();
@@ -138,26 +143,17 @@ function OrbitSphereCanvas() {
   }, []);
 
   const ORBIT_NODES = [
-    { ...CONTACT_CARDS[0], pos: "top-6 left-6" },
-    { ...CONTACT_CARDS[1], pos: "top-6 right-6" },
-    { ...CONTACT_CARDS[2], pos: "bottom-6 left-6" },
-    { ...CONTACT_CARDS[3], pos: "bottom-6 right-6" },
-    { ...CONTACT_CARDS[4], pos: "top-1/2 -translate-y-1/2 right-4" },
+    { ...CONTACT_CARDS[0], pos: "top-4 left-4 sm:top-6 sm:left-6" },
+    { ...CONTACT_CARDS[1], pos: "top-4 right-4 sm:top-6 sm:right-6" },
+    { ...CONTACT_CARDS[2], pos: "bottom-9 left-4 sm:bottom-6 sm:left-6" },
+    { ...CONTACT_CARDS[3], pos: "bottom-9 right-4 sm:bottom-6 sm:right-6" },
+    { ...CONTACT_CARDS[4], pos: "top-1/2 -translate-y-1/2 right-3 sm:right-4" },
   ];
 
   return (
-    <div
-      className="relative rounded-2xl overflow-hidden flex items-center justify-center min-h-[380px] sm:min-h-[450px] p-4"
-      style={{
-        background: "rgba(8, 8, 13, 0.72)",
-        backdropFilter: "blur(18px)",
-        border: "1px solid rgba(255, 160, 18, 0.22)",
-        boxShadow:
-          "0 0 0 1px rgba(255,160,18,0.08), 0 20px 60px rgba(0,0,0,0.6)",
-      }}
-    >
+    <div className="portfolio-card relative rounded-2xl overflow-hidden flex items-center justify-center min-h-[300px] sm:min-h-[430px] p-4 pb-10 sm:pb-4 border border-[#E4E5E7] dark:border-[#FFA012]/22">
       <div
-        className="pointer-events-none absolute w-64 h-64 rounded-full blur-3xl opacity-25"
+        className="pointer-events-none absolute w-56 sm:w-64 h-56 sm:h-64 rounded-full blur-3xl opacity-15 dark:opacity-25"
         style={{
           background:
             "radial-gradient(circle, #ffa012 0%, rgba(255,160,18,0) 70%)",
@@ -168,35 +164,37 @@ function OrbitSphereCanvas() {
         ref={canvasRef}
         width={420}
         height={420}
-        className="w-full max-w-[380px] aspect-square relative z-10"
+        className="w-full max-w-[260px] sm:max-w-[360px] aspect-square relative z-10"
       />
 
-      {ORBIT_NODES.map((node) => (
-        <a
-          key={node.title}
-          href={node.href}
-          target={node.href.startsWith("mailto:") ? undefined : "_blank"}
-          rel={node.href.startsWith("mailto:") ? undefined : "noopener noreferrer me"}
-          title={node.title}
-          className={`sc-badge absolute ${node.pos} z-20 w-11 h-11 rounded-xl flex items-center justify-center transition-transform hover:scale-110`}
-          style={{
-            background: `${node.accent}18`,
-            border: `1px solid ${node.accent}55`,
-          }}
-        >
-          <img
-            src={node.icon}
-            alt={node.title}
-            width={20}
-            height={20}
-            loading="lazy"
-            decoding="async"
-            className="w-5 h-5"
-          />
-        </a>
-      ))}
+      {ORBIT_NODES.map((node) => {
+        const isWhiteIcon = node.icon.endsWith("/E8EDF2");
+        return (
+          <a
+            key={node.title}
+            href={node.href}
+            target={node.href.startsWith("mailto:") ? undefined : "_blank"}
+            rel={node.href.startsWith("mailto:") ? undefined : "noopener noreferrer me"}
+            title={node.title}
+            className={`sc-badge absolute ${node.pos} z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center transition-transform hover:scale-110 bg-white/90 dark:bg-transparent`}
+            style={{
+              border: `1px solid ${node.accent}55`,
+            }}
+          >
+            <img
+              src={node.icon}
+              alt={node.title}
+              width={20}
+              height={20}
+              loading="lazy"
+              decoding="async"
+              className={`w-4 h-4 sm:w-5 sm:h-5 ${isWhiteIcon ? "icon-adaptive-white" : ""}`}
+            />
+          </a>
+        );
+      })}
 
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#FFA012]/65">
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-[#9A4E00] dark:text-[#FFA012]/65">
         Global Engineering Network
       </div>
     </div>
@@ -216,101 +214,100 @@ export function ContactSection() {
           subtitle="Have a website, SaaS product, or technical SEO roadmap to ship? Reach out directly or hire me through Upwork, Fiverr, or Reliablz."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 items-start max-w-2xl mx-auto lg:max-w-none">
           {/* Left: Contact Link Cards + Availability + Agency Bar */}
           <div className="space-y-3.5">
-            {CONTACT_CARDS.map((card) => (
-              <a
-                key={card.title}
-                href={card.href}
-                target={card.href.startsWith("mailto:") ? undefined : "_blank"}
-                rel={
-                  card.href.startsWith("mailto:")
-                    ? undefined
-                    : "noopener noreferrer me"
-                }
-                className="group relative flex items-center justify-between gap-4 rounded-2xl px-5 py-4 overflow-hidden transition-all duration-300 hover:-translate-y-0.5"
-                style={{
-                  background: "rgba(9, 9, 14, 0.80)",
-                  backdropFilter: "blur(22px) saturate(155%)",
-                  border: `1px solid ${card.accent}28`,
-                  boxShadow: "0 12px 32px rgba(0,0,0,0.45)",
-                }}
-              >
-                <div
-                  className="absolute top-0 inset-x-0 h-[1px]"
+            {CONTACT_CARDS.map((card) => {
+              const isWhiteIcon = card.icon.endsWith("/E8EDF2");
+              return (
+                <a
+                  key={card.title}
+                  href={card.href}
+                  target={card.href.startsWith("mailto:") ? undefined : "_blank"}
+                  rel={
+                    card.href.startsWith("mailto:")
+                      ? undefined
+                      : "noopener noreferrer me"
+                  }
+                  className="portfolio-card group relative flex items-center justify-between gap-3 sm:gap-4 rounded-2xl px-4 sm:px-5 py-3.5 sm:py-4 overflow-hidden hover:-translate-y-0.5"
                   style={{
-                    background: `linear-gradient(90deg, transparent, ${card.accent}95 50%, transparent)`,
+                    border: `1px solid ${card.accent}38`,
                   }}
-                />
-                <div className="flex items-center gap-4 min-w-0">
+                >
                   <div
-                    className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
+                    className="absolute top-0 inset-x-0 h-[1px]"
                     style={{
-                      background: `${card.accent}18`,
-                      border: `1px solid ${card.accent}45`,
+                      background: `linear-gradient(90deg, transparent, ${card.accent}95 50%, transparent)`,
                     }}
-                  >
-                    <img
-                      src={card.icon}
-                      alt=""
-                      width={20}
-                      height={20}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-5 h-5"
-                    />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-sm sm:text-base font-bold text-white group-hover:text-[#FFD012] transition">
-                      {card.title}
-                    </div>
+                  />
+                  <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
                     <div
-                      className="text-xs font-medium truncate"
-                      style={{ color: card.accent }}
+                      className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0"
+                      style={{
+                        background: `${card.accent}18`,
+                        border: `1px solid ${card.accent}45`,
+                      }}
                     >
-                      {card.handle}
+                      <img
+                        src={card.icon}
+                        alt=""
+                        width={20}
+                        height={20}
+                        loading="lazy"
+                        decoding="async"
+                        className={`w-5 h-5 ${isWhiteIcon ? "icon-adaptive-white" : ""}`}
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-sm sm:text-base font-bold text-[#222325] dark:text-white group-hover:text-[#B45309] dark:group-hover:text-[#FFD012] transition truncate">
+                        {card.title}
+                      </div>
+                      <div className="text-xs font-medium truncate text-[#52545B] dark:text-gray-300">
+                        {card.handle}
+                      </div>
                     </div>
                   </div>
-                </div>
-                <ArrowUpRight className="w-4 h-4 text-white/40 group-hover:text-[#FFA012] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0" />
-              </a>
-            ))}
+                  <ArrowUpRight className="w-4 h-4 text-[#74767E] dark:text-white/40 group-hover:text-[#B45309] dark:group-hover:text-[#FFA012] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0" />
+                </a>
+              );
+            })}
 
             {/* Green Availability Status Pill */}
-            <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#22c55e]/10 border border-[#22c55e]/30 text-xs sm:text-sm font-medium text-emerald-200">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#4ade80] animate-pulse shrink-0" />
-              Available for work — Lahore, Pakistan (PKT) · Serving clients
-              worldwide
+            <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-emerald-500/10 border border-emerald-600/30 dark:border-[#22c55e]/30 text-xs sm:text-sm font-medium text-emerald-900 dark:text-emerald-200">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 dark:bg-emerald-400 shadow-[0_0_10px_#4ade80] animate-pulse shrink-0" />
+              <span>
+                Available for work — Lahore, Pakistan (PKT) · Serving clients
+                worldwide
+              </span>
             </div>
 
-            {/* Split Action Bar (matching Resume Split Bar) */}
+            {/* Split Action Bar */}
             <div className="flex items-stretch gap-2">
               <a
                 href="https://reliablzz.com/contact/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 flex items-center justify-between gap-3 rounded-2xl px-5 py-3.5 bg-[#09090e]/85 border border-[#FFA012]/35 hover:border-[#FFA012] transition"
+                className="portfolio-card flex-1 min-w-0 flex items-center justify-between gap-3 rounded-2xl px-4 sm:px-5 py-3.5 border border-[#C87200]/35 dark:border-[#FFA012]/35 hover:border-[#C87200] dark:hover:border-[#FFA012] transition"
               >
-                <div className="flex items-center gap-3">
-                  <Briefcase className="w-5 h-5 text-[#FFA012]" />
-                  <div>
-                    <div className="text-sm font-bold text-white">
+                <div className="flex items-center gap-3 min-w-0">
+                  <Briefcase className="w-5 h-5 text-[#B45309] dark:text-[#FFA012] shrink-0" />
+                  <div className="min-w-0">
+                    <div className="text-sm font-bold text-[#222325] dark:text-white truncate">
                       Book a Project with Reliablz
                     </div>
-                    <div className="text-xs text-gray-400">
+                    <div className="text-xs text-[#74767E] dark:text-gray-400 truncate">
                       reliablzz.com/contact
                     </div>
                   </div>
                 </div>
-                <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-[0.22em] text-[#FFA012]">
+                <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-[0.22em] text-[#B45309] dark:text-[#FFA012] shrink-0">
                   OPEN
                 </span>
               </a>
               <a
                 href="mailto:contact@reliablzz.com"
                 aria-label="Send email to Hasan T."
-                className="w-14 rounded-2xl flex items-center justify-center bg-[#FFA012]/15 border border-[#FFA012]/40 text-[#FFD012] hover:bg-[#FFA012]/25 transition shrink-0"
+                className="w-13 sm:w-14 rounded-2xl flex items-center justify-center bg-[#FFA012]/15 border border-[#C87200]/40 dark:border-[#FFA012]/40 text-[#9A4E00] dark:text-[#FFD012] hover:bg-[#FFA012]/25 transition shrink-0"
               >
                 <Mail className="w-5 h-5" />
               </a>

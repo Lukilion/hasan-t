@@ -9,10 +9,13 @@ interface SectionHeadingProps {
 
 export function SectionHeading({ id, highlight, rest, subtitle }: SectionHeadingProps) {
   return (
-    <div className="flex flex-col items-center text-center mb-12 sm:mb-16">
-      <h2 id={id} className="section-title text-3xl sm:text-4xl md:text-5xl font-black tracking-wider uppercase">
+    <div className="flex flex-col items-center text-center mb-10 sm:mb-16 px-2">
+      <h2
+        id={id}
+        className="section-title text-2xl sm:text-4xl md:text-5xl font-black tracking-wider uppercase leading-tight break-words max-w-full"
+      >
         <span className="section-highlight">{highlight}</span>{" "}
-        <span className="text-white">{rest}</span>
+        <span className="text-[#222325] dark:text-white">{rest}</span>
       </h2>
       <div className="relative mt-4 w-44 sm:w-56 flex items-center justify-center">
         <div
@@ -31,7 +34,7 @@ export function SectionHeading({ id, highlight, rest, subtitle }: SectionHeading
         />
       </div>
       {subtitle && (
-        <p className="mt-4 max-w-2xl text-sm sm:text-base text-gray-400">
+        <p className="mt-4 max-w-2xl text-sm sm:text-base text-[#74767E] dark:text-gray-400">
           {subtitle}
         </p>
       )}

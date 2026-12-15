@@ -49,7 +49,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative w-full mt-16 border-t border-[#2A2C30] bg-[#0E0F12] overflow-hidden">
+    <footer className="relative w-full mt-16 border-t border-[#E4E5E7] dark:border-[#2A2C30] bg-white/90 dark:bg-[#0E0F12] overflow-hidden transition-colors duration-200">
       {/* Sliding Amber Light Beam Divider */}
       <div className="footer-light-beam" />
 
@@ -74,33 +74,33 @@ export function Footer() {
                   HASAN T.
                 </div>
                 <div className="h-[2px] w-24 mt-1 rounded-full bg-gradient-to-r from-[#FFA012] via-[#FFD012] to-transparent" />
-                <div className="text-xs text-gray-400 mt-1">
+                <div className="text-xs text-[#74767E] dark:text-gray-400 mt-1">
                   Full-Stack Developer &amp; CEO, Reliablz
                 </div>
               </div>
             </div>
-            <p className="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-sm">
+            <p className="text-xs sm:text-sm text-[#74767E] dark:text-gray-400 leading-relaxed max-w-sm">
               Hasan Tareen (Hasan T.) — Architecting reliable web platforms,
               e-commerce ecosystems, and SEO-driven growth systems from Lahore,
               Pakistan for businesses worldwide.
             </p>
-            <p className="text-xs font-mono tracking-widest text-[#FFA012]">
+            <p className="text-xs font-mono tracking-widest text-[#B45309] dark:text-[#FFA012]">
               Build . Scale . Lead ;
             </p>
           </div>
 
           {/* Middle: Quick Links */}
           <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-[0.24em] text-white/50">
+            <h3 className="text-xs font-bold uppercase tracking-[0.24em] text-[#74767E] dark:text-white/50">
               Quick Links
             </h3>
-            <ul className="grid grid-cols-2 gap-y-2 gap-x-4 text-sm text-gray-400">
+            <ul className="grid grid-cols-2 gap-y-2 gap-x-4 text-sm text-[#52545B] dark:text-gray-400">
               {QUICK_LINKS.map((link) => (
                 <li key={link.id}>
                   <a
                     href={`#${link.id}`}
                     onClick={(e) => scrollTo(e, link.id)}
-                    className="hover:text-[#FFA012] transition cursor-pointer"
+                    className="hover:text-[#B45309] dark:hover:text-[#FFA012] transition cursor-pointer"
                   >
                     {link.label}
                   </a>
@@ -111,7 +111,7 @@ export function Footer() {
 
           {/* Right: Connect */}
           <div className="space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-[0.24em] text-white/50">
+            <h3 className="text-xs font-bold uppercase tracking-[0.24em] text-[#74767E] dark:text-white/50">
               Connect &amp; Ecosystem
             </h3>
             <div className="flex items-center gap-3">
@@ -126,7 +126,7 @@ export function Footer() {
                       : "noopener noreferrer me"
                   }
                   aria-label={s.label}
-                  className="w-11 h-11 rounded-xl border border-white/12 bg-white/[0.04] flex items-center justify-center hover:border-[#FFA012]/60 hover:bg-[#FFA012]/10 transition"
+                  className="w-11 h-11 rounded-xl border border-[#E4E5E7] dark:border-white/12 bg-[#F7F7F7] dark:bg-white/[0.04] flex items-center justify-center hover:border-[#C87200]/60 dark:hover:border-[#FFA012]/60 hover:bg-[#FFA012]/10 transition"
                 >
                   <img
                     src={s.icon}
@@ -140,12 +140,12 @@ export function Footer() {
                 </a>
               ))}
             </div>
-            <div className="flex flex-wrap gap-3 text-xs text-gray-400 pt-1">
+            <div className="flex flex-wrap gap-3 text-xs text-[#74767E] dark:text-gray-400 pt-1">
               <a
                 href="https://reliablzz.com"
                 target="_blank"
                 rel="noopener noreferrer me"
-                className="hover:text-[#FFA012] transition"
+                className="hover:text-[#B45309] dark:hover:text-[#FFA012] transition"
               >
                 reliablzz.com
               </a>
@@ -154,7 +154,7 @@ export function Footer() {
                 href="https://marketplace.reliablzz.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#FFA012] transition"
+                className="hover:text-[#B45309] dark:hover:text-[#FFA012] transition"
               >
                 marketplace.reliablzz.com
               </a>
@@ -163,7 +163,7 @@ export function Footer() {
                 href="https://tools.reliablzz.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#FFA012] transition"
+                className="hover:text-[#B45309] dark:hover:text-[#FFA012] transition"
               >
                 tools.reliablzz.com
               </a>
@@ -172,7 +172,7 @@ export function Footer() {
                 href="https://brand.reliablzz.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#FFA012] transition"
+                className="hover:text-[#B45309] dark:hover:text-[#FFA012] transition"
               >
                 brand.reliablzz.com
               </a>
@@ -180,14 +180,14 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
-          <span>
-            Copyright &copy; {new Date().getFullYear()} Hasan Tareen (Hasan T.).
-            Lahore, Pakistan · All rights reserved.
+        <div className="mt-10 pt-6 border-t border-[#E4E5E7] dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#74767E] dark:text-gray-500">
+          <span suppressHydrationWarning>
+            Copyright &copy; 2026 Hasan Tareen (Hasan T.). Lahore, Pakistan · All
+            rights reserved.
           </span>
           <span>
             Created by{" "}
-            <span className="text-[#FFA012] font-semibold">
+            <span className="text-[#B45309] dark:text-[#FFA012] font-semibold">
               Hasan T. · Reliablz
             </span>
           </span>

@@ -29,18 +29,11 @@ export function FaqSection() {
             return (
               <article
                 key={faq.question}
-                className="relative rounded-2xl overflow-hidden transition-all duration-300"
-                style={{
-                  background: "rgba(10, 10, 16, 0.82)",
-                  backdropFilter: "blur(22px) saturate(155%)",
-                  WebkitBackdropFilter: "blur(22px) saturate(155%)",
-                  border: isOpen
-                    ? "1px solid rgba(255, 160, 18, 0.42)"
-                    : "1px solid rgba(255, 255, 255, 0.08)",
-                  boxShadow: isOpen
-                    ? "0 16px 40px rgba(0,0,0,0.5), 0 0 24px rgba(255,160,18,0.1)"
-                    : "0 10px 28px rgba(0,0,0,0.35)",
-                }}
+                className={`portfolio-card relative rounded-2xl overflow-hidden transition-all duration-300 border ${
+                  isOpen
+                    ? "border-[#C87200]/45 dark:border-[#FFA012]/42"
+                    : "border-[#E4E5E7] dark:border-white/[0.08]"
+                }`}
               >
                 {isOpen && (
                   <div
@@ -64,16 +57,16 @@ export function FaqSection() {
                       <HelpCircle
                         className={`w-4 h-4 shrink-0 transition-colors ${
                           isOpen
-                            ? "text-[#FFA012]"
-                            : "text-gray-500 group-hover:text-[#FFA012]"
+                            ? "text-[#B45309] dark:text-[#FFA012]"
+                            : "text-[#74767E] dark:text-gray-500 group-hover:text-[#B45309] dark:group-hover:text-[#FFA012]"
                         }`}
                       />
-                      <span className="text-sm sm:text-base font-bold text-white group-hover:text-[#FFD012] transition-colors">
+                      <span className="text-sm sm:text-base font-bold text-[#222325] dark:text-white group-hover:text-[#B45309] dark:group-hover:text-[#FFD012] transition-colors">
                         {faq.question}
                       </span>
                     </span>
                     <ChevronDown
-                      className={`w-4 h-4 shrink-0 text-[#FFA012] transition-transform duration-300 ${
+                      className={`w-4 h-4 shrink-0 text-[#B45309] dark:text-[#FFA012] transition-transform duration-300 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
@@ -85,7 +78,7 @@ export function FaqSection() {
                   id={panelId}
                   className={
                     isOpen
-                      ? "px-5 sm:px-6 pb-5 pt-0 text-sm text-gray-300 leading-relaxed border-t border-white/[0.06]"
+                      ? "px-5 sm:px-6 pb-5 pt-0 text-sm text-[#52545B] dark:text-gray-300 leading-relaxed border-t border-[#E4E5E7] dark:border-white/[0.06]"
                       : "hidden"
                   }
                 >

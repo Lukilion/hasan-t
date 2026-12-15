@@ -182,9 +182,9 @@ export function HeroCube() {
               {CUBE_FACES.map((face, idx) => {
                 const isActive = face.id === activeIndex;
                 const light = faceLights[idx] ?? 0.5;
-                // Map studio light intensity to subtle specular highlight & shadow scrim
-                const sheenOpacity = Math.max(0, (light - 0.32) * 0.42);
-                const shadeOpacity = Math.max(0, (0.95 - light) * 0.62);
+                // Map studio light intensity to subtle specular highlight & shadow scrim (rounded for deterministic SSR/client hydration)
+                const sheenOpacity = Number(Math.max(0, (light - 0.32) * 0.42).toFixed(3));
+                const shadeOpacity = Number(Math.max(0, (0.95 - light) * 0.62).toFixed(3));
 
                 return (
                   <div

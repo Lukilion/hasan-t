@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Globe, Menu, X } from "lucide-react";
+import { Globe, Menu, Moon, Sun, X } from "lucide-react";
+import { useTheme } from "./ThemeProvider";
 
 const NAV_ITEMS = [
   { id: "about", label: "About" },
@@ -16,6 +17,7 @@ const NAV_ITEMS = [
 export function Navbar() {
   const [activeId, setActiveId] = useState("about");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const sections = NAV_ITEMS.map((item) =>
@@ -38,6 +40,15 @@ export function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
+
   const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
     setMobileOpen(false);
@@ -55,18 +66,20 @@ export function Navbar() {
     }
   };
 
+  const isDark = theme === "dark";
+
   return (
-    <header className="fixed top-3 inset-x-0 z-50 flex justify-center px-3 pointer-events-none">
-      <div className="pointer-events-auto w-[96%] lg:w-[88%] max-w-7xl rounded-2xl border border-[#FFA012]/25 bg-[#FFA012]/[0.08] backdrop-blur-md shadow-[0_10px_40px_rgba(0,0,0,0.5)] px-4 sm:px-6 py-2.5 transition-all">
-        <div className="flex items-center justify-between gap-4">
+    <header className="fixed top-3 inset-x-0 z-50 flex justify-center px-2.5 sm:px-4 pointer-events-none">
+      <div className="pointer-events-auto w-full max-w-7xl lg:w-[94%] xl:w-[88%] rounded-2xl border border-[#E4E5E7] dark:border-[#FFA012]/25 bg-white/85 dark:bg-[#12100d]/80 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.08)] dark:shadow-[0_10px_40px_rgba(0,0,0,0.5)] px-3.5 sm:px-5 lg:px-6 py-2.5 transition-colors duration-200">
+        <div className="flex items-center justify-between gap-3 lg:gap-4">
           {/* Left: Avatar Ring + Shimmer Name */}
           <a
             href="#top"
             onClick={(e) => scrollTo(e, "top")}
             aria-label="Hasan T. — Scroll to top"
-            className="nav-brand flex items-center gap-3 cursor-pointer"
+            className="nav-brand flex items-center gap-2.5 sm:gap-3 cursor-pointer shrink-0"
           >
-            <span className="nav-logo-ring w-10 h-10 block">
+            <span className="nav-logo-ring w-9 h-9 sm:w-10 sm:h-10 block">
               <img
                 src="/images/hasan.jpg"
                 alt="Hasan Tareen (Hasan T.) portrait"
@@ -75,15 +88,15 @@ export function Navbar() {
                 className="nav-logo-img"
               />
             </span>
-            <span className="brand-shimmer font-bold tracking-[0.22em] text-base sm:text-lg uppercase">
+            <span className="brand-shimmer font-bold tracking-[0.2em] sm:tracking-[0.22em] text-sm sm:text-base lg:text-lg uppercase whitespace-nowrap">
               HASAN
             </span>
           </a>
 
-          {/* Center: Desktop Nav Links */}
+          {/* Center: Desktop Nav Links (lg+ to prevent crowding on portrait tablets) */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-1 lg:gap-2"
+            className="hidden lg:flex items-center gap-0.5 xl:gap-1.5"
           >
             {NAV_ITEMS.map((item) => {
               const active = activeId === item.id;
@@ -92,10 +105,10 @@ export function Navbar() {
                   key={item.id}
                   href={`#${item.id}`}
                   onClick={(e) => scrollTo(e, item.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all cursor-pointer ${
+                  className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-sm font-medium transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                     active
-                      ? "text-[#FFA012] bg-[#FFA012]/12 shadow-[0_0_16px_rgba(255,160,18,0.18)]"
-                      : "text-gray-300 hover:text-white hover:bg-white/[0.06]"
+                      ? "text-[#B45309] dark:text-[#FFA012] bg-[#FFA012]/12 shadow-[0_0_16px_rgba(255,160,18,0.14)]"
+                      : "text-[#52545B] dark:text-gray-300 hover:text-[#222325] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06]"
                   }`}
                 >
                   {item.label}
@@ -104,21 +117,31 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right: Social Icons */}
-          <div className="hidden md:flex items-center gap-2.5">
+          {/* Right: Icon-only Sun/Moon Theme Toggle + Social Icons */}
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              className="w-9 h-9 rounded-xl border border-[#E4E5E7] dark:border-white/15 bg-[#F7F7F7] dark:bg-white/[0.07] flex items-center justify-center text-[#B45309] dark:text-[#FFD012] hover:border-[#C87200]/60 dark:hover:border-[#FFA012]/60 hover:bg-[#EFEFEF] dark:hover:bg-[#FFA012]/12 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012]"
+            >
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+
             <a
               href="https://github.com/Lukilion"
               target="_blank"
               rel="noopener noreferrer me"
               aria-label="GitHub"
-              className="w-9 h-9 rounded-xl border border-white/10 bg-black/40 flex items-center justify-center hover:border-[#FFA012]/60 hover:bg-[#FFA012]/10 transition"
+              className="w-9 h-9 rounded-xl border border-[#E4E5E7] dark:border-white/10 bg-[#F7F7F7] dark:bg-black/40 flex items-center justify-center hover:border-[#C87200]/60 dark:hover:border-[#FFA012]/60 hover:bg-[#FFA012]/10 transition"
             >
               <img
                 src="https://cdn.simpleicons.org/github/FFFFFF"
                 alt="GitHub"
                 width={16}
                 height={16}
-                className="w-4 h-4"
+                className="w-4 h-4 icon-adaptive-white"
               />
             </a>
             <a
@@ -126,7 +149,7 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer me"
               aria-label="Upwork Profile"
-              className="w-9 h-9 rounded-xl border border-white/10 bg-black/40 flex items-center justify-center hover:border-[#14A800]/70 hover:bg-[#14A800]/15 transition"
+              className="w-9 h-9 rounded-xl border border-[#E4E5E7] dark:border-white/10 bg-[#F7F7F7] dark:bg-black/40 flex items-center justify-center hover:border-[#14A800]/70 hover:bg-[#14A800]/15 transition"
             >
               <img
                 src="https://cdn.simpleicons.org/upwork/14A800"
@@ -141,7 +164,7 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer me"
               aria-label="Fiverr Profile"
-              className="w-9 h-9 rounded-xl border border-white/10 bg-black/40 flex items-center justify-center hover:border-[#1DBF73]/70 hover:bg-[#1DBF73]/15 transition"
+              className="w-9 h-9 rounded-xl border border-[#E4E5E7] dark:border-white/10 bg-[#F7F7F7] dark:bg-black/40 flex items-center justify-center hover:border-[#1DBF73]/70 hover:bg-[#1DBF73]/15 transition"
             >
               <img
                 src="https://cdn.simpleicons.org/fiverr/1DBF73"
@@ -156,82 +179,106 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer me"
               aria-label="Reliablz Agency"
-              className="w-9 h-9 rounded-xl border border-white/10 bg-black/40 flex items-center justify-center hover:border-[#FFA012]/60 hover:bg-[#FFA012]/10 transition text-[#FFA012]"
+              className="w-9 h-9 rounded-xl border border-[#E4E5E7] dark:border-white/10 bg-[#F7F7F7] dark:bg-black/40 flex items-center justify-center hover:border-[#C87200]/60 dark:hover:border-[#FFA012]/60 hover:bg-[#FFA012]/10 transition text-[#B45309] dark:text-[#FFA012]"
             >
               <Globe className="w-4 h-4" />
             </a>
           </div>
 
-          {/* Mobile Hamburger */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen((p) => !p)}
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="md:hidden w-10 h-10 rounded-xl border border-[#FFA012]/30 bg-black/50 flex items-center justify-center text-[#FFA012] cursor-pointer"
-          >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          {/* Mobile & Tablet Controls: Icon-only Theme Toggle + Hamburger */}
+          <div className="flex lg:hidden items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              className="w-10 h-10 rounded-xl border border-[#E4E5E7] dark:border-white/15 bg-[#F7F7F7] dark:bg-black/50 flex items-center justify-center text-[#B45309] dark:text-[#FFD012] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012]"
+            >
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileOpen((p) => !p)}
+              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={mobileOpen}
+              className="w-10 h-10 rounded-xl border border-[#E4E5E7] dark:border-[#FFA012]/30 bg-[#F7F7F7] dark:bg-black/50 flex items-center justify-center text-[#B45309] dark:text-[#FFA012] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012]"
+            >
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Mobile & Tablet Drawer */}
         {mobileOpen && (
-          <div className="md:hidden mt-3 pt-3 border-t border-white/10 flex flex-col gap-1.5">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => scrollTo(e, item.id)}
-                className={`w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition cursor-pointer ${
-                  activeId === item.id
-                    ? "text-[#FFA012] bg-[#FFA012]/12"
-                    : "text-gray-300 hover:text-white hover:bg-white/[0.06]"
-                }`}
-              >
-                {item.label}
-              </a>
-            ))}
-            <div className="flex items-center gap-3 pt-2 mt-1 border-t border-white/10 px-2">
+          <div className="lg:hidden mt-3 pt-3 border-t border-[#E4E5E7] dark:border-white/10 flex flex-col gap-1.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={(e) => scrollTo(e, item.id)}
+                  className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition cursor-pointer ${
+                    activeId === item.id
+                      ? "text-[#B45309] dark:text-[#FFA012] bg-[#FFA012]/12"
+                      : "text-[#52545B] dark:text-gray-300 hover:text-[#222325] dark:hover:text-white hover:bg-black/[0.04] dark:hover:bg-white/[0.06]"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+            <div className="flex items-center gap-3 pt-2.5 mt-1 border-t border-[#E4E5E7] dark:border-white/10 px-1">
               <a
                 href="https://github.com/Lukilion"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-black/40 border border-white/10"
+                rel="noopener noreferrer me"
+                aria-label="GitHub"
+                className="w-10 h-10 rounded-xl bg-[#F7F7F7] dark:bg-black/40 border border-[#E4E5E7] dark:border-white/10 flex items-center justify-center"
               >
                 <img
                   src="https://cdn.simpleicons.org/github/FFFFFF"
                   alt="GitHub"
-                  className="w-4 h-4"
+                  width={16}
+                  height={16}
+                  className="w-4 h-4 icon-adaptive-white"
                 />
               </a>
               <a
                 href="https://www.upwork.com/freelancers/~01d420a534c350aa70"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-black/40 border border-white/10"
+                rel="noopener noreferrer me"
+                aria-label="Upwork Profile"
+                className="w-10 h-10 rounded-xl bg-[#F7F7F7] dark:bg-black/40 border border-[#E4E5E7] dark:border-white/10 flex items-center justify-center"
               >
                 <img
                   src="https://cdn.simpleicons.org/upwork/14A800"
                   alt="Upwork"
+                  width={16}
+                  height={16}
                   className="w-4 h-4"
                 />
               </a>
               <a
                 href="https://www.fiverr.com/kashaf_005"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-black/40 border border-white/10"
+                rel="noopener noreferrer me"
+                aria-label="Fiverr Profile"
+                className="w-10 h-10 rounded-xl bg-[#F7F7F7] dark:bg-black/40 border border-[#E4E5E7] dark:border-white/10 flex items-center justify-center"
               >
                 <img
                   src="https://cdn.simpleicons.org/fiverr/1DBF73"
                   alt="Fiverr"
+                  width={16}
+                  height={16}
                   className="w-4 h-4"
                 />
               </a>
               <a
                 href="https://reliablzz.com"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-black/40 border border-white/10 text-[#FFA012]"
+                rel="noopener noreferrer me"
+                aria-label="Reliablz Agency"
+                className="w-10 h-10 rounded-xl bg-[#F7F7F7] dark:bg-black/40 border border-[#E4E5E7] dark:border-white/10 flex items-center justify-center text-[#B45309] dark:text-[#FFA012]"
               >
                 <Globe className="w-4 h-4" />
               </a>
