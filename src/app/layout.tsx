@@ -137,7 +137,7 @@ export default function RootLayout({
         />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Montserrat:wght@400;500;600;700;800&family=Poiret+One&family=Roboto:wght@400;500;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Montserrat:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poiret+One&family=Roboto:wght@400;500;700&display=swap"
         />
         <meta property="og:image:secure_url" content={OG_IMAGE_URL} />
         <meta itemProp="image" content={OG_IMAGE_URL} />

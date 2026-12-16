@@ -939,11 +939,28 @@ section[id] {
   scroll-margin-top: 88px;
 }
 
+/* Snappy Self-Intro Presentation Entrance Motion */
+@keyframes introSnapIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.intro-snap-in {
+  animation: introSnapIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cube-orbit-ring,
   .cube-float-shell,
   .cube-ground-shadow,
-  .letter-ring {
+  .letter-ring,
+  .intro-snap-in {
     animation: none;
   }
 }

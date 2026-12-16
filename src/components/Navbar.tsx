@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Globe, Menu, Moon, Sun, X } from "lucide-react";
+import Link from "next/link";
+import { Globe, Menu, Moon, Play, Sun, X } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 
 const NAV_ITEMS = [
@@ -212,6 +213,14 @@ export function Navbar() {
         {mobileOpen && (
           <div className="lg:hidden mt-3 pt-3 border-t border-[#E4E5E7] dark:border-white/10 flex flex-col gap-1.5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              <Link
+                href="/intro"
+                onClick={() => setMobileOpen(false)}
+                className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-[#B45309] dark:text-[#FFD012] bg-[#FFA012]/10 hover:bg-[#FFA012]/20 transition inline-flex items-center gap-2"
+              >
+                <Play className="w-4 h-4 fill-current" />
+                Watch Intro Video
+              </Link>
               {NAV_ITEMS.map((item) => (
                 <a
                   key={item.id}
