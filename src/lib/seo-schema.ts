@@ -86,7 +86,19 @@ export function buildPortfolioJsonLd() {
         },
         breadcrumb: { "@id": breadcrumbId },
         dateCreated: "2026-12-15",
-        dateModified: "2026-12-15",
+        dateModified: "2026-12-17",
+      },
+      {
+        "@type": "VideoObject",
+        "@id": `${SITE_URL}/#intro-video`,
+        name: "Hasan T. — Full-Stack Developer, WordPress & Technical SEO Specialist Introduction",
+        description:
+          "30-second introduction to Hasan Tareen (Hasan T.), Top-Rated Upwork & Level 2 Fiverr Full-Stack Developer, WordPress Engineer, Technical SEO Specialist, and CEO of Reliablz.",
+        thumbnailUrl: OG_IMAGE_URL,
+        contentUrl: `${SITE_URL}/videos/hasan-intro.mp4`,
+        uploadDate: "2026-12-17T00:00:00Z",
+        duration: "PT32S",
+        creator: { "@id": personId },
       },
       {
         "@type": "BreadcrumbList",
