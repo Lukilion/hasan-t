@@ -1,13 +1,19 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import { Calendar, Clock, ExternalLink, MapPin } from "lucide-react";
 import { ExperienceEntry } from "@/data/types";
+import { buildDisclosurePanelId, toggleKeyInSet } from "@/utils/disclosure";
 import { SectionHeading } from "./SectionHeading";
+import { CircleChevronIcon, CollapsiblePanel } from "./ThinLineDisclosure";
 
 export function ExperienceTimeline({
   entries,
 }: {
   entries: ExperienceEntry[];
 }) {
+  const [openEntryIds, setOpenEntryIds] = useState<Set<string>>(() => new Set());
+
   return (
     <section
       id="experience"
@@ -24,6 +30,9 @@ export function ExperienceTimeline({
           <div className="flex flex-col gap-8 sm:gap-10 max-w-2xl mx-auto lg:max-w-none">
             {entries.map((entry, idx) => {
               const isLeft = idx % 2 === 0;
+              const isOpen = openEntryIds.has(entry.id);
+              const panelId = buildDisclosurePanelId("experience-desc", entry.id);
+
               return (
                 <div
                   key={entry.id}
@@ -68,11 +77,50 @@ export function ExperienceTimeline({
                             color: entry.accent,
                           }}
                         >
-                          {entry.role}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setOpenEntryIds((prev) =>
+                                toggleKeyInSet(prev, entry.id)
+                              )
+                            }
+                            aria-expanded={isOpen}
+                            aria-controls={panelId}
+                            aria-label={`Toggle details for ${entry.role}`}
+                            className="group w-full flex items-center justify-between gap-3 text-left cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012]"
+                          >
+                            <span>{entry.role}</span>
+                            <CircleChevronIcon
+                              isOpen={isOpen}
+                              size="md"
+                              className="text-[#74767E] dark:text-white/50 group-hover:text-[#222325] dark:group-hover:text-white"
+                              accentColor={entry.accent}
+                            />
+                          </button>
                         </h3>
                         <p className="text-sm sm:text-base font-semibold mt-0.5 text-[#52545B] dark:text-white/80">
                           {entry.organization}
                         </p>
+
+                        <CollapsiblePanel id={panelId} isOpen={isOpen}>
+                          <div className="pt-3.5 mt-3.5 border-t border-[#E4E5E7] dark:border-white/10 space-y-3">
+                            <p className="text-sm text-[#52545B] dark:text-gray-300 leading-relaxed">
+                              {entry.intro}
+                            </p>
+
+                            <ul className="space-y-2 text-xs sm:text-sm text-[#52545B] dark:text-gray-300">
+                              {entry.bullets.map((b) => (
+                                <li key={b} className="flex items-start gap-2.5">
+                                  <span
+                                    className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0"
+                                    style={{ background: entry.accent }}
+                                  />
+                                  <span className="leading-relaxed">{b}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        </CollapsiblePanel>
                       </div>
 
                       <div className="flex flex-wrap gap-2 text-xs">
@@ -89,22 +137,6 @@ export function ExperienceTimeline({
                           {entry.mode}
                         </span>
                       </div>
-
-                      <p className="text-sm text-[#52545B] dark:text-gray-300 leading-relaxed">
-                        {entry.intro}
-                      </p>
-
-                      <ul className="space-y-2 text-xs sm:text-sm text-[#52545B] dark:text-gray-300">
-                        {entry.bullets.map((b) => (
-                          <li key={b} className="flex items-start gap-2.5">
-                            <span
-                              className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0"
-                              style={{ background: entry.accent }}
-                            />
-                            <span className="leading-relaxed">{b}</span>
-                          </li>
-                        ))}
-                      </ul>
 
                       {entry.proofLinks.length > 0 && (
                         <div className="pt-2 space-y-2">

@@ -1,6 +1,7 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
+import { CircleChevronIcon, CollapsiblePanel } from "./ThinLineDisclosure";
 
 const QUICK_LINKS = [
   { id: "top", label: "Back to Top" },
@@ -37,6 +38,7 @@ const FOOTER_SOCIALS = [
 ];
 
 export function Footer() {
+  const [isBioOpen, setIsBioOpen] = useState(false);
   const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault();
     if (id === "top") {
@@ -74,16 +76,31 @@ export function Footer() {
                   HASAN T.
                 </div>
                 <div className="h-[2px] w-24 mt-1 rounded-full bg-gradient-to-r from-[#FFA012] via-[#FFD012] to-transparent" />
-                <div className="text-xs text-[#74767E] dark:text-gray-400 mt-1">
-                  Full-Stack Developer &amp; CEO, Reliablz
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsBioOpen((prev) => !prev)}
+                  aria-expanded={isBioOpen}
+                  aria-controls="footer-bio-panel"
+                  aria-label="Toggle footer bio description"
+                  className="group mt-1 inline-flex items-center gap-1.5 text-xs text-[#74767E] dark:text-gray-400 hover:text-[#B45309] dark:hover:text-[#FFD012] cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012]"
+                >
+                  <span>Full-Stack Developer &amp; CEO, Reliablz</span>
+                  <CircleChevronIcon
+                    isOpen={isBioOpen}
+                    size="xs"
+                    className="text-[#74767E] dark:text-white/50 group-hover:text-[#B45309] dark:group-hover:text-[#FFD012]"
+                    accentColor="#FFA012"
+                  />
+                </button>
               </div>
             </div>
-            <p className="text-xs sm:text-sm text-[#74767E] dark:text-gray-400 leading-relaxed max-w-sm">
-              Hasan Tareen (Hasan T.) — Architecting reliable web platforms,
-              e-commerce ecosystems, and SEO-driven growth systems from Lahore,
-              Pakistan for businesses worldwide.
-            </p>
+            <CollapsiblePanel id="footer-bio-panel" isOpen={isBioOpen}>
+              <p className="text-xs sm:text-sm text-[#74767E] dark:text-gray-400 leading-relaxed max-w-sm">
+                Hasan Tareen (Hasan T.) — Architecting reliable web platforms,
+                e-commerce ecosystems, and SEO-driven growth systems from Lahore,
+                Pakistan for businesses worldwide.
+              </p>
+            </CollapsiblePanel>
             <p className="text-xs font-mono tracking-widest text-[#B45309] dark:text-[#FFA012]">
               Build . Scale . Lead ;
             </p>

@@ -2,7 +2,9 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { AchievementCardData } from "@/data/types";
+import { buildDisclosurePanelId } from "@/utils/disclosure";
 import { SectionHeading } from "./SectionHeading";
+import { CircleChevronIcon, CollapsiblePanel } from "./ThinLineDisclosure";
 
 function FlipAchievementCard({
   item,
@@ -13,6 +15,8 @@ function FlipAchievementCard({
 }) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [revealed, setRevealed] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const panelId = buildDisclosurePanelId("achievement-desc", item.category);
 
   useEffect(() => {
     const el = ref.current;
@@ -35,7 +39,7 @@ function FlipAchievementCard({
       <div className={`achievement-flipper ${revealed ? "" : "is-back"}`}>
         {/* Front Face */}
         <div
-          className="achievement-front portfolio-card relative rounded-2xl p-6 min-h-[196px] flex flex-col justify-between overflow-hidden hover:-translate-y-1"
+          className="achievement-front portfolio-card relative rounded-2xl p-5 sm:p-6 min-h-[146px] flex flex-col justify-between overflow-hidden hover:-translate-y-1"
           style={{
             border: `1px solid ${item.accent}35`,
           }}
@@ -64,20 +68,37 @@ function FlipAchievementCard({
             </div>
           </div>
 
-          <div className="my-3">
-            <div
-              className="section-title text-3xl sm:text-4xl font-black tracking-wide"
-              style={{
-                color: item.accent,
-              }}
+          <div className="mt-3">
+            <button
+              type="button"
+              onClick={() => setIsOpen((prev) => !prev)}
+              aria-expanded={isOpen}
+              aria-controls={panelId}
+              aria-label={`Toggle description for ${item.category}`}
+              className="group w-full flex items-center justify-between gap-3 text-left cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012]"
             >
-              {item.metric}
-            </div>
-          </div>
+              <span
+                className="section-title text-3xl sm:text-4xl font-black tracking-wide"
+                style={{
+                  color: item.accent,
+                }}
+              >
+                {item.metric}
+              </span>
+              <CircleChevronIcon
+                isOpen={isOpen}
+                size="sm"
+                className="text-[#74767E] dark:text-white/50 group-hover:text-[#222325] dark:group-hover:text-white"
+                accentColor={item.accent}
+              />
+            </button>
 
-          <p className="text-xs sm:text-sm text-[#52545B] dark:text-gray-300 leading-relaxed">
-            {item.description}
-          </p>
+            <CollapsiblePanel id={panelId} isOpen={isOpen}>
+              <p className="pt-3 mt-3 border-t border-[#E4E5E7] dark:border-white/10 text-xs sm:text-sm text-[#52545B] dark:text-gray-300 leading-relaxed">
+                {item.description}
+              </p>
+            </CollapsiblePanel>
+          </div>
         </div>
 
         {/* Back Face (3D Flip Reveal) */}

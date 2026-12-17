@@ -1,12 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { HelpCircle } from "lucide-react";
 import { PORTFOLIO_FAQS } from "@/lib/seo-schema";
+import { toggleSingleIndex } from "@/utils/disclosure";
 import { SectionHeading } from "./SectionHeading";
+import { CircleChevronIcon, CollapsiblePanel } from "./ThinLineDisclosure";
 
 export function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <section
@@ -50,8 +52,8 @@ export function FaqSection() {
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={panelId}
-                    onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left cursor-pointer group"
+                    onClick={() => setOpenIndex((prev) => toggleSingleIndex(prev, idx))}
+                    className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FFA012]"
                   >
                     <span className="flex items-center gap-3 min-w-0">
                       <HelpCircle
@@ -65,25 +67,21 @@ export function FaqSection() {
                         {faq.question}
                       </span>
                     </span>
-                    <ChevronDown
-                      className={`w-4 h-4 shrink-0 text-[#B45309] dark:text-[#FFA012] transition-transform duration-300 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
+                    <CircleChevronIcon
+                      isOpen={isOpen}
+                      size="sm"
+                      className="text-[#74767E] dark:text-white/55 group-hover:text-[#B45309] dark:group-hover:text-[#FFD012]"
+                      accentColor="#FFA012"
                     />
                   </button>
                 </h3>
 
                 {/* Keep answers in SSR DOM for full search engine crawlability */}
-                <div
-                  id={panelId}
-                  className={
-                    isOpen
-                      ? "px-5 sm:px-6 pb-5 pt-0 text-sm text-[#52545B] dark:text-gray-300 leading-relaxed border-t border-[#E4E5E7] dark:border-white/[0.06]"
-                      : "hidden"
-                  }
-                >
-                  <p className="pt-3.5 pl-7">{faq.answer}</p>
-                </div>
+                <CollapsiblePanel id={panelId} isOpen={isOpen}>
+                  <div className="px-5 sm:px-6 pb-5 pt-0 text-sm text-[#52545B] dark:text-gray-300 leading-relaxed border-t border-[#E4E5E7] dark:border-white/[0.06]">
+                    <p className="pt-3.5 pl-7">{faq.answer}</p>
+                  </div>
+                </CollapsiblePanel>
               </article>
             );
           })}

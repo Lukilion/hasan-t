@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Play } from "lucide-react";
 import { HeroCube } from "./HeroCube";
+import { CircleChevronIcon, CollapsiblePanel } from "./ThinLineDisclosure";
 
 const HERO_PILLS = [
   {
@@ -35,6 +36,7 @@ const HERO_PILLS = [
 
 export function HeroSection() {
   const [pillIdx, setPillIdx] = useState(0);
+  const [isBioOpen, setIsBioOpen] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -62,31 +64,53 @@ export function HeroSection() {
             HASAN T.
           </h1>
 
-          <h2 className="text-lg sm:text-2xl xl:text-3xl font-medium text-[#222325] dark:text-white">
-            Full-Stack Developer &amp;{" "}
-            <span className="text-[#B45309] dark:text-[#FFD012]">CEO, Reliablz</span>
-          </h2>
+          <div className="w-full max-w-2xl flex flex-col items-center lg:items-start">
+            <h2 className="text-lg sm:text-2xl xl:text-[1.7rem] font-medium text-[#222325] dark:text-white leading-snug">
+              <button
+                type="button"
+                onClick={() => setIsBioOpen((prev) => !prev)}
+                aria-expanded={isBioOpen}
+                aria-controls="hero-bio-panel"
+                aria-label="Toggle bio description"
+                className="group inline text-center lg:text-left cursor-pointer rounded-lg py-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012]"
+              >
+                <span>
+                  Full-Stack Developer &amp;{" "}
+                  <span className="text-[#B45309] dark:text-[#FFD012]">CEO, Reliablz</span>
+                </span>
+                <CircleChevronIcon
+                  isOpen={isBioOpen}
+                  size="md"
+                  className="inline-block align-middle ml-2.5 -mt-0.5 text-[#74767E] dark:text-white/55 group-hover:text-[#B45309] dark:group-hover:text-[#FFD012]"
+                  accentColor="#FFA012"
+                />
+              </button>
+            </h2>
 
-          <p className="text-[#52545B] dark:text-gray-300 leading-relaxed text-sm sm:text-base lg:text-lg max-w-xl">
-            I&apos;m <b className="text-[#222325] dark:text-white font-semibold">Hasan Tareen</b> —
-            architecting high-performance{" "}
-            <b className="text-[#222325] dark:text-white font-semibold">full-stack web applications</b>,{" "}
-            <b className="text-[#222325] dark:text-white font-semibold">conversion-engineered WordPress &amp; Next.js platforms</b>, and{" "}
-            <b className="text-[#222325] dark:text-white font-semibold">technical &amp; local SEO systems</b>{" "}
-            from Lahore, Pakistan for global founders across Canada, the US, UK,
-            Europe, and Southeast Asia. As Founder &amp; CEO of{" "}
-            <a
-              href="https://reliablzz.com"
-              target="_blank"
-              rel="noopener noreferrer me"
-              className="text-[#B45309] dark:text-[#FFA012] underline decoration-[#B45309]/40 dark:decoration-[#FFA012]/40 underline-offset-4 hover:text-[#92400E] dark:hover:text-[#FFD012]"
-            >
-              Reliablz
-            </a>
-            , I turn complex ideas into fast, reliable digital products with{" "}
-            <b className="text-[#222325] dark:text-white font-semibold">100% Job Success</b> and{" "}
-            <b className="text-[#222325] dark:text-white font-semibold">113+ completed client deliveries</b>.
-          </p>
+            <CollapsiblePanel id="hero-bio-panel" isOpen={isBioOpen} className="w-full">
+              <p className="pt-3 text-[#52545B] dark:text-gray-300 leading-relaxed text-sm sm:text-base lg:text-lg max-w-xl">
+                I&apos;m <b className="text-[#222325] dark:text-white font-semibold">Hasan Tareen</b> —
+                architecting high-performance{" "}
+                <b className="text-[#222325] dark:text-white font-semibold">full-stack web applications</b>,{" "}
+                <b className="text-[#222325] dark:text-white font-semibold">conversion-engineered WordPress &amp; Next.js platforms</b>, and{" "}
+                <b className="text-[#222325] dark:text-white font-semibold">technical &amp; local SEO systems</b>{" "}
+                from Lahore, Pakistan for global founders across Canada, the US, UK,
+                Europe, and Southeast Asia. As Founder &amp; CEO of{" "}
+                <a
+                  href="https://reliablzz.com"
+                  target="_blank"
+                  rel="noopener noreferrer me"
+                  tabIndex={isBioOpen ? 0 : -1}
+                  className="text-[#B45309] dark:text-[#FFA012] underline decoration-[#B45309]/40 dark:decoration-[#FFA012]/40 underline-offset-4 hover:text-[#92400E] dark:hover:text-[#FFD012]"
+                >
+                  Reliablz
+                </a>
+                , I turn complex ideas into fast, reliable digital products with{" "}
+                <b className="text-[#222325] dark:text-white font-semibold">100% Job Success</b> and{" "}
+                <b className="text-[#222325] dark:text-white font-semibold">113+ completed client deliveries</b>.
+              </p>
+            </CollapsiblePanel>
+          </div>
 
           {/* Rotating 3D Flip Skill Pill + Watch Intro Video Button */}
           <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-3.5 max-w-full">

@@ -4,19 +4,15 @@ import { HeroSection } from "@/components/HeroSection";
 import { ProjectsTimeline } from "@/components/ProjectsTimeline";
 import { AchievementsBento } from "@/components/AchievementsBento";
 import { ExperienceTimeline } from "@/components/ExperienceTimeline";
-import { SkillsSection } from "@/components/SkillsSection";
+import { TechnicalExpertiseShowcase } from "@/components/TechnicalExpertiseShowcase";
 import { LeadershipCard } from "@/components/LeadershipCard";
 import { FaqSection } from "@/components/FaqSection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 import {
   BOTTOM_ACHIEVEMENTS,
-  CORE_SKILLS,
   EXPERIENCE_ENTRIES,
   FEATURED_PROJECTS,
-  FRAMEWORKS_SKILLS,
-  LANGUAGES_SKILLS,
-  TOOLS_SKILLS,
   TOP_ACHIEVEMENTS,
 } from "@/data/portfolio";
 
@@ -32,12 +28,7 @@ export default function HomePage() {
           bottomCards={BOTTOM_ACHIEVEMENTS}
         />
         <ExperienceTimeline entries={EXPERIENCE_ENTRIES} />
-        <SkillsSection
-          coreSkills={CORE_SKILLS}
-          languages={LANGUAGES_SKILLS}
-          frameworks={FRAMEWORKS_SKILLS}
-          tools={TOOLS_SKILLS}
-        />
+        <TechnicalExpertiseShowcase />
         <LeadershipCard />
         <FaqSection />
         <ContactSection />

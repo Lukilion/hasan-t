@@ -13,7 +13,9 @@ import {
   UserCheck,
 } from "lucide-react";
 import { PortfolioProject } from "@/data/types";
+import { buildDisclosurePanelId, toggleKeyInSet } from "@/utils/disclosure";
 import { SectionHeading } from "./SectionHeading";
+import { CircleChevronIcon, CollapsiblePanel } from "./ThinLineDisclosure";
 
 interface ProjectsTimelineProps {
   projects: PortfolioProject[];
@@ -21,6 +23,7 @@ interface ProjectsTimelineProps {
 
 export function ProjectsTimeline({ projects }: ProjectsTimelineProps) {
   const [showAll, setShowAll] = useState(false);
+  const [openProjectIds, setOpenProjectIds] = useState<Set<string>>(() => new Set());
 
   return (
     <section
@@ -45,6 +48,8 @@ export function ProjectsTimeline({ projects }: ProjectsTimelineProps) {
             {projects.map((project, index) => {
               const isLeft = index % 2 === 0;
               const isCollapsed = !showAll && index >= 6;
+              const isDescOpen = openProjectIds.has(project.id);
+              const descPanelId = buildDisclosurePanelId("project-desc", project.id);
               return (
                 <div
                   key={project.id}
@@ -92,66 +97,107 @@ export function ProjectsTimeline({ projects }: ProjectsTimelineProps) {
                     <div className="card-grain pointer-events-none absolute inset-0" />
 
                     <div className="relative z-10 space-y-4">
-                      {/* Header Row: Icon + Title + Location/Rating */}
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex items-center gap-3 min-w-0">
-                          <div
-                            className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 overflow-hidden p-1.5"
-                            style={{
-                              background: `${project.accent}18`,
-                              border: `1px solid ${project.accent}45`,
-                              boxShadow: `0 0 16px ${project.accent}20`,
-                            }}
-                          >
-                            {project.iconUrl ? (
-                              <img
-                                src={project.iconUrl}
-                                alt={`${project.title} icon`}
-                                width={28}
-                                height={28}
-                                loading="lazy"
-                                decoding="async"
-                                className="w-6 h-6 sm:w-7 sm:h-7 object-contain rounded"
-                              />
-                            ) : (
-                              <Globe
-                                className="w-5 h-5"
-                                style={{ color: project.accent }}
-                              />
-                            )}
-                          </div>
-                          <div className="min-w-0">
-                            <h3
-                              className="text-lg sm:text-2xl font-bold tracking-tight break-words"
+                      {/* Header Row: Icon + Title with Thin-Line Dropdown + Rating */}
+                      <div>
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="flex items-center gap-3 min-w-0">
+                            <div
+                              className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 overflow-hidden p-1.5"
                               style={{
-                                color: project.accent,
+                                background: `${project.accent}18`,
+                                border: `1px solid ${project.accent}45`,
+                                boxShadow: `0 0 16px ${project.accent}20`,
                               }}
                             >
-                              {project.title}
-                            </h3>
-                            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs text-[#74767E] dark:text-gray-400 mt-0.5">
-                              <span className="inline-flex items-center gap-1 text-[#222325]/90 dark:text-white/80 font-medium">
-                                <UserCheck className="w-3.5 h-3.5 text-[#B45309] dark:text-[#FFA012] shrink-0" />
-                                {project.client}
-                              </span>
-                              {project.location && (
-                                <>
-                                  <span>·</span>
-                                  <span className="text-[#74767E] dark:text-gray-400">
-                                    {project.location}
-                                  </span>
-                                </>
+                              {project.iconUrl ? (
+                                <img
+                                  src={project.iconUrl}
+                                  alt={`${project.title} icon`}
+                                  width={28}
+                                  height={28}
+                                  loading="lazy"
+                                  decoding="async"
+                                  className="w-6 h-6 sm:w-7 sm:h-7 object-contain rounded"
+                                />
+                              ) : (
+                                <Globe
+                                  className="w-5 h-5"
+                                  style={{ color: project.accent }}
+                                />
                               )}
                             </div>
+                            <div className="min-w-0">
+                              <h3
+                                className="text-lg sm:text-2xl font-bold tracking-tight break-words"
+                                style={{
+                                  color: project.accent,
+                                }}
+                              >
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setOpenProjectIds((prev) =>
+                                      toggleKeyInSet(prev, project.id)
+                                    )
+                                  }
+                                  aria-expanded={isDescOpen}
+                                  aria-controls={descPanelId}
+                                  aria-label={`Toggle description for ${project.title}`}
+                                  className="group inline text-left cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012]"
+                                >
+                                  <span>{project.title}</span>
+                                  <CircleChevronIcon
+                                    isOpen={isDescOpen}
+                                    size="sm"
+                                    className="inline-block align-middle ml-2 -mt-0.5 text-[#74767E] dark:text-white/50 group-hover:text-[#222325] dark:group-hover:text-white"
+                                    accentColor={project.accent}
+                                  />
+                                </button>
+                              </h3>
+                              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs text-[#74767E] dark:text-gray-400 mt-0.5">
+                                <span className="inline-flex items-center gap-1 text-[#222325]/90 dark:text-white/80 font-medium">
+                                  <UserCheck className="w-3.5 h-3.5 text-[#B45309] dark:text-[#FFA012] shrink-0" />
+                                  {project.client}
+                                </span>
+                                {project.location && (
+                                  <>
+                                    <span>·</span>
+                                    <span className="text-[#74767E] dark:text-gray-400">
+                                      {project.location}
+                                    </span>
+                                  </>
+                                )}
+                              </div>
+                            </div>
                           </div>
+
+                          {project.rating && (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFA012]/12 border border-[#C87200]/35 dark:border-[#FFA012]/35 text-[#9A4E00] dark:text-[#FFD012] text-xs font-bold shrink-0">
+                              <Star className="w-3 h-3 fill-[#C87200] dark:fill-[#FFD012]" />
+                              {project.rating}
+                            </span>
+                          )}
                         </div>
 
-                        {project.rating && (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFA012]/12 border border-[#C87200]/35 dark:border-[#FFA012]/35 text-[#9A4E00] dark:text-[#FFD012] text-xs font-bold shrink-0">
-                            <Star className="w-3 h-3 fill-[#C87200] dark:fill-[#FFD012]" />
-                            {project.rating}
-                          </span>
-                        )}
+                        {/* Collapsible Project Description & Verified Client Quote */}
+                        <CollapsiblePanel id={descPanelId} isOpen={isDescOpen}>
+                          <div className="pt-3.5 mt-3.5 border-t border-[#E4E5E7] dark:border-white/10 space-y-3">
+                            <p className="text-sm text-[#52545B] dark:text-gray-300 leading-relaxed">
+                              {project.description}
+                            </p>
+                            {project.clientQuote && (
+                              <div className="rounded-xl border border-[#E4E5E7] dark:border-white/10 bg-[#F7F7F7] dark:bg-white/[0.03] px-3.5 py-2.5 flex items-start gap-2.5">
+                                <Quote
+                                  className="w-4 h-4 shrink-0 mt-0.5"
+                                  style={{ color: project.accent }}
+                                />
+                                <p className="text-xs italic text-[#52545B] dark:text-gray-300 leading-relaxed">
+                                  &ldquo;{project.clientQuote}&rdquo;
+                                </p>
+                              </div>
+                            )}
+                          </div>
+                        </CollapsiblePanel>
                       </div>
 
                       {/* Framed Visual Showcase Banner */}
@@ -219,23 +265,6 @@ export function ProjectsTimeline({ projects }: ProjectsTimelineProps) {
                         )}
                       </div>
 
-                      {/* Tagline & Summary */}
-                      <p className="text-sm text-[#52545B] dark:text-gray-300 leading-relaxed">
-                        {project.description}
-                      </p>
-
-                      {/* Verified Client Quote if present */}
-                      {project.clientQuote && (
-                        <div className="rounded-xl border border-[#E4E5E7] dark:border-white/10 bg-[#F7F7F7] dark:bg-white/[0.03] px-3.5 py-2.5 flex items-start gap-2.5">
-                          <Quote
-                            className="w-4 h-4 shrink-0 mt-0.5"
-                            style={{ color: project.accent }}
-                          />
-                          <p className="text-xs italic text-[#52545B] dark:text-gray-300 leading-relaxed">
-                            &ldquo;{project.clientQuote}&rdquo;
-                          </p>
-                        </div>
-                      )}
 
                       {/* Exact Date Range & Duration */}
                       <div className="flex flex-wrap items-center gap-3 text-xs text-[#62646A] dark:text-gray-400">

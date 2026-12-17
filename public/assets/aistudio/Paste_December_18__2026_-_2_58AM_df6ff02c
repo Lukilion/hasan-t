@@ -1,0 +1,890 @@
+Replace ONLY the existing **"Technical Expertise"** (or Skills / Stack) section of my portfolio page with the upgraded interactive dark Technical Expertise showcase provided below. Do not modify, delete, or restyle any other section of my website (navbar, hero, projects, experience, footer, routing, or existing metadata).
+
+### Integration Rules
+1. **Locate & Replace Only the Skills Section**: Find the existing Technical Expertise / Skills section in my portfolio and swap it out for `<TechnicalExpertiseShowcase />`. Preserve the `#skills` section anchor so existing navigation links continue to scroll directly to it.
+2. **Preserve Existing Dependencies & Fonts**: Ensure `lucide-react` is installed (install it only if missing). Keep my existing font setup; if `font-display` is not already configured in Tailwind, fall back cleanly to my site's existing heading font or `font-sans`.
+3. **Avoid Chromium Compositor Ghosting**: Do NOT add CSS `mask-image` on the marquee wrapper or `will-change: transform` on the animated `<ul>` rows — rely strictly on the pure `translateX` keyframes and the layered gradient scrim overlays included below so tiles render razor-sharp without ghosting.
+4. **Match Exact Layering & Behavior**:
+   - **Layer 1 (`logoBackdrop`)**: Full-bleed 4-row alternating marquee of borderless floating logo + wordmark + centered subtitle lockups flowing across the entire card width, with `aria-hidden="true"` on duplicated items and rows 3–4, pausing on hover.
+   - **Layer 2 (`viewerScrim`)**: Smooth horizontal fade to `#0B0C10` behind the left accordion (no hard vertical divider), dynamic active-domain radial spotlight centered over the right visual area (`at 69% 48%`), soft top/bottom edge vignettes, and a mobile top readability scrim.
+   - **Layer 3 (`viewerLeft` + `viewerVisual`)**: 4-domain accessible accordion (`role="tablist"`, `aria-selected`, `aria-expanded`) with right-arrow indicators on inactive rows, elevated dark glass active panel with a fixed `min-h-[120px]` body and 5-second auto-advance progress bar, stacked circular Up/Down stepper buttons, pause/resume cycle toggle, and a glowing floating `<code>` chip centered over the right spotlight.
+   - **Below the Frame**: Centered caption beneath the showcase container, followed by a toggleable 4-Layer Production Stack Architecture tree and 4-column Skill Taxonomy (`Explore stack tree` / `Hide stack tree`).
+5. **Verify Before Finishing**: Confirm TypeScript and build pass cleanly, test clicking each domain tab, clicking Up/Down steppers (including wrap-around), toggling the stack tree, and check mobile (`390px`) for zero horizontal overflow.
+
+---
+
+### File 1: Append to Global CSS (`src/index.css` or `app/globals.css`)
+
+```css
+/* Marquee animations for Technical Expertise Showcase (compositor-only transforms) */
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 40s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 44s linear infinite;
+}
+
+.animate-marquee-left-slow {
+  animation: marquee-left 50s linear infinite;
+}
+
+.animate-marquee-right-slow {
+  animation: marquee-right 54s linear infinite;
+}
+
+.marquee-paused {
+  animation-play-state: paused !important;
+}
+
+/* Progress bar animation for active technical tab auto-advance */
+@keyframes tab-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-tab-progress {
+  transform-origin: left center;
+  animation: tab-progress 5000ms linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-marquee-left-slow,
+  .animate-marquee-right-slow,
+  .animate-tab-progress {
+    animation: none !important;
+  }
+}
+```
+
+---
+
+### File 2: Create `src/data/techExpertiseData.ts`
+
+```ts
+export type TechCategoryId = 'fullstack' | 'seo' | 'cloud-payments' | 'wordpress-cms';
+
+export interface TechCategory {
+  id: TechCategoryId;
+  title: string;
+  shortLabel: string;
+  description: string;
+  codeChip: string;
+  codeContext: string;
+  accentHex: string;
+  glowRgba: string;
+  borderRgba: string;
+  badgeBgRgba: string;
+}
+
+export interface TechTile {
+  id: string;
+  name: string;
+  subtitle: string;
+  iconKey: string;
+  categories: TechCategoryId[];
+  row: 0 | 1 | 2 | 3;
+}
+
+export const TECH_CATEGORIES: TechCategory[] = [
+  {
+    id: 'fullstack',
+    title: 'Full-Stack & Next.js',
+    shortLabel: 'Full-Stack',
+    description:
+      'Architect production Next.js 16, React 19, and strict TypeScript platforms — from two-sided SaaS marketplaces to 43 browser-native WASM utilities.',
+    codeChip: 'GET /api/marketplace',
+    codeContext: 'Next.js 16 · React 19 · TypeScript · REST APIs',
+    accentHex: '#22D3EE',
+    glowRgba: 'rgba(34, 211, 238, 0.24)',
+    borderRgba: 'rgba(34, 211, 238, 0.45)',
+    badgeBgRgba: 'rgba(13, 30, 38, 0.92)',
+  },
+  {
+    id: 'seo',
+    title: 'Technical & Local SEO',
+    shortLabel: 'Technical SEO',
+    description:
+      'Resolve 3,000+ page crawl issues, canonical conflicts, Schema.org JSON-LD graphs, and Core Web Vitals bottlenecks for regional search dominance.',
+    codeChip: '{ schema { localBusiness } }',
+    codeContext: '3,028+ Title Tags · Canonicals · CWV · Yoast SEO',
+    accentHex: '#E879F9',
+    glowRgba: 'rgba(232, 121, 249, 0.24)',
+    borderRgba: 'rgba(232, 121, 249, 0.45)',
+    badgeBgRgba: 'rgba(36, 15, 42, 0.92)',
+  },
+  {
+    id: 'cloud-payments',
+    title: 'Payments, Cloud & Infra',
+    shortLabel: 'Cloud & Payments',
+    description:
+      'Wire global & local payout rails — Stripe Connect Express, Payoneer, Raast IBAN, Vercel Edge, Firebase, and hardened DMARC/DKIM/SPF DNS.',
+    codeChip: 'Connect Stripe & Payoneer',
+    codeContext: '8+ Payment Rails · Vercel · Firebase · StackCP DNS',
+    accentHex: '#10B981',
+    glowRgba: 'rgba(16, 185, 129, 0.24)',
+    borderRgba: 'rgba(16, 185, 129, 0.45)',
+    badgeBgRgba: 'rgba(12, 34, 28, 0.92)',
+  },
+  {
+    id: 'wordpress-cms',
+    title: 'WordPress & CMS',
+    shortLabel: 'WordPress CMS',
+    description:
+      'Engineer custom PHP 8.4 plugins, WooCommerce storefronts, reusable city landing blueprints, and sub-second StackCache CDN builds.',
+    codeChip: 'reliablzShell.v2_2',
+    codeContext: 'WordPress · PHP 8.4 · WooCommerce · Custom Plugins',
+    accentHex: '#F59E0B',
+    glowRgba: 'rgba(245, 158, 11, 0.24)',
+    borderRgba: 'rgba(245, 158, 11, 0.45)',
+    badgeBgRgba: 'rgba(38, 26, 10, 0.92)',
+  },
+];
+
+export const TECH_TILES: TechTile[] = [
+  // Row 0
+  { id: 'nextjs', name: 'Next.js 16', subtitle: 'App Router & Edge', iconKey: 'nextjs', categories: ['fullstack', 'cloud-payments'], row: 0 },
+  { id: 'wordpress', name: 'WordPress', subtitle: 'Custom CMS & Plugins', iconKey: 'wordpress', categories: ['wordpress-cms', 'seo'], row: 0 },
+  { id: 'typescript', name: 'TypeScript', subtitle: 'Strict Full-Stack', iconKey: 'typescript', categories: ['fullstack'], row: 0 },
+  { id: 'stripe', name: 'Stripe Connect', subtitle: 'Express & Checkout', iconKey: 'stripe', categories: ['cloud-payments', 'fullstack'], row: 0 },
+  { id: 'schema', name: 'Schema.org', subtitle: 'JSON-LD Structured', iconKey: 'schema', categories: ['seo'], row: 0 },
+  { id: 'vercel', name: 'Vercel Edge', subtitle: 'Zero-Downtime Deploy', iconKey: 'vercel', categories: ['cloud-payments', 'fullstack'], row: 0 },
+
+  // Row 1
+  { id: 'react', name: 'React 19', subtitle: 'Interactive UI', iconKey: 'react', categories: ['fullstack'], row: 1 },
+  { id: 'yoast', name: 'Yoast SEO', subtitle: 'On-Page Architecture', iconKey: 'seo', categories: ['seo', 'wordpress-cms'], row: 1 },
+  { id: 'php', name: 'PHP 8.4', subtitle: 'WP Shell & APIs', iconKey: 'php', categories: ['wordpress-cms'], row: 1 },
+  { id: 'payoneer', name: 'Payoneer', subtitle: 'Global Payouts', iconKey: 'payoneer', categories: ['cloud-payments'], row: 1 },
+  { id: 'tailwind', name: 'Tailwind CSS', subtitle: 'Design Systems', iconKey: 'tailwind', categories: ['fullstack', 'wordpress-cms'], row: 1 },
+  { id: 'searchconsole', name: 'Search Console', subtitle: 'Crawl & Canonicals', iconKey: 'searchconsole', categories: ['seo'], row: 1 },
+
+  // Row 2
+  { id: 'woocommerce', name: 'WooCommerce', subtitle: 'E-Commerce Stores', iconKey: 'woocommerce', categories: ['wordpress-cms', 'cloud-payments'], row: 2 },
+  { id: 'nodejs', name: 'Node.js', subtitle: 'Server & REST APIs', iconKey: 'nodejs', categories: ['fullstack'], row: 2 },
+  { id: 'firebase', name: 'Firebase', subtitle: 'Cloud & Realtime', iconKey: 'firebase', categories: ['cloud-payments', 'fullstack'], row: 2 },
+  { id: 'cwv', name: 'Core Web Vitals', subtitle: 'Sub-Second TTFB', iconKey: 'cwv', categories: ['seo', 'wordpress-cms'], row: 2 },
+  { id: 'postgresql', name: 'PostgreSQL / SQL', subtitle: 'Relational Data', iconKey: 'sql', categories: ['fullstack', 'cloud-payments'], row: 2 },
+  { id: 'raast', name: 'Raast & PKR', subtitle: 'JazzCash · Easypaisa', iconKey: 'raast', categories: ['cloud-payments'], row: 2 },
+
+  // Row 3
+  { id: 'pdflib', name: 'PDF.js & WASM', subtitle: '43 Client-Side Tools', iconKey: 'wasm', categories: ['fullstack'], row: 3 },
+  { id: 'stackcp', name: 'StackCP DNS', subtitle: 'DMARC · DKIM · SPF', iconKey: 'dns', categories: ['cloud-payments', 'wordpress-cms'], row: 3 },
+  { id: 'analytics', name: 'Google Analytics', subtitle: 'Conversion Tracking', iconKey: 'analytics', categories: ['seo'], row: 3 },
+  { id: 'javascript', name: 'JavaScript ES6+', subtitle: 'Client & Interactive', iconKey: 'javascript', categories: ['fullstack', 'wordpress-cms'], row: 3 },
+  { id: 'vite', name: 'Vite & GitHub', subtitle: 'CI/CD & Tooling', iconKey: 'github', categories: ['fullstack', 'cloud-payments'], row: 3 },
+  { id: 'figma', name: 'Figma UI/UX', subtitle: 'Responsive Blueprints', iconKey: 'figma', categories: ['fullstack', 'wordpress-cms'], row: 3 },
+];
+
+export const SKILL_TAXONOMY = [
+  {
+    group: 'Core Disciplines',
+    items: [
+      'Full-Stack Architecture',
+      'WordPress Engineering',
+      'Technical SEO & Audits',
+      'SaaS & Marketplaces',
+      'Responsive UI/UX',
+      'Performance & CWV',
+      'DNS & Email Security',
+    ],
+  },
+  {
+    group: 'Programming Languages',
+    items: ['TypeScript', 'JavaScript (ES6+)', 'PHP 8', 'HTML5', 'CSS3', 'SQL'],
+  },
+  {
+    group: 'Frameworks & CMS',
+    items: ['Next.js 16', 'React 19', 'Tailwind CSS', 'Node.js', 'WordPress', 'WooCommerce', 'Vite', 'REST APIs'],
+  },
+  {
+    group: 'Cloud, Payments & SEO',
+    items: [
+      'Vercel',
+      'Git & GitHub',
+      'Stripe Connect',
+      'Payoneer',
+      'Firebase',
+      'Search Console',
+      'Google Analytics',
+      'Figma',
+    ],
+  },
+];
+
+export const STACK_TREE_LAYERS = [
+  {
+    layer: 'Layer 01',
+    role: 'Application Core',
+    items: ['Next.js', 'React', 'TypeScript'],
+  },
+  {
+    layer: 'Layer 02',
+    role: 'CMS, Runtime & Styling',
+    items: ['WordPress', 'Node.js', 'Tailwind CSS', 'PHP'],
+  },
+  {
+    layer: 'Layer 03',
+    role: 'Payments, Data & Edge',
+    items: ['Stripe Connect', 'PostgreSQL', 'Firebase', 'REST APIs', 'Vercel'],
+  },
+  {
+    layer: 'Layer 04',
+    role: 'Search, Speed & Security',
+    items: ['Technical SEO', 'Core Web Vitals', 'WooCommerce', 'StackCP DNS'],
+  },
+];
+
+export function stepIndex(currentIndex: number, delta: number, length: number): number {
+  if (length <= 0) return 0;
+  return (((currentIndex + delta) % length) + length) % length;
+}
+
+export function isTileHighlighted(tile: TechTile, activeCategory: TechCategoryId): boolean {
+  return tile.categories.includes(activeCategory);
+}
+```
+
+---
+
+### File 3: Create `src/components/TechIcons.tsx`
+
+```tsx
+interface TechIconProps {
+  iconKey: string;
+  className?: string;
+}
+
+export function TechIcon({ iconKey, className = 'w-6 h-6' }: TechIconProps) {
+  switch (iconKey) {
+    case 'nextjs':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="currentColor" strokeWidth="1.6" />
+          <path d="M8.5 16V8.5L16.8 18.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M15.5 8.5V13.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      );
+    case 'wordpress':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M6.2 9.2L9.2 17.4L12 10.2L14.8 17.4L17.8 9.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case 'typescript':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3.5" stroke="currentColor" strokeWidth="1.6" />
+          <path d="M7.5 10.5H12.5M10 10.5V16.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M16.8 11.4C16.3 10.8 15.5 10.5 14.8 10.5C13.8 10.5 13.2 11.1 13.2 11.9C13.2 12.7 13.9 13.1 15 13.4C16.2 13.7 16.9 14.1 16.9 15.1C16.9 16 16.1 16.6 15 16.6C14 16.6 13.3 16.2 12.9 15.6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      );
+    case 'stripe':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" strokeWidth="1.6" />
+          <path d="M3 9.5H21" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M7 14.5H12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      );
+    case 'schema':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <path d="M8 6C6.5 6 6 7 6 8.5V10.2C6 11.3 5.2 12 4.2 12C5.2 12 6 12.7 6 13.8V15.5C6 17 6.5 18 8 18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M16 6C17.5 6 18 7 18 8.5V10.2C18 11.3 18.8 12 19.8 12C18.8 12 18 12.7 18 13.8V15.5C18 17 17.5 18 16 18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          <circle cx="12" cy="12" r="1.6" fill="currentColor" />
+        </svg>
+      );
+    case 'vercel':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <path d="M12 4.5L20.5 19H3.5L12 4.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+        </svg>
+      );
+    case 'react':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <circle cx="12" cy="12" r="2" fill="currentColor" />
+          <ellipse cx="12" cy="12" rx="9" ry="3.8" stroke="currentColor" strokeWidth="1.4" />
+          <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)" stroke="currentColor" strokeWidth="1.4" />
+          <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)" stroke="currentColor" strokeWidth="1.4" />
+        </svg>
+      );
+    case 'seo':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6" stroke="currentColor" strokeWidth="1.6" />
+          <path d="M15 15L20 20" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+          <path d="M8.5 11.5L10 13L13 9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case 'php':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <ellipse cx="12" cy="12" rx="9.5" ry="6" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M7.5 14V10H9.3C10.1 10 10.5 10.5 10.5 11.2C10.5 11.9 10.1 12.4 9.3 12.4H7.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M12.5 10V14M15.5 10V14M12.5 12H15.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+        </svg>
+      );
+    case 'payoneer':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.6" />
+          <circle cx="12" cy="12" r="4.5" stroke="currentColor" strokeWidth="1.4" strokeDasharray="3 2" />
+        </svg>
+      );
+    case 'tailwind':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <path d="M6.5 10.5C7.3 7.5 9.2 6.5 11.8 7.5C13.2 8 14 9.2 15.4 9.5C16.8 9.8 18 9.2 18.8 7.8C18 10.8 16.1 11.8 13.5 10.8C12.1 10.3 11.3 9.1 9.9 8.8C8.5 8.5 7.3 9.1 6.5 10.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="M4.5 16C5.3 13 7.2 12 9.8 13C11.2 13.5 12 14.7 13.4 15C14.8 15.3 16 14.7 16.8 13.3C16 16.3 14.1 17.3 11.5 16.3C10.1 15.8 9.3 14.6 7.9 14.3C6.5 14 5.3 14.6 4.5 16Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+        </svg>
+      );
+    case 'searchconsole':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <path d="M4 18V6M4 18H20" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M7.5 14.5L11 10.5L14 12.8L18.5 7.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case 'woocommerce':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <rect x="3.5" y="5.5" width="17" height="11.5" rx="2.5" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M8.5 17L7 20L11 17" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="M7 9.5L8.5 13.5L10.3 10.5L12 13.5L13.5 9.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="16.5" cy="11.5" r="1.4" stroke="currentColor" strokeWidth="1.4" />
+        </svg>
+      );
+    case 'nodejs':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <path d="M12 3.5L19.5 7.8V16.2L12 20.5L4.5 16.2V7.8L12 3.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="M12 8.5V15.5M9 10.2L15 13.8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+        </svg>
+      );
+    case 'firebase':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <path d="M6.5 17.5L8.2 5.5L12.5 11.2L15.8 7.5L18 17.5L12 20.5L6.5 17.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+        </svg>
+      );
+    case 'cwv':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <path d="M4.5 16.5A8.5 8.5 0 1 1 19.5 16.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M12 13L16 8.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          <circle cx="12" cy="13.5" r="1.5" fill="currentColor" />
+        </svg>
+      );
+    case 'sql':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <ellipse cx="12" cy="6.5" rx="7" ry="2.8" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M5 6.5V17.5C5 19 8.1 20.2 12 20.2C15.9 20.2 19 19 19 17.5V6.5" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M5 12C5 13.5 8.1 14.7 12 14.7C15.9 14.7 19 13.5 19 12" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
+      );
+    case 'raast':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <path d="M5 8.5H19M15.5 5L19 8.5L15.5 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M19 15.5H5M8.5 12L5 15.5L8.5 19" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case 'wasm':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M8 9.5H16M8 14.5H13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          <circle cx="15.8" cy="14.5" r="1.2" fill="currentColor" />
+        </svg>
+      );
+    case 'dns':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <path d="M12 3.5L18.5 6.2V11.8C18.5 15.8 15.8 18.8 12 20.5C8.2 18.8 5.5 15.8 5.5 11.8V6.2L12 3.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="M9.5 12L11.2 13.7L14.8 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case 'analytics':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <rect x="5" y="13" width="3.5" height="6.5" rx="1" stroke="currentColor" strokeWidth="1.5" />
+          <rect x="10.25" y="9" width="3.5" height="10.5" rx="1" stroke="currentColor" strokeWidth="1.5" />
+          <rect x="15.5" y="5" width="3.5" height="14.5" rx="1" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
+      );
+    case 'javascript':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <rect x="3.5" y="3.5" width="17" height="17" rx="3" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M10.5 10V15C10.5 16 9.8 16.5 8.8 16.5C8 16.5 7.5 16.1 7.2 15.6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M16.6 11C16.2 10.4 15.5 10.1 14.8 10.1C13.9 10.1 13.3 10.6 13.3 11.4C13.3 12.2 14 12.5 15 12.8C16 13.1 16.7 13.6 16.7 14.6C16.7 15.6 15.9 16.3 14.7 16.3C13.8 16.3 13.1 15.9 12.7 15.3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      );
+    case 'github':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <circle cx="7" cy="7" r="2.2" stroke="currentColor" strokeWidth="1.5" />
+          <circle cx="17" cy="7" r="2.2" stroke="currentColor" strokeWidth="1.5" />
+          <circle cx="7" cy="17" r="2.2" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M7 9.2V14.8M17 9.2C17 12.5 14 13 7 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      );
+    case 'figma':
+    default:
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <rect x="7" y="4" width="5" height="5" rx="2.5" stroke="currentColor" strokeWidth="1.5" />
+          <rect x="12" y="4" width="5" height="5" rx="2.5" stroke="currentColor" strokeWidth="1.5" />
+          <rect x="7" y="9" width="5" height="5" rx="2.5" stroke="currentColor" strokeWidth="1.5" />
+          <circle cx="14.5" cy="11.5" r="2.5" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M7 16.5C7 15.1 8.1 14 9.5 14H12V16.5C12 17.9 10.9 19 9.5 19C8.1 19 7 17.9 7 16.5Z" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
+      );
+  }
+}
+```
+
+---
+
+### File 4: Create `src/components/TechnicalExpertiseShowcase.tsx` (add `'use client';` at top if using Next.js App Router)
+
+```tsx
+import { useEffect, useState } from 'react';
+import { ArrowRight, ChevronDown, ChevronRight, ChevronUp, Pause, Play } from 'lucide-react';
+import {
+  SKILL_TAXONOMY,
+  STACK_TREE_LAYERS,
+  TECH_CATEGORIES,
+  TECH_TILES,
+  isTileHighlighted,
+  stepIndex,
+  type TechCategoryId,
+} from '../data/techExpertiseData';
+import { TechIcon } from './TechIcons';
+
+const ROW_ANIMATIONS = [
+  'animate-marquee-left',
+  'animate-marquee-right',
+  'animate-marquee-left-slow',
+  'animate-marquee-right-slow',
+];
+
+export function TechnicalExpertiseShowcase() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isAutoCycling, setIsAutoCycling] = useState(true);
+  const [isHovered, setIsHovered] = useState(false);
+  const [showStackTree, setShowStackTree] = useState(true);
+
+  const activeCategory = TECH_CATEGORIES[activeIndex];
+
+  useEffect(() => {
+    if (!isAutoCycling || isHovered) {
+      return;
+    }
+    const interval = window.setInterval(() => {
+      setActiveIndex((prev) => stepIndex(prev, 1, TECH_CATEGORIES.length));
+    }, 5000);
+    return () => window.clearInterval(interval);
+  }, [isAutoCycling, isHovered]);
+
+  const handleSelectCategory = (index: number) => {
+    setActiveIndex(index);
+    setIsAutoCycling(false);
+  };
+
+  const handleStep = (delta: number) => {
+    setActiveIndex((prev) => stepIndex(prev, delta, TECH_CATEGORIES.length));
+    setIsAutoCycling(false);
+  };
+
+  const handleSelectById = (categoryId: TechCategoryId) => {
+    const idx = TECH_CATEGORIES.findIndex((cat) => cat.id === categoryId);
+    if (idx !== -1) {
+      handleSelectCategory(idx);
+    }
+  };
+
+  const rows = [0, 1, 2, 3].map((rowIndex) =>
+    TECH_TILES.filter((tile) => tile.row === rowIndex)
+  );
+
+  return (
+    <section id="skills" aria-labelledby="skills-heading" className="scroll-mt-20 py-20 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Header Row — two-tone intro lead + muted text + right-aligned chevron toggle */}
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between mb-10">
+          <div className="max-w-2xl">
+            <p className="text-xs font-medium text-[#F59E0B] tracking-wide mb-2">
+              Technical Expertise
+            </p>
+            <h2
+              id="skills-heading"
+              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white"
+            >
+              Every layer of modern web engineering, connected.
+            </h2>
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-zinc-400">
+              <span className="font-semibold text-zinc-100">
+                Full-stack Next.js, custom WordPress, payment rails, and technical SEO — end to end.{' '}
+              </span>
+              Explore the production frameworks, gateways, and audit tooling powering my client builds and the Reliablz ecosystem.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setShowStackTree((prev) => !prev)}
+            aria-expanded={showStackTree}
+            className="inline-flex items-center gap-1.5 self-start sm:self-end text-sm font-medium text-zinc-200 hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] rounded-sm py-1"
+          >
+            <span>{showStackTree ? 'Hide stack tree' : 'Explore stack tree'}</span>
+            <ChevronRight
+              className={`h-4 w-4 transition-transform duration-200 ${showStackTree ? 'rotate-90' : ''}`}
+              aria-hidden="true"
+            />
+          </button>
+        </div>
+
+        {/* Unified Full-Bleed Feature Viewer */}
+        <div
+          role="group"
+          aria-label="Technical expertise domains and technology stack"
+          className="relative rounded-2xl border border-white/[0.08] bg-[#0B0C10] overflow-hidden shadow-2xl min-h-[540px] lg:min-h-[476px]"
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+          data-testid="tech-expertise-showcase"
+          data-active-category={activeCategory.id}
+        >
+          {/* LAYER 1: Full-Bleed 4-Row Borderless Floating Logo Backdrop */}
+          <div
+            className="absolute inset-0 z-0 flex flex-col justify-center gap-6 sm:gap-7 py-8 overflow-hidden select-none"
+            aria-label="Technologies Hasan Tareen builds with"
+          >
+            {rows.map((rowTiles, rowIdx) => (
+              <div
+                key={`tech-row-${rowIdx}`}
+                aria-hidden={rowIdx >= 2 ? 'true' : undefined}
+                className="overflow-hidden"
+              >
+                <ul
+                  className={`flex w-max flex-nowrap items-center gap-10 sm:gap-14 ${ROW_ANIMATIONS[rowIdx]} ${
+                    isHovered ? 'marquee-paused' : ''
+                  }`}
+                >
+                  {[...rowTiles, ...rowTiles].map((tile, dupIdx) => {
+                    const isCopy = dupIdx >= rowTiles.length;
+                    const highlighted = isTileHighlighted(tile, activeCategory.id);
+                    return (
+                      <li
+                        key={`${tile.id}-${dupIdx}`}
+                        aria-hidden={isCopy ? 'true' : undefined}
+                        className="shrink-0"
+                      >
+                        <button
+                          type="button"
+                          tabIndex={isCopy || rowIdx >= 2 ? -1 : 0}
+                          onClick={() => handleSelectById(tile.categories[0])}
+                          aria-label={`${tile.name} — ${tile.subtitle}`}
+                          className="group flex flex-col items-center text-center min-w-[144px] sm:min-w-[164px] py-1.5 px-2 rounded-xl transition-opacity duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
+                        >
+                          <span className="flex items-center gap-2.5">
+                            <span
+                              className="transition-colors duration-300"
+                              style={{
+                                color: highlighted ? activeCategory.accentHex : '#52525B',
+                              }}
+                            >
+                              <TechIcon iconKey={tile.iconKey} className="h-6 w-6" />
+                            </span>
+                            <span
+                              className={`font-display text-lg sm:text-[1.2rem] font-semibold tracking-tight whitespace-nowrap transition-colors duration-300 ${
+                                highlighted
+                                  ? 'text-white'
+                                  : 'text-zinc-500/75 group-hover:text-zinc-300'
+                              }`}
+                            >
+                              {tile.name}
+                            </span>
+                          </span>
+                          <span
+                            className={`mt-1 text-[11px] font-medium whitespace-nowrap transition-colors duration-300 ${
+                              highlighted ? 'text-zinc-300' : 'text-zinc-600'
+                            }`}
+                          >
+                            {tile.subtitle}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          {/* LAYER 2: Unified Atmospheric Scrim (smooth left fade + active-category radial spotlight + edge vignettes) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-10 transition-all duration-500"
+            style={{
+              background: [
+                `radial-gradient(ellipse 46% 58% at 69% 48%, ${activeCategory.glowRgba} 0%, transparent 70%)`,
+                'linear-gradient(90deg, #0B0C10 0%, #0B0C10 28%, rgba(11,12,16,0.92) 41%, rgba(11,12,16,0.22) 56%, rgba(11,12,16,0.12) 86%, #0B0C10 100%)',
+                'linear-gradient(180deg, #0B0C10 0%, rgba(11,12,16,0.08) 18%, rgba(11,12,16,0.08) 82%, #0B0C10 100%)',
+              ].join(', '),
+            }}
+          />
+
+          {/* Mobile dark readability scrim behind top accordion */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-10 lg:hidden"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(11,12,16,0.96) 0%, rgba(11,12,16,0.92) 54%, rgba(11,12,16,0.35) 75%, rgba(11,12,16,0.94) 100%)',
+            }}
+          />
+
+          {/* LAYER 3: Foreground Interactive Grid */}
+          <div className="relative z-20 grid grid-cols-1 lg:grid-cols-[410px_minmax(0,1fr)] items-stretch min-h-[540px] lg:min-h-[476px]">
+            {/* Left Accordion + Stacked Circular Up/Down Steppers */}
+            <div className="flex flex-col justify-between p-5 sm:p-7 lg:p-8">
+              <div className="flex items-center gap-3.5 my-auto">
+                <ul
+                  id="tech-expertise-domain-list"
+                  role="tablist"
+                  aria-label="Technical expertise domains"
+                  className="flex-1 space-y-1.5"
+                >
+                  {TECH_CATEGORIES.map((category, index) => {
+                    const isActive = index === activeIndex;
+                    return (
+                      <li key={category.id}>
+                        <button
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          aria-expanded={isActive}
+                          aria-controls={`tech-panel-${category.id}`}
+                          onClick={() => handleSelectCategory(index)}
+                          className={`group w-full text-left transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] ${
+                            isActive
+                              ? 'rounded-2xl bg-[#181B24]/92 border border-white/[0.12] px-5 py-4 shadow-2xl backdrop-blur-md text-white'
+                              : 'rounded-xl border border-transparent border-b-white/[0.08] px-4 py-3.5 text-zinc-300 hover:text-white hover:bg-white/[0.04]'
+                          }`}
+                        >
+                          <span className="flex items-center justify-between gap-3">
+                            <span className="font-display text-base font-semibold tracking-tight">
+                              {category.title}
+                            </span>
+                            {isActive ? (
+                              <span
+                                className="text-[11px] font-mono tabular-nums"
+                                style={{ color: category.accentHex }}
+                              >
+                                0{index + 1}/04
+                              </span>
+                            ) : (
+                              <ArrowRight
+                                className="h-4 w-4 shrink-0 text-zinc-500 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-zinc-200"
+                                aria-hidden="true"
+                              />
+                            )}
+                          </span>
+
+                          {isActive && (
+                            <span
+                              id={`tech-panel-${category.id}`}
+                              className="mt-2.5 flex min-h-[120px] flex-col justify-between"
+                            >
+                              <span>
+                                <span className="block text-sm text-zinc-300 leading-relaxed">
+                                  {category.description}
+                                </span>
+                                <span className="mt-3 block text-xs font-mono text-zinc-400">
+                                  {category.codeContext}
+                                </span>
+                              </span>
+                              <span className="mt-3.5 block h-[2px] w-full overflow-hidden rounded-full bg-white/[0.08]">
+                                {isAutoCycling && !isHovered ? (
+                                  <span
+                                    key={`progress-${activeCategory.id}`}
+                                    className="animate-tab-progress block h-full w-full"
+                                    style={{ backgroundColor: category.accentHex }}
+                                  />
+                                ) : (
+                                  <span
+                                    className="block h-full w-full opacity-55"
+                                    style={{ backgroundColor: category.accentHex }}
+                                  />
+                                )}
+                              </span>
+                            </span>
+                          )}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                {/* Vertical Up / Down Stepper Arrows */}
+                <div className="flex flex-col items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleStep(-1)}
+                    aria-label="Previous technical domain"
+                    aria-controls="tech-expertise-domain-list"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] bg-[#161922]/85 text-zinc-300 hover:text-white hover:border-white/[0.22] backdrop-blur-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
+                  >
+                    <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleStep(1)}
+                    aria-label="Next technical domain"
+                    aria-controls="tech-expertise-domain-list"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] bg-[#161922]/85 text-zinc-300 hover:text-white hover:border-white/[0.22] backdrop-blur-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B]"
+                  >
+                    <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Quiet Auto-Cycle Toggle */}
+              <div className="mt-5 flex items-center justify-between pt-3 text-xs text-zinc-400">
+                <span>Click any domain or stack logo</span>
+                <button
+                  type="button"
+                  onClick={() => setIsAutoCycling((prev) => !prev)}
+                  aria-label={isAutoCycling ? 'Pause domain auto-cycling' : 'Resume domain auto-cycling'}
+                  className="inline-flex items-center gap-1.5 text-zinc-300 hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] rounded-sm"
+                >
+                  {isAutoCycling ? (
+                    <>
+                      <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Auto-cycling</span>
+                    </>
+                  ) : (
+                    <>
+                      <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Resume cycle</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* Right Visual Area: Floating Glowing Code Chip */}
+            <div className="pointer-events-none flex items-center justify-center px-6 py-12 lg:py-0">
+              <code
+                data-testid="tech-center-chip"
+                className="rounded-xl px-6 sm:px-7 py-3.5 font-mono text-sm sm:text-lg font-medium text-white backdrop-blur-xl transition-all duration-300"
+                style={{
+                  backgroundColor: activeCategory.badgeBgRgba,
+                  border: `1px solid ${activeCategory.borderRgba}`,
+                  boxShadow: `0 0 48px ${activeCategory.glowRgba}, 0 20px 48px rgba(0, 0, 0, 0.78)`,
+                }}
+              >
+                {activeCategory.codeChip}
+              </code>
+            </div>
+          </div>
+        </div>
+
+        {/* Centered Caption Below Feature Viewer */}
+        <p className="mt-5 text-center text-xs sm:text-sm text-zinc-400">
+          And every production integration in between — custom REST APIs, webhooks, and DNS authentication included.
+        </p>
+
+        {/* Toggleable 4-Layer Stack Tree & Skill Taxonomy */}
+        {showStackTree && (
+          <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 border-t border-white/[0.08] pt-10">
+            <div className="lg:col-span-5 space-y-4">
+              <div>
+                <h3 className="font-display text-lg font-semibold text-white">
+                  Production Stack Architecture
+                </h3>
+                <p className="mt-1 text-xs text-zinc-400">
+                  Four integrated layers from frontend rendering down to edge DNS &amp; Core Web Vitals.
+                </p>
+              </div>
+              <div className="divide-y divide-white/[0.07] border-t border-b border-white/[0.07]">
+                {STACK_TREE_LAYERS.map((layer) => (
+                  <div key={layer.layer} className="py-3.5 flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-4">
+                    <span className="font-mono text-xs text-[#F59E0B] tabular-nums shrink-0 w-16">
+                      {layer.layer}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-zinc-100">
+                        {layer.items.join(' · ')}
+                      </p>
+                      <p className="text-xs text-zinc-500 mt-0.5">{layer.role}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {SKILL_TAXONOMY.map((group) => (
+                <div
+                  key={group.group}
+                  className="rounded-xl border border-white/[0.07] bg-[#101218] p-5"
+                >
+                  <h3 className="font-display text-sm font-semibold text-white">
+                    {group.group}
+                  </h3>
+                  <p className="mt-3 text-sm text-zinc-300 leading-relaxed">
+                    {group.items.map((item, idx) => (
+                      <span key={item}>
+                        {item}
+                        {idx < group.items.length - 1 && (
+                          <span className="mx-1.5 text-zinc-600" aria-hidden="true">
+                            ·
+                          </span>
+                        )}
+                      </span>
+                    ))}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+```
+
+---
+
+### Final Wiring Step
+Import and render `<TechnicalExpertiseShowcase />` in place of the previous Technical Expertise / Skills section on the portfolio page, removing any now-unused old skills markup or styles.

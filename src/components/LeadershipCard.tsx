@@ -2,11 +2,16 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { Calendar, ExternalLink, MapPin, ShieldCheck } from "lucide-react";
+import { toggleKeyInSet } from "@/utils/disclosure";
 import { SectionHeading } from "./SectionHeading";
+import { CircleChevronIcon, CollapsiblePanel } from "./ThinLineDisclosure";
 
 export function LeadershipCard() {
   const ref = useRef<HTMLDivElement | null>(null);
   const [score, setScore] = useState(0);
+  const [openKeys, setOpenKeys] = useState<Set<string>>(() => new Set());
+  const toggleSection = (key: string) =>
+    setOpenKeys((prev) => toggleKeyInSet(prev, key));
 
   useEffect(() => {
     const el = ref.current;
@@ -73,15 +78,37 @@ export function LeadershipCard() {
                 </span>
               </div>
 
-              <h3 className="text-xl sm:text-3xl font-extrabold text-[#222325] dark:text-white leading-tight">
-                Reliablz — Digital Transformation Studio &amp; Ecosystem
-              </h3>
+              <div>
+                <h3 className="text-xl sm:text-3xl font-extrabold text-[#222325] dark:text-white leading-tight">
+                  <button
+                    type="button"
+                    onClick={() => toggleSection("venture-bio")}
+                    aria-expanded={openKeys.has("venture-bio")}
+                    aria-controls="leadership-venture-bio"
+                    aria-label="Toggle description for Reliablz Digital Transformation Studio"
+                    className="group inline text-left cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012]"
+                  >
+                    <span>Reliablz — Digital Transformation Studio &amp; Ecosystem</span>
+                    <CircleChevronIcon
+                      isOpen={openKeys.has("venture-bio")}
+                      size="md"
+                      className="inline-block align-middle ml-2.5 -mt-0.5 text-[#74767E] dark:text-white/55 group-hover:text-[#B45309] dark:group-hover:text-[#FFD012]"
+                      accentColor="#FFA012"
+                    />
+                  </button>
+                </h3>
 
-              <p className="text-sm italic text-[#74767E] dark:text-gray-400 leading-relaxed">
-                &ldquo;Bringing Visions to Life!&rdquo; — Full-Stack Web
-                Engineering, Technical SEO, Custom Marketplaces, and
-                Privacy-First Browser Utilities.
-              </p>
+                <CollapsiblePanel
+                  id="leadership-venture-bio"
+                  isOpen={openKeys.has("venture-bio")}
+                >
+                  <p className="pt-3 text-sm italic text-[#74767E] dark:text-gray-400 leading-relaxed">
+                    &ldquo;Bringing Visions to Life!&rdquo; — Full-Stack Web
+                    Engineering, Technical SEO, Custom Marketplaces, and
+                    Privacy-First Browser Utilities.
+                  </p>
+                </CollapsiblePanel>
+              </div>
 
               <div className="flex flex-wrap items-center gap-3 text-xs text-[#52545B] dark:text-gray-300 pt-1">
                 <span className="inline-flex items-center gap-1.5">
@@ -139,29 +166,67 @@ export function LeadershipCard() {
                   <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#74767E] dark:text-white/40 block">
                     Client Track Record
                   </span>
-                  <div className="text-base sm:text-lg font-bold text-[#222325] dark:text-white">
-                    100% Job Success · 5.0★
-                  </div>
-                  <p className="text-xs text-[#74767E] dark:text-gray-400 leading-relaxed">
-                    Upwork Top Rated &amp; Fiverr Level 2 across 110+ completed
-                    orders worldwide.
-                  </p>
+                  <button
+                    type="button"
+                    onClick={() => toggleSection("track-record")}
+                    aria-expanded={openKeys.has("track-record")}
+                    aria-controls="leadership-track-record"
+                    aria-label="Toggle description for Client Track Record"
+                    className="group inline-flex items-center gap-2 text-base sm:text-lg font-bold text-[#222325] dark:text-white cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012]"
+                  >
+                    <span>100% Job Success · 5.0★</span>
+                    <CircleChevronIcon
+                      isOpen={openKeys.has("track-record")}
+                      size="xs"
+                      className="text-[#74767E] dark:text-white/50 group-hover:text-[#B45309] dark:group-hover:text-[#FFD012]"
+                      accentColor="#FFA012"
+                    />
+                  </button>
+                  <CollapsiblePanel
+                    id="leadership-track-record"
+                    isOpen={openKeys.has("track-record")}
+                  >
+                    <p className="pt-1.5 text-xs text-[#74767E] dark:text-gray-400 leading-relaxed">
+                      Upwork Top Rated &amp; Fiverr Level 2 across 110+ completed
+                      orders worldwide.
+                    </p>
+                  </CollapsiblePanel>
                 </div>
               </div>
 
               <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#C87200]/30 dark:via-[#FFA012]/30 to-transparent" />
 
               <div className="space-y-3">
-                <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#74767E] dark:text-white/40 block">
-                  Live Ecosystem Platforms
-                </span>
-                <div className="flex items-start gap-2 text-xs text-[#52545B] dark:text-gray-300 leading-relaxed">
-                  <ShieldCheck className="w-4 h-4 text-[#B45309] dark:text-[#FFA012] shrink-0 mt-0.5" />
-                  <span>
-                    Operating 4 connected web properties spanning agency
-                    delivery, a 2-sided freelance marketplace, and 43
-                    client-side tools.
-                  </span>
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => toggleSection("ecosystem")}
+                    aria-expanded={openKeys.has("ecosystem")}
+                    aria-controls="leadership-ecosystem-desc"
+                    aria-label="Toggle description for Live Ecosystem Platforms"
+                    className="group inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.26em] text-[#74767E] dark:text-white/55 hover:text-[#B45309] dark:hover:text-[#FFD012] cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012]"
+                  >
+                    <span>Live Ecosystem Platforms</span>
+                    <CircleChevronIcon
+                      isOpen={openKeys.has("ecosystem")}
+                      size="xs"
+                      className="text-[#74767E] dark:text-white/50 group-hover:text-[#B45309] dark:group-hover:text-[#FFD012]"
+                      accentColor="#FFA012"
+                    />
+                  </button>
+                  <CollapsiblePanel
+                    id="leadership-ecosystem-desc"
+                    isOpen={openKeys.has("ecosystem")}
+                  >
+                    <div className="pt-2.5 flex items-start gap-2 text-xs text-[#52545B] dark:text-gray-300 leading-relaxed">
+                      <ShieldCheck className="w-4 h-4 text-[#B45309] dark:text-[#FFA012] shrink-0 mt-0.5" />
+                      <span>
+                        Operating 4 connected web properties spanning agency
+                        delivery, a 2-sided freelance marketplace, and 43
+                        client-side tools.
+                      </span>
+                    </div>
+                  </CollapsiblePanel>
                 </div>
                 <div className="flex flex-wrap gap-2 pt-1">
                   {[
