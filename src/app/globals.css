@@ -978,4 +978,9 @@ section[id] {
   .scroll-cue-float {
     animation: none;
   }
+  [data-lazy-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
