@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { buildDisclosurePanelId } from "@/utils/disclosure";
-import { CircleChevronIcon, CollapsiblePanel } from "./ThinLineDisclosure";
+import { CollapsiblePanel, DropdownIconButton } from "./ThinLineDisclosure";
 
 interface SectionHeadingProps {
   id?: string;
@@ -22,29 +22,19 @@ export function SectionHeading({ id, highlight, rest, subtitle }: SectionHeading
         id={id}
         className="section-title text-xl sm:text-4xl md:text-5xl font-black tracking-wider uppercase leading-tight break-words max-w-full"
       >
-        {subtitle ? (
-          <button
-            type="button"
+        <span className="section-highlight">{highlight}</span>{" "}
+        <span className="text-[#222325] dark:text-white">{rest}</span>
+        {subtitle && (
+          <DropdownIconButton
+            isOpen={isOpen}
             onClick={() => setIsOpen((prev) => !prev)}
-            aria-expanded={isOpen}
-            aria-controls={panelId}
-            aria-label={`Toggle description for ${fullTitle}`}
-            className="group inline text-center cursor-pointer rounded-xl px-1.5 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012]"
-          >
-            <span className="section-highlight">{highlight}</span>{" "}
-            <span className="text-[#222325] dark:text-white">{rest}</span>
-            <CircleChevronIcon
-              isOpen={isOpen}
-              size="lg"
-              className="inline-block align-middle ml-2.5 sm:ml-3.5 -mt-1 text-[#74767E] dark:text-white/55 group-hover:text-[#B45309] dark:group-hover:text-[#FFD012]"
-              accentColor="#FFA012"
-            />
-          </button>
-        ) : (
-          <>
-            <span className="section-highlight">{highlight}</span>{" "}
-            <span className="text-[#222325] dark:text-white">{rest}</span>
-          </>
+            controls={panelId}
+            label={`Toggle description for ${fullTitle}`}
+            size="lg"
+            accentColor="#E46CE7"
+            className="align-middle ml-2 sm:ml-3 -mt-1"
+            iconClassName="text-[#74767E] dark:text-white/55 group-hover:text-[#7E1885] dark:group-hover:text-[#E46CE7]"
+          />
         )}
       </h2>
 
@@ -53,14 +43,14 @@ export function SectionHeading({ id, highlight, rest, subtitle }: SectionHeading
           className="h-[2px] w-full rounded-full"
           style={{
             background:
-              "linear-gradient(90deg, transparent 0%, #ffa01290 25%, #ffd012 50%, #ffa01290 75%, transparent 100%)",
+              "linear-gradient(90deg, transparent 0%, #590B67 16%, #9D25A3 42%, #E46CE7 55%, #9D25A3 76%, transparent 100%)",
           }}
         />
         <div
           className="absolute h-[6px] w-3/4 rounded-full blur-sm opacity-75"
           style={{
             background:
-              "radial-gradient(circle, #ffa012 0%, rgba(255,160,18,0) 75%)",
+              "radial-gradient(circle, #E46CE7 0%, rgba(157, 37, 163, 0.35) 45%, rgba(89, 11, 103, 0) 78%)",
           }}
         />
       </div>

@@ -30,8 +30,8 @@ const CONTACT_CARDS = [
     title: "Reliablz Agency",
     handle: "reliablzz.com · CEO & Lead Architect",
     href: "https://reliablzz.com",
-    accent: "#FFA012",
-    icon: "https://cdn.simpleicons.org/vercel/FFA012",
+    accent: "#E46CE7",
+    icon: "https://cdn.simpleicons.org/vercel/E46CE7",
   },
   {
     title: "Direct Email",
@@ -107,8 +107,8 @@ function OrbitSphereCanvas() {
         const b = projected[nextLon];
         const alpha = Math.max(0.08, ((a.z + b.z) * 0.5 + 1.2) * (isDark ? 0.22 : 0.26));
         ctx.strokeStyle = isDark
-          ? `rgba(255, 160, 18, ${alpha.toFixed(3)})`
-          : `rgba(180, 83, 9, ${alpha.toFixed(3)})`;
+          ? `rgba(228, 108, 231, ${alpha.toFixed(3)})`
+          : `rgba(157, 37, 163, ${alpha.toFixed(3)})`;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
@@ -125,10 +125,10 @@ function OrbitSphereCanvas() {
 
       // Draw glowing vertices
       for (const p of projected) {
-        const alpha = Math.max(0.14, (p.z + 1.2) * (isDark ? 0.38 : 0.44));
+        const alpha = Math.max(0.14, (p.z + 1.2) * (isDark ? 0.42 : 0.48));
         ctx.fillStyle = isDark
-          ? `rgba(255, 208, 18, ${alpha.toFixed(3)})`
-          : `rgba(146, 64, 14, ${alpha.toFixed(3)})`;
+          ? `rgba(228, 108, 231, ${alpha.toFixed(3)})`
+          : `rgba(89, 11, 103, ${alpha.toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.z > 0 ? 1.9 : 1.2, 0, Math.PI * 2);
         ctx.fill();
@@ -151,12 +151,12 @@ function OrbitSphereCanvas() {
   ];
 
   return (
-    <div className="portfolio-card relative rounded-2xl overflow-hidden flex items-center justify-center min-h-[300px] sm:min-h-[430px] p-4 pb-10 sm:pb-4 border border-[#E4E5E7] dark:border-[#FFA012]/22">
+    <div className="portfolio-card relative rounded-2xl overflow-hidden flex items-center justify-center min-h-[300px] sm:min-h-[430px] p-4 pb-10 sm:pb-4 border border-[#E4E5E7] dark:border-[#E46CE7]/25">
       <div
-        className="pointer-events-none absolute w-56 sm:w-64 h-56 sm:h-64 rounded-full blur-3xl opacity-15 dark:opacity-25"
+        className="pointer-events-none absolute w-56 sm:w-64 h-56 sm:h-64 rounded-full blur-3xl opacity-20 dark:opacity-30"
         style={{
           background:
-            "radial-gradient(circle, #ffa012 0%, rgba(255,160,18,0) 70%)",
+            "radial-gradient(circle, #E46CE7 0%, rgba(157,37,163,0.45) 38%, rgba(89,11,103,0) 72%)",
         }}
       />
 
@@ -194,7 +194,7 @@ function OrbitSphereCanvas() {
         );
       })}
 
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-[#9A4E00] dark:text-[#FFA012]/65">
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-[#7E1885] dark:text-[#E46CE7]/75">
         Global Engineering Network
       </div>
     </div>
@@ -259,7 +259,7 @@ export function ContactSection() {
                       />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-sm sm:text-base font-bold text-[#222325] dark:text-white group-hover:text-[#B45309] dark:group-hover:text-[#FFD012] transition truncate">
+                      <div className="text-sm sm:text-base font-bold text-[#222325] dark:text-white group-hover:text-[#7E1885] dark:group-hover:text-[#E46CE7] transition truncate">
                         {card.title}
                       </div>
                       <div className="text-xs font-medium truncate text-[#52545B] dark:text-gray-300">
@@ -267,7 +267,7 @@ export function ContactSection() {
                       </div>
                     </div>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-[#74767E] dark:text-white/40 group-hover:text-[#B45309] dark:group-hover:text-[#FFA012] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0" />
+                  <ArrowUpRight className="w-4 h-4 text-[#74767E] dark:text-white/40 group-hover:text-[#7E1885] dark:group-hover:text-[#E46CE7] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0" />
                 </a>
               );
             })}
@@ -287,10 +287,10 @@ export function ContactSection() {
                 href="https://reliablzz.com/contact/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="portfolio-card flex-1 min-w-0 flex items-center justify-between gap-3 rounded-2xl px-4 sm:px-5 py-3.5 border border-[#C87200]/35 dark:border-[#FFA012]/35 hover:border-[#C87200] dark:hover:border-[#FFA012] transition"
+                className="portfolio-card flex-1 min-w-0 flex items-center justify-between gap-3 rounded-2xl px-4 sm:px-5 py-3.5 border border-[#9D25A3]/35 dark:border-[#E46CE7]/35 hover:border-[#9D25A3] dark:hover:border-[#E46CE7] transition"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <Briefcase className="w-5 h-5 text-[#B45309] dark:text-[#FFA012] shrink-0" />
+                  <Briefcase className="w-5 h-5 text-[#7E1885] dark:text-[#E46CE7] shrink-0" />
                   <div className="min-w-0">
                     <div className="text-sm font-bold text-[#222325] dark:text-white truncate">
                       Book a Project with Reliablz
@@ -300,14 +300,14 @@ export function ContactSection() {
                     </div>
                   </div>
                 </div>
-                <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-[0.22em] text-[#B45309] dark:text-[#FFA012] shrink-0">
+                <span className="hidden sm:inline text-[10px] font-bold uppercase tracking-[0.22em] text-[#7E1885] dark:text-[#E46CE7] shrink-0">
                   OPEN
                 </span>
               </a>
               <a
                 href="mailto:contact@reliablzz.com"
                 aria-label="Send email to Hasan T."
-                className="w-13 sm:w-14 rounded-2xl flex items-center justify-center bg-[#FFA012]/15 border border-[#C87200]/40 dark:border-[#FFA012]/40 text-[#9A4E00] dark:text-[#FFD012] hover:bg-[#FFA012]/25 transition shrink-0"
+                className="brand-gradient-fill w-13 sm:w-14 rounded-2xl flex items-center justify-center border border-[#E46CE7]/45 text-white shadow-[0_4px_18px_rgba(157,37,163,0.34)] hover:brightness-110 transition shrink-0"
               >
                 <Mail className="w-5 h-5" />
               </a>

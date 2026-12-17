@@ -4,6 +4,7 @@ import React from "react";
 
 interface CircleChevronIconProps {
   isOpen: boolean;
+  highlighted?: boolean;
   size?: "xs" | "sm" | "md" | "lg";
   className?: string;
   accentColor?: string;
@@ -23,6 +24,7 @@ const SIZE_CLASSES: Record<NonNullable<CircleChevronIconProps["size"]>, string> 
  */
 export function CircleChevronIcon({
   isOpen,
+  highlighted = false,
   size = "md",
   className = "",
   accentColor,
@@ -35,7 +37,7 @@ export function CircleChevronIcon({
       className={`shrink-0 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         SIZE_CLASSES[size]
       } ${isOpen ? "rotate-180" : "rotate-0"} ${className}`}
-      style={isOpen && accentColor ? { color: accentColor } : undefined}
+      style={(isOpen || highlighted) && accentColor ? { color: accentColor } : undefined}
     >
       <circle
         cx="12"
@@ -52,6 +54,53 @@ export function CircleChevronIcon({
         strokeLinejoin="round"
       />
     </svg>
+  );
+}
+
+interface DropdownIconButtonProps {
+  isOpen: boolean;
+  highlighted?: boolean;
+  onClick: () => void;
+  controls: string;
+  label: string;
+  size?: "xs" | "sm" | "md" | "lg";
+  accentColor?: string;
+  className?: string;
+  iconClassName?: string;
+}
+
+/**
+ * Dedicated thin-line circular dropdown trigger button so descriptions and guiding
+ * notes open exclusively when clicking the dropdown icon itself.
+ */
+export function DropdownIconButton({
+  isOpen,
+  highlighted = false,
+  onClick,
+  controls,
+  label,
+  size = "md",
+  accentColor,
+  className = "",
+  iconClassName = "",
+}: DropdownIconButtonProps) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-expanded={isOpen}
+      aria-controls={controls}
+      aria-label={label}
+      className={`group inline-flex items-center justify-center rounded-full p-1 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E46CE7] ${className}`}
+    >
+      <CircleChevronIcon
+        isOpen={isOpen}
+        highlighted={highlighted}
+        size={size}
+        accentColor={accentColor}
+        className={iconClassName}
+      />
+    </button>
   );
 }
 

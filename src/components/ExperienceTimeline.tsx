@@ -5,7 +5,7 @@ import { Calendar, Clock, ExternalLink, MapPin } from "lucide-react";
 import { ExperienceEntry } from "@/data/types";
 import { buildDisclosurePanelId, toggleKeyInSet } from "@/utils/disclosure";
 import { SectionHeading } from "./SectionHeading";
-import { CircleChevronIcon, CollapsiblePanel } from "./ThinLineDisclosure";
+import { CollapsiblePanel, DropdownIconButton } from "./ThinLineDisclosure";
 
 export function ExperienceTimeline({
   entries,
@@ -71,33 +71,29 @@ export function ExperienceTimeline({
 
                     <div className="relative z-10 space-y-4">
                       <div>
-                        <h3
-                          className="text-xl sm:text-2xl font-bold"
-                          style={{
-                            color: entry.accent,
-                          }}
-                        >
-                          <button
-                            type="button"
+                        <div className="flex items-center justify-between gap-3">
+                          <h3
+                            className="text-xl sm:text-2xl font-bold"
+                            style={{
+                              color: entry.accent,
+                            }}
+                          >
+                            {entry.role}
+                          </h3>
+                          <DropdownIconButton
+                            isOpen={isOpen}
                             onClick={() =>
                               setOpenEntryIds((prev) =>
                                 toggleKeyInSet(prev, entry.id)
                               )
                             }
-                            aria-expanded={isOpen}
-                            aria-controls={panelId}
-                            aria-label={`Toggle details for ${entry.role}`}
-                            className="group w-full flex items-center justify-between gap-3 text-left cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012]"
-                          >
-                            <span>{entry.role}</span>
-                            <CircleChevronIcon
-                              isOpen={isOpen}
-                              size="md"
-                              className="text-[#74767E] dark:text-white/50 group-hover:text-[#222325] dark:group-hover:text-white"
-                              accentColor={entry.accent}
-                            />
-                          </button>
-                        </h3>
+                            controls={panelId}
+                            label={`Toggle details for ${entry.role}`}
+                            size="md"
+                            accentColor={entry.accent}
+                            iconClassName="text-[#74767E] dark:text-white/50 group-hover:text-[#222325] dark:group-hover:text-white"
+                          />
+                        </div>
                         <p className="text-sm sm:text-base font-semibold mt-0.5 text-[#52545B] dark:text-white/80">
                           {entry.organization}
                         </p>
@@ -124,7 +120,7 @@ export function ExperienceTimeline({
                       </div>
 
                       <div className="flex flex-wrap gap-2 text-xs">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFA012]/12 border border-[#C87200]/35 dark:border-[#FFA012]/30 text-[#9A4E00] dark:text-[#FFD012]">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#9D25A3]/12 dark:bg-[#9D25A3]/22 border border-[#9D25A3]/35 dark:border-[#E46CE7]/35 text-[#7E1885] dark:text-[#E46CE7]">
                           <Calendar className="w-3.5 h-3.5" />
                           {entry.dateRange}
                         </span>
@@ -150,7 +146,7 @@ export function ExperienceTimeline({
                                 href={link.href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#9A4E00] dark:text-[#FFD012] bg-[#FFA012]/12 border border-[#C87200]/35 dark:border-[#FFA012]/30 hover:bg-[#FFA012]/20 transition"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#7E1885] dark:text-[#E46CE7] bg-[#9D25A3]/12 dark:bg-[#9D25A3]/20 border border-[#9D25A3]/35 dark:border-[#E46CE7]/35 hover:bg-[#9D25A3]/22 dark:hover:bg-[#9D25A3]/32 transition"
                               >
                                 {link.label}
                                 <ExternalLink className="w-3 h-3" />

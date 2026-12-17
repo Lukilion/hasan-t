@@ -30,7 +30,7 @@ export const FEATURED_PROJECTS: PortfolioProject[] = [
       "Schema & Yoast SEO Optimization",
       "Ongoing Maintenance Partner",
     ],
-    accent: "#FFA012",
+    accent: "#E46CE7",
     dateRange: "Jan 2025 – Present",
     duration: "Ongoing Multi-Milestone Partnership",
     liveUrl: "https://www.glassprojectsolutions.ca/",
@@ -54,7 +54,7 @@ export const FEATURED_PROJECTS: PortfolioProject[] = [
     technologies: [
       { name: "WordPress", icon: SI("wordpress", "21759B"), color: "#21759B" },
       { name: "Technical SEO", icon: SI("googlesearchconsole", "34A853"), color: "#34A853" },
-      { name: "Schema Markup", icon: SI("json", "FFA012"), color: "#FFA012" },
+      { name: "Schema Markup", icon: SI("json", "E46CE7"), color: "#E46CE7" },
       { name: "Yoast SEO", icon: SI("yoast", "A4286A"), color: "#A4286A" },
       { name: "HTML5 & CSS3", icon: SI("html5", "E34F26"), color: "#E34F26" },
     ],
@@ -327,7 +327,7 @@ export const FEATURED_PROJECTS: PortfolioProject[] = [
       "DMARC + DKIM + SPF Secured",
       "Sub-Second Cached TTFB",
     ],
-    accent: "#F59E0B",
+    accent: "#E46CE7",
     dateRange: "2024 – Present",
     duration: "2+ Years Active",
     liveUrl: "https://reliablzz.com/",
@@ -416,8 +416,8 @@ export const TOP_ACHIEVEMENTS: AchievementCardData[] = [
     metric: "100% JSS",
     description:
       "100% Job Success Score backed by long-term repeat clients like Glass Project Solutions Ltd. across Canada.",
-    accent: "#FFA012",
-    icon: SI("checkmk", "FFA012"),
+    accent: "#E46CE7",
+    icon: SI("checkmk", "E46CE7"),
     backSymbol: "100",
   },
   {
@@ -449,35 +449,7 @@ export const TOP_ACHIEVEMENTS: AchievementCardData[] = [
   },
 ];
 
-export const BOTTOM_ACHIEVEMENTS: AchievementCardData[] = [
-  {
-    category: "MULTI-GATEWAY FINTECH",
-    metric: "8+ RAILS",
-    description:
-      "Integrated Stripe Connect, Payoneer, JazzCash, Easypaisa, SadaPay, NayaPay, Raast IBFT, and wire payouts.",
-    accent: "#F59E0B",
-    icon: SI("stripe", "F59E0B"),
-    backSymbol: "$",
-  },
-  {
-    category: "EXPRESS DELIVERY",
-    metric: "24-HR SHIP",
-    description:
-      "Delivered complete multi-gigabyte website replications and DNS handovers in under 24 hours with 5.0★ feedback.",
-    accent: "#14B8A6",
-    icon: SI("speedtest", "14B8A6"),
-    backSymbol: "24H",
-  },
-  {
-    category: "GLOBAL REACH",
-    metric: "4+ REGIONS",
-    description:
-      "Trusted by founders and enterprises across Canada, the United States, Europe (UK/Greece), and Southeast Asia.",
-    accent: "#60A5FA",
-    icon: SI("cloudflare", "60A5FA"),
-    backSymbol: "🌐",
-  },
-];
+export const BOTTOM_ACHIEVEMENTS: AchievementCardData[] = [];
 
 export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
   {
@@ -487,7 +459,7 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
     dateRange: "2024 – Present",
     duration: "2+ Years",
     mode: "Lahore, PK · Global Remote",
-    accent: "#FFA012",
+    accent: "#E46CE7",
     intro:
       "Leading engineering, product strategy, and client delivery for Reliablz — building custom full-stack web apps, WordPress systems, and technical SEO growth engines.",
     bullets: [
@@ -568,12 +540,12 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
 ];
 
 export const CORE_SKILLS: TechItem[] = [
-  { name: "Full-Stack Architecture", icon: SI("nextdotjs", "FFA012"), color: "#FFA012" },
+  { name: "Full-Stack Architecture", icon: SI("nextdotjs", "E46CE7"), color: "#E46CE7" },
   { name: "WordPress Engineering", icon: SI("wordpress", "3B82F6"), color: "#3B82F6" },
   { name: "Technical SEO & Audits", icon: SI("googlesearchconsole", "22C55E"), color: "#22C55E" },
   { name: "SaaS & Marketplaces", icon: SI("stripe", "A855F7"), color: "#A855F7" },
   { name: "Responsive UI/UX", icon: SI("tailwindcss", "38BDF8"), color: "#38BDF8" },
-  { name: "Performance & CWV", icon: SI("speedtest", "F59E0B"), color: "#F59E0B" },
+  { name: "Performance & CWV", icon: SI("speedtest", "9D25A3"), color: "#9D25A3" },
   { name: "DNS & Email Security", icon: SI("cloudflare", "F38020"), color: "#F38020" },
 ];
 

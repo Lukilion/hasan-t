@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { CircleChevronIcon, CollapsiblePanel } from "./ThinLineDisclosure";
+import { CollapsiblePanel, DropdownIconButton } from "./ThinLineDisclosure";
 
 const QUICK_LINKS = [
   { id: "top", label: "Back to Top" },
@@ -18,7 +18,7 @@ const FOOTER_SOCIALS = [
   {
     label: "GitHub",
     href: "https://github.com/Lukilion",
-    icon: "https://cdn.simpleicons.org/github/FFA012",
+    icon: "https://cdn.simpleicons.org/github/E46CE7",
   },
   {
     label: "Upwork",
@@ -75,23 +75,19 @@ export function Footer() {
                 <div className="creator-name section-title text-xl font-black tracking-wider">
                   HASAN T.
                 </div>
-                <div className="h-[2px] w-24 mt-1 rounded-full bg-gradient-to-r from-[#FFA012] via-[#FFD012] to-transparent" />
-                <button
-                  type="button"
-                  onClick={() => setIsBioOpen((prev) => !prev)}
-                  aria-expanded={isBioOpen}
-                  aria-controls="footer-bio-panel"
-                  aria-label="Toggle footer bio description"
-                  className="group mt-1 inline-flex items-center gap-1.5 text-xs text-[#74767E] dark:text-gray-400 hover:text-[#B45309] dark:hover:text-[#FFD012] cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012]"
-                >
+                <div className="h-[2px] w-24 mt-1 rounded-full bg-gradient-to-r from-[#E46CE7] via-[#9D25A3] to-transparent" />
+                <div className="mt-1 inline-flex items-center gap-1 text-xs text-[#74767E] dark:text-gray-400">
                   <span>Full-Stack Developer &amp; CEO, Reliablz</span>
-                  <CircleChevronIcon
+                  <DropdownIconButton
                     isOpen={isBioOpen}
+                    onClick={() => setIsBioOpen((prev) => !prev)}
+                    controls="footer-bio-panel"
+                    label="Toggle footer bio description"
                     size="xs"
-                    className="text-[#74767E] dark:text-white/50 group-hover:text-[#B45309] dark:group-hover:text-[#FFD012]"
-                    accentColor="#FFA012"
+                    accentColor="#E46CE7"
+                    iconClassName="text-[#74767E] dark:text-white/50 group-hover:text-[#7E1885] dark:group-hover:text-[#E46CE7]"
                   />
-                </button>
+                </div>
               </div>
             </div>
             <CollapsiblePanel id="footer-bio-panel" isOpen={isBioOpen}>
@@ -101,7 +97,7 @@ export function Footer() {
                 Pakistan for businesses worldwide.
               </p>
             </CollapsiblePanel>
-            <p className="text-xs font-mono tracking-widest text-[#B45309] dark:text-[#FFA012]">
+            <p className="text-xs font-mono tracking-widest text-[#7E1885] dark:text-[#E46CE7]">
               Build . Scale . Lead ;
             </p>
           </div>
@@ -117,7 +113,7 @@ export function Footer() {
                   <a
                     href={`#${link.id}`}
                     onClick={(e) => scrollTo(e, link.id)}
-                    className="hover:text-[#B45309] dark:hover:text-[#FFA012] transition cursor-pointer"
+                    className="hover:text-[#7E1885] dark:hover:text-[#E46CE7] transition cursor-pointer"
                   >
                     {link.label}
                   </a>
@@ -143,7 +139,7 @@ export function Footer() {
                       : "noopener noreferrer me"
                   }
                   aria-label={s.label}
-                  className="w-11 h-11 rounded-xl border border-[#E4E5E7] dark:border-white/12 bg-[#F7F7F7] dark:bg-white/[0.04] flex items-center justify-center hover:border-[#C87200]/60 dark:hover:border-[#FFA012]/60 hover:bg-[#FFA012]/10 transition"
+                  className="w-11 h-11 rounded-xl border border-[#E4E5E7] dark:border-white/12 bg-[#F7F7F7] dark:bg-white/[0.04] flex items-center justify-center hover:border-[#9D25A3]/60 dark:hover:border-[#E46CE7]/60 hover:bg-[#9D25A3]/10 transition"
                 >
                   <img
                     src={s.icon}
@@ -162,7 +158,7 @@ export function Footer() {
                 href="https://reliablzz.com"
                 target="_blank"
                 rel="noopener noreferrer me"
-                className="hover:text-[#B45309] dark:hover:text-[#FFA012] transition"
+                className="hover:text-[#7E1885] dark:hover:text-[#E46CE7] transition"
               >
                 reliablzz.com
               </a>
@@ -171,7 +167,7 @@ export function Footer() {
                 href="https://marketplace.reliablzz.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#B45309] dark:hover:text-[#FFA012] transition"
+                className="hover:text-[#7E1885] dark:hover:text-[#E46CE7] transition"
               >
                 marketplace.reliablzz.com
               </a>
@@ -180,7 +176,7 @@ export function Footer() {
                 href="https://tools.reliablzz.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#B45309] dark:hover:text-[#FFA012] transition"
+                className="hover:text-[#7E1885] dark:hover:text-[#E46CE7] transition"
               >
                 tools.reliablzz.com
               </a>
@@ -189,7 +185,7 @@ export function Footer() {
                 href="https://brand.reliablzz.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#B45309] dark:hover:text-[#FFA012] transition"
+                className="hover:text-[#7E1885] dark:hover:text-[#E46CE7] transition"
               >
                 brand.reliablzz.com
               </a>
@@ -204,7 +200,7 @@ export function Footer() {
           </span>
           <span>
             Created by{" "}
-            <span className="text-[#B45309] dark:text-[#FFA012] font-semibold">
+            <span className="text-[#7E1885] dark:text-[#E46CE7] font-semibold">
               Hasan T. · Reliablz
             </span>
           </span>

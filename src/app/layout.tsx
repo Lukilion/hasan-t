@@ -148,7 +148,7 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className="antialiased selection:bg-[#FFA012]/30 selection:text-[#222325] dark:selection:text-white"
+        className="antialiased selection:bg-[#9D25A3]/35 selection:text-[#222325] dark:selection:text-white"
       >
         <ThemeProvider>{children}</ThemeProvider>
       </body>

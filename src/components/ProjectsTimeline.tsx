@@ -15,7 +15,7 @@ import {
 import { PortfolioProject } from "@/data/types";
 import { buildDisclosurePanelId, toggleKeyInSet } from "@/utils/disclosure";
 import { SectionHeading } from "./SectionHeading";
-import { CircleChevronIcon, CollapsiblePanel } from "./ThinLineDisclosure";
+import { CollapsiblePanel, DropdownIconButton } from "./ThinLineDisclosure";
 
 interface ProjectsTimelineProps {
   projects: PortfolioProject[];
@@ -133,30 +133,25 @@ export function ProjectsTimeline({ projects }: ProjectsTimelineProps) {
                                   color: project.accent,
                                 }}
                               >
-                                <button
-                                  type="button"
+                                <span>{project.title}</span>
+                                <DropdownIconButton
+                                  isOpen={isDescOpen}
                                   onClick={() =>
                                     setOpenProjectIds((prev) =>
                                       toggleKeyInSet(prev, project.id)
                                     )
                                   }
-                                  aria-expanded={isDescOpen}
-                                  aria-controls={descPanelId}
-                                  aria-label={`Toggle description for ${project.title}`}
-                                  className="group inline text-left cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012]"
-                                >
-                                  <span>{project.title}</span>
-                                  <CircleChevronIcon
-                                    isOpen={isDescOpen}
-                                    size="sm"
-                                    className="inline-block align-middle ml-2 -mt-0.5 text-[#74767E] dark:text-white/50 group-hover:text-[#222325] dark:group-hover:text-white"
-                                    accentColor={project.accent}
-                                  />
-                                </button>
+                                  controls={descPanelId}
+                                  label={`Toggle description for ${project.title}`}
+                                  size="sm"
+                                  accentColor={project.accent}
+                                  className="align-middle ml-1.5 -mt-0.5"
+                                  iconClassName="text-[#74767E] dark:text-white/50 group-hover:text-[#222325] dark:group-hover:text-white"
+                                />
                               </h3>
                               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs text-[#74767E] dark:text-gray-400 mt-0.5">
                                 <span className="inline-flex items-center gap-1 text-[#222325]/90 dark:text-white/80 font-medium">
-                                  <UserCheck className="w-3.5 h-3.5 text-[#B45309] dark:text-[#FFA012] shrink-0" />
+                                  <UserCheck className="w-3.5 h-3.5 text-[#7E1885] dark:text-[#E46CE7] shrink-0" />
                                   {project.client}
                                 </span>
                                 {project.location && (
@@ -172,8 +167,8 @@ export function ProjectsTimeline({ projects }: ProjectsTimelineProps) {
                           </div>
 
                           {project.rating && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFA012]/12 border border-[#C87200]/35 dark:border-[#FFA012]/35 text-[#9A4E00] dark:text-[#FFD012] text-xs font-bold shrink-0">
-                              <Star className="w-3 h-3 fill-[#C87200] dark:fill-[#FFD012]" />
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#9D25A3]/14 dark:bg-[#9D25A3]/24 border border-[#9D25A3]/35 dark:border-[#E46CE7]/40 text-[#7E1885] dark:text-[#E46CE7] text-xs font-bold shrink-0">
+                              <Star className="w-3 h-3 fill-[#9D25A3] dark:fill-[#E46CE7]" />
                               {project.rating}
                             </span>
                           )}
@@ -213,7 +208,7 @@ export function ProjectsTimeline({ projects }: ProjectsTimelineProps) {
                               href={project.liveUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#52545B] dark:text-gray-300 hover:text-[#B45309] dark:hover:text-[#FFA012] transition min-w-0 truncate"
+                              className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#52545B] dark:text-gray-300 hover:text-[#7E1885] dark:hover:text-[#E46CE7] transition min-w-0 truncate"
                             >
                               <Globe className="w-3 h-3 shrink-0" />
                               <span className="truncate">{project.liveDomain}</span>
@@ -269,7 +264,7 @@ export function ProjectsTimeline({ projects }: ProjectsTimelineProps) {
                       {/* Exact Date Range & Duration */}
                       <div className="flex flex-wrap items-center gap-3 text-xs text-[#62646A] dark:text-gray-400">
                         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F7F7] dark:bg-white/[0.04] border border-[#E4E5E7] dark:border-white/10">
-                          <Calendar className="w-3.5 h-3.5 text-[#B45309] dark:text-[#FFA012]" />
+                          <Calendar className="w-3.5 h-3.5 text-[#7E1885] dark:text-[#E46CE7]" />
                           {project.dateRange}
                         </span>
                         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F7F7] dark:bg-white/[0.04] border border-[#E4E5E7] dark:border-white/10">
@@ -295,7 +290,7 @@ export function ProjectsTimeline({ projects }: ProjectsTimelineProps) {
                                   href={res.href}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-[#222325] dark:text-gray-200 bg-[#F7F7F7] dark:bg-white/[0.05] border border-[#E4E5E7] dark:border-white/12 hover:border-[#C87200]/60 dark:hover:border-[#FFA012]/60 hover:text-[#B45309] dark:hover:text-[#FFA012] transition"
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-[#222325] dark:text-gray-200 bg-[#F7F7F7] dark:bg-white/[0.05] border border-[#E4E5E7] dark:border-white/12 hover:border-[#9D25A3]/60 dark:hover:border-[#E46CE7]/60 hover:text-[#7E1885] dark:hover:text-[#E46CE7] transition"
                                 >
                                   <img
                                     src={res.icon}
@@ -370,7 +365,7 @@ export function ProjectsTimeline({ projects }: ProjectsTimelineProps) {
             <button
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="inline-flex items-center gap-2 px-7 py-3 rounded-xl border border-[#C87200]/45 dark:border-[#FFA012]/45 bg-[#FFA012]/10 text-[#9A4E00] dark:text-[#FFD012] font-semibold text-sm tracking-wide hover:bg-[#FFA012]/20 hover:shadow-[0_0_24px_rgba(255,160,18,0.2)] transition cursor-pointer"
+              className="brand-gradient-fill inline-flex items-center gap-2 px-7 py-3 rounded-xl border border-[#E46CE7]/45 text-white font-semibold text-sm tracking-wide shadow-[0_6px_22px_rgba(157,37,163,0.3)] hover:brightness-110 hover:shadow-[0_8px_28px_rgba(228,108,231,0.4)] transition cursor-pointer"
             >
               {showAll ? (
                 <>
@@ -388,7 +383,7 @@ export function ProjectsTimeline({ projects }: ProjectsTimelineProps) {
                 href="https://github.com/Lukilion"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs text-[#74767E] dark:text-gray-400 hover:text-[#B45309] dark:hover:text-[#FFA012] transition"
+                className="inline-flex items-center gap-1.5 text-xs text-[#74767E] dark:text-gray-400 hover:text-[#7E1885] dark:hover:text-[#E46CE7] transition"
               >
                 Explore all repositories on GitHub <ExternalLink className="w-3.5 h-3.5" />
               </a>

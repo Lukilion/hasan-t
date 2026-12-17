@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { AchievementCardData } from "@/data/types";
 import { buildDisclosurePanelId } from "@/utils/disclosure";
 import { SectionHeading } from "./SectionHeading";
-import { CircleChevronIcon, CollapsiblePanel } from "./ThinLineDisclosure";
+import { CollapsiblePanel, DropdownIconButton } from "./ThinLineDisclosure";
 
 function FlipAchievementCard({
   item,
@@ -69,14 +69,7 @@ function FlipAchievementCard({
           </div>
 
           <div className="mt-3">
-            <button
-              type="button"
-              onClick={() => setIsOpen((prev) => !prev)}
-              aria-expanded={isOpen}
-              aria-controls={panelId}
-              aria-label={`Toggle description for ${item.category}`}
-              className="group w-full flex items-center justify-between gap-3 text-left cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012]"
-            >
+            <div className="w-full flex items-center justify-between gap-3">
               <span
                 className="section-title text-3xl sm:text-4xl font-black tracking-wide"
                 style={{
@@ -85,13 +78,16 @@ function FlipAchievementCard({
               >
                 {item.metric}
               </span>
-              <CircleChevronIcon
+              <DropdownIconButton
                 isOpen={isOpen}
+                onClick={() => setIsOpen((prev) => !prev)}
+                controls={panelId}
+                label={`Toggle description for ${item.category}`}
                 size="sm"
-                className="text-[#74767E] dark:text-white/50 group-hover:text-[#222325] dark:group-hover:text-white"
                 accentColor={item.accent}
+                iconClassName="text-[#74767E] dark:text-white/50 group-hover:text-[#222325] dark:group-hover:text-white"
               />
-            </button>
+            </div>
 
             <CollapsiblePanel id={panelId} isOpen={isOpen}>
               <p className="pt-3 mt-3 border-t border-[#E4E5E7] dark:border-white/10 text-xs sm:text-sm text-[#52545B] dark:text-gray-300 leading-relaxed">
@@ -134,10 +130,10 @@ function FlipAchievementCard({
 
 export function AchievementsBento({
   topCards,
-  bottomCards,
+  bottomCards = [],
 }: {
   topCards: AchievementCardData[];
-  bottomCards: AchievementCardData[];
+  bottomCards?: AchievementCardData[];
 }) {
   return (
     <section
@@ -152,29 +148,31 @@ export function AchievementsBento({
         />
 
         <div className="flex flex-col gap-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {topCards.map((card, i) => (
               <FlipAchievementCard
                 key={card.category}
                 item={card}
-                delayMs={(i % 4) * 90}
+                delayMs={(i % 3) * 90}
               />
             ))}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {bottomCards.map((card, i) => (
-              <div
-                key={card.category}
-                className={i === 2 ? "sm:col-span-2 lg:col-span-1" : ""}
-              >
-                <FlipAchievementCard
-                  item={card}
-                  delayMs={i * 100}
-                />
-              </div>
-            ))}
-          </div>
+          {bottomCards.length > 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {bottomCards.map((card, i) => (
+                <div
+                  key={card.category}
+                  className={i === 2 ? "sm:col-span-2 lg:col-span-1" : ""}
+                >
+                  <FlipAchievementCard
+                    item={card}
+                    delayMs={i * 100}
+                  />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>
