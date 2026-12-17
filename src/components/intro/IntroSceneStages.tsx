@@ -4,10 +4,10 @@ import React from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowUp,
   Check,
   ExternalLink,
   Mail,
-  RotateCcw,
 } from "lucide-react";
 import {
   FINALE_LINKS,
@@ -28,15 +28,11 @@ import {
 interface IntroSceneStagesProps {
   sceneId: IntroSceneId;
   sceneProgress: number;
-  selectedReviewIndex: number | null;
   onSelectReview: (idx: number) => void;
-  selectedServiceIndex: number | null;
   onSelectService: (idx: number) => void;
-  selectedPackageIndex: number | null;
   onSelectPackage: (idx: number) => void;
-  selectedSkillPairIndex: number | null;
   onSelectSkillPair: (idx: number) => void;
-  onReplay: () => void;
+  onBackToTop: () => void;
 }
 
 function FourPointStar({ className = "w-4 h-4" }: { className?: string }) {
@@ -55,20 +51,16 @@ function FourPointStar({ className = "w-4 h-4" }: { className?: string }) {
 export function IntroSceneStages({
   sceneId,
   sceneProgress,
-  selectedReviewIndex,
   onSelectReview,
-  selectedServiceIndex,
   onSelectService,
-  selectedPackageIndex,
   onSelectPackage,
-  selectedSkillPairIndex,
   onSelectSkillPair,
-  onReplay,
+  onBackToTop,
 }: IntroSceneStagesProps) {
   const p = Math.max(0, Math.min(1, sceneProgress));
 
   /* =========================================================================
-     SCENE 1 — Opening Orbit & Rapid Depth-of-Field Profile List (00:00–00:02.8)
+     SCENE 1 — Scroll-Driven Depth-of-Field Profile List
      ========================================================================= */
   if (sceneId === "profile-scroll") {
     const activeFloat = p * (PROFILE_SCROLL_ITEMS.length - 1);
@@ -79,7 +71,7 @@ export function IntroSceneStages({
         data-scene="profile-scroll"
         className="relative z-10 w-full max-w-2xl mx-auto px-6 flex flex-col items-center justify-center text-center select-none"
       >
-        <p className="text-xs sm:text-sm tracking-[0.26em] uppercase text-[#FFD012] mb-5 font-semibold drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
+        <p className="text-xs sm:text-sm tracking-[0.26em] uppercase text-[#FFD012] mb-5 font-semibold drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
           Welcome to my interactive introduction
         </p>
 
@@ -87,23 +79,27 @@ export function IntroSceneStages({
           className="relative w-full h-[270px] sm:h-[320px] overflow-hidden flex items-center justify-center"
           style={{
             maskImage:
-              "linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%)",
+              "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
             WebkitMaskImage:
-              "linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%)",
+              "linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)",
           }}
         >
           <div
-            className="flex flex-col items-start transition-transform duration-75 ease-out"
+            className="flex flex-col items-start transition-transform duration-100 ease-out"
             style={{
               transform: `translateY(${(3.5 - activeFloat) * 56}px)`,
             }}
           >
             {PROFILE_SCROLL_ITEMS.map((item, idx) => {
               const dist = Math.abs(idx - activeFloat);
-              const blurPx = Number(Math.min(5.5, dist * 1.55).toFixed(2));
-              const opacity = Number(Math.max(0.24, 1 - dist * 0.24).toFixed(2));
-              const scale = Number(Math.max(0.88, 1 - dist * 0.04).toFixed(3));
               const isFocus = idx === activeIdx;
+              const blurPx = isFocus
+                ? 0
+                : Number(Math.min(3.5, dist * 1.15).toFixed(2));
+              const opacity = isFocus
+                ? 1
+                : Number(Math.max(0.34, 1 - dist * 0.22).toFixed(2));
+              const scale = Number(Math.max(0.9, 1 - dist * 0.035).toFixed(3));
               const accent =
                 PROFILE_SCROLL_ACCENTS[idx % PROFILE_SCROLL_ACCENTS.length];
 
@@ -112,16 +108,16 @@ export function IntroSceneStages({
                   key={item}
                   className="h-[56px] flex items-center justify-start whitespace-nowrap"
                   style={{
-                    filter: `blur(${blurPx}px)`,
+                    filter: blurPx > 0 ? `blur(${blurPx}px)` : "none",
                     opacity,
                     transform: `scale(${scale})`,
                     transformOrigin: "left center",
                   }}
                 >
                   <span
-                    className="text-3xl sm:text-5xl font-semibold tracking-tight transition-colors duration-100 drop-shadow-[0_4px_18px_rgba(0,0,0,0.5)]"
+                    className="text-3xl sm:text-5xl font-semibold tracking-tight transition-colors duration-150 drop-shadow-[0_4px_18px_rgba(0,0,0,0.6)]"
                     style={{
-                      color: isFocus ? accent : "rgba(255,255,255,0.82)",
+                      color: isFocus ? accent : "rgba(255,255,255,0.85)",
                     }}
                   >
                     {item}
@@ -136,64 +132,65 @@ export function IntroSceneStages({
   }
 
   /* =========================================================================
-     SCENE 2 — Snappy Identity Reveal: Hasan T. (00:02.8–00:05.6)
+     SCENE 2 — Readable Scroll-Driven Identity Reveal: Hasan T.
      ========================================================================= */
   if (sceneId === "identity") {
-    const enter = Math.min(1, p * 6.5);
-    const titleBlur = Number(((1 - enter) * 10).toFixed(2));
-    const titleScale = Number((0.92 + enter * 0.08).toFixed(3));
+    // Reaches 100% crispness within first 14% of scroll so visitors read effortlessly
+    const enter = Math.min(1, p * 7.2);
+    const titleBlur = enter >= 0.98 ? 0 : Number(((1 - enter) * 6).toFixed(2));
+    const driftY = Number(((0.5 - p) * 18).toFixed(1));
 
     return (
       <div
         data-scene="identity"
         className="relative z-10 w-full max-w-5xl mx-auto px-6 flex flex-col items-center justify-center text-center"
       >
-        {/* Soft optical depth-of-field background typography */}
+        {/* Subtle scroll-parallax background typography */}
         <div
           aria-hidden="true"
           className="pointer-events-none select-none flex flex-col items-center justify-center absolute inset-0"
         >
           <span
-            className="text-4xl sm:text-7xl md:text-8xl font-semibold tracking-tight text-white/32 -translate-y-16 sm:-translate-y-24 transition-transform duration-150"
+            className="text-4xl sm:text-7xl md:text-8xl font-semibold tracking-tight text-white/28"
             style={{
-              filter: "blur(4.5px)",
-              transform: `translateY(${(-78 + p * 22).toFixed(1)}px)`,
+              filter: "blur(4px)",
+              transform: `translateY(${(-84 + p * 34).toFixed(1)}px)`,
             }}
           >
             {IDENTITY_DATA.country}
           </span>
           <span
-            className="text-2xl sm:text-5xl md:text-6xl font-medium tracking-tight text-white/24 translate-y-16 sm:translate-y-24 whitespace-nowrap"
+            className="text-2xl sm:text-5xl md:text-6xl font-medium tracking-tight text-white/22 whitespace-nowrap"
             style={{
-              filter: "blur(5.5px)",
-              transform: `translateY(${(74 - p * 20).toFixed(1)}px)`,
+              filter: "blur(4.5px)",
+              transform: `translateY(${(82 - p * 32).toFixed(1)}px)`,
             }}
           >
             {IDENTITY_DATA.backgroundKeywordsBottom}
           </span>
         </div>
 
-        {/* Crisp foreground hero name in landing page gold/multicolor palette */}
+        {/* Crisp foreground hero name */}
         <div
           className="relative z-10 flex flex-col items-center gap-3.5"
           style={{
-            filter: `blur(${titleBlur}px)`,
-            transform: `scale(${titleScale})`,
+            filter: titleBlur > 0 ? `blur(${titleBlur}px)` : "none",
+            transform: `translateY(${driftY}px)`,
             opacity: enter,
           }}
         >
-          <p className="text-xs sm:text-sm font-semibold tracking-[0.24em] uppercase text-[#FFD012] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
+          <p className="text-xs sm:text-sm font-semibold tracking-[0.24em] uppercase text-[#FFD012] drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
             Hi, I&apos;m {IDENTITY_DATA.fullName}
           </p>
-          <h1 className="text-6xl sm:text-8xl md:text-[7.2rem] font-extrabold tracking-[-0.02em] leading-none text-[#FFA012] drop-shadow-[0_8px_36px_rgba(0,0,0,0.65)]">
+          <h1 className="text-6xl sm:text-8xl md:text-[7.2rem] font-extrabold tracking-[-0.02em] leading-none text-[#FFA012] drop-shadow-[0_8px_36px_rgba(0,0,0,0.7)]">
             {IDENTITY_DATA.displayName}
           </h1>
-          <p className="text-base sm:text-xl md:text-2xl font-semibold text-white max-w-xl text-balance drop-shadow-[0_2px_14px_rgba(0,0,0,0.55)]">
+          <p className="text-base sm:text-xl md:text-2xl font-semibold text-white max-w-xl text-balance drop-shadow-[0_2px_14px_rgba(0,0,0,0.65)]">
             Full-Stack Developer &amp;{" "}
             <span className="text-[#FFD012]">CEO, Reliablz</span>
           </p>
-          <p className="text-xs sm:text-sm font-medium tracking-wide flex flex-wrap items-center justify-center gap-x-2 gap-y-1 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
-            <span className="text-white/90">{IDENTITY_DATA.city}</span>
+          <p className="text-xs sm:text-sm font-medium tracking-wide flex flex-wrap items-center justify-center gap-x-2 gap-y-1 drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
+            <span className="text-white/95">{IDENTITY_DATA.city}</span>
             <span className="text-white/40" aria-hidden="true">
               ·
             </span>
@@ -213,23 +210,23 @@ export function IntroSceneStages({
   }
 
   /* =========================================================================
-     SCENE 3 — Fast Skills Intro Sweep (00:05.6–00:07.6)
+     SCENE 3 — Readable Scroll-Driven Skills Intro Sweep
      ========================================================================= */
   if (sceneId === "skills-intro") {
-    const enter = Math.min(1, p * 5.8);
-    const blur = Number(((1 - enter) * 12).toFixed(2));
-    const slideX = Number(((1 - enter) * 26).toFixed(1));
+    const enter = Math.min(1, p * 7);
+    const blur = enter >= 0.98 ? 0 : Number(((1 - enter) * 6).toFixed(2));
+    const slideY = Number(((0.5 - p) * 16).toFixed(1));
 
     return (
       <div
         data-scene="skills-intro"
         className="relative z-10 w-full max-w-4xl mx-auto px-6 flex flex-col items-center justify-center text-center"
+        style={{ transform: `translateY(${slideY}px)` }}
       >
         <h2
-          className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-[-0.025em] text-white text-balance drop-shadow-[0_10px_34px_rgba(0,0,0,0.5)]"
+          className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-[-0.025em] text-white text-balance drop-shadow-[0_10px_34px_rgba(0,0,0,0.55)]"
           style={{
-            filter: `blur(${blur}px)`,
-            transform: `translateX(${slideX}px)`,
+            filter: blur > 0 ? `blur(${blur}px)` : "none",
             opacity: enter,
           }}
         >
@@ -239,8 +236,8 @@ export function IntroSceneStages({
           </span>
         </h2>
         <p
-          className="mt-4 text-sm sm:text-lg font-medium text-white/90 max-w-xl text-balance drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]"
-          style={{ opacity: Math.min(1, Math.max(0, (p - 0.08) * 5.2)) }}
+          className="mt-4 text-sm sm:text-lg font-medium text-white/95 max-w-xl text-balance drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]"
+          style={{ opacity: Math.min(1, Math.max(0.25, enter)) }}
         >
           {SKILLS_INTRO_COPY.subline}
         </p>
@@ -249,19 +246,16 @@ export function IntroSceneStages({
   }
 
   /* =========================================================================
-     SCENE 4 — Parabolic Light-Funnel Skills Showcase (00:07.6–00:12.1)
+     SCENE 4 — Parabolic Light-Funnel Skills Showcase (3 Scroll Stops)
      ========================================================================= */
   if (sceneId === "skills-funnel") {
-    const activePairIdx =
-      selectedSkillPairIndex !== null
-        ? selectedSkillPairIndex
-        : getActiveItemIndex(p, SKILL_PAIRS.length);
+    const activePairIdx = getActiveItemIndex(p, SKILL_PAIRS.length);
     const pair = SKILL_PAIRS[activePairIdx] ?? SKILL_PAIRS[0];
 
     return (
       <div
         data-scene="skills-funnel"
-        className="relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-10 h-full max-h-[560px] flex flex-col items-center justify-between gap-6"
+        className="relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-10 h-full max-h-[540px] flex flex-col items-center justify-between gap-6"
       >
         <p className="text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase text-[#FFD012] drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">
           My Core Specialties
@@ -274,42 +268,42 @@ export function IntroSceneStages({
         >
           <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
             <span
-              className="text-xs font-semibold tracking-[0.2em] uppercase mb-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]"
+              className="text-xs font-semibold tracking-[0.2em] uppercase mb-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)]"
               style={{ color: pair.leftAccent }}
             >
               0{activePairIdx * 2 + 1} · Specialty
             </span>
             <h3
-              className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight drop-shadow-[0_6px_24px_rgba(0,0,0,0.7)]"
+              className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight drop-shadow-[0_6px_24px_rgba(0,0,0,0.75)]"
               style={{ color: pair.leftAccent }}
             >
               {pair.left}
             </h3>
-            <p className="mt-2 text-sm sm:text-base font-medium text-white/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
+            <p className="mt-2 text-sm sm:text-base font-medium text-white/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
               {pair.leftSub}
             </p>
           </div>
 
           <div className="flex flex-col items-center sm:items-end text-center sm:text-right">
             <span
-              className="text-xs font-semibold tracking-[0.2em] uppercase mb-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]"
+              className="text-xs font-semibold tracking-[0.2em] uppercase mb-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)]"
               style={{ color: pair.rightAccent }}
             >
               0{activePairIdx * 2 + 2} · Specialty
             </span>
             <h3
-              className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight drop-shadow-[0_6px_24px_rgba(0,0,0,0.7)]"
+              className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight drop-shadow-[0_6px_24px_rgba(0,0,0,0.75)]"
               style={{ color: pair.rightAccent }}
             >
               {pair.right}
             </h3>
-            <p className="mt-2 text-sm sm:text-base font-medium text-white/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
+            <p className="mt-2 text-sm sm:text-base font-medium text-white/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
               {pair.rightSub}
             </p>
           </div>
         </div>
 
-        {/* Interactive pair selector styled in landing-page obsidian + multicolor */}
+        {/* Interactive pair selector — smooth-scrolls to the chosen pair */}
         <div
           role="tablist"
           aria-label="Core skill sets"
@@ -348,40 +342,42 @@ export function IntroSceneStages({
   }
 
   /* =========================================================================
-     SCENE 5 — Rave Reviews Intro + Multicolor Obsidian Review Ribbon
+     SCENE 5 — Rave Reviews Intro + 4 Readable Scroll-Driven Testimonial Stops
      ========================================================================= */
   if (sceneId === "reviews-showcase") {
-    const showIntroCard = p < 0.2 && selectedReviewIndex === null;
+    const showIntroCard = p < 0.16;
 
     if (showIntroCard) {
-      const enter = Math.min(1, p / 0.08);
+      const enter = Math.min(1, p / 0.06);
       return (
         <div
           data-scene="reviews-intro"
           className="relative z-10 w-full max-w-4xl mx-auto px-6 flex flex-col items-center justify-center text-center"
         >
           <h2
-            className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-[-0.025em] text-white text-balance drop-shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
+            className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-[-0.025em] text-white text-balance drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
             style={{
               opacity: enter,
-              transform: `scale(${(0.94 + enter * 0.06).toFixed(3)})`,
+              transform: `scale(${(0.96 + enter * 0.04).toFixed(3)})`,
             }}
           >
             And <span className="text-[#FFD012]">rave</span> client{" "}
             <span className="text-[#4ADE80]">reviews!</span>
           </h2>
-          <p className="mt-4 text-sm sm:text-base font-medium text-white/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]">
-            {REVIEWS_INTRO_HEADLINE ? "5.0 average across 113+ completed Upwork & Fiverr deliveries" : ""}
+          <p className="mt-4 text-sm sm:text-base font-medium text-white/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
+            {REVIEWS_INTRO_HEADLINE
+              ? "5.0 average across 113+ completed Upwork & Fiverr deliveries"
+              : ""}
           </p>
         </div>
       );
     }
 
-    const reviewPhase = Math.max(0, (p - 0.2) / 0.8);
-    const activeReviewIdx =
-      selectedReviewIndex !== null
-        ? selectedReviewIndex
-        : getActiveItemIndex(reviewPhase, INTRO_REVIEWS.length);
+    const reviewPhase = Math.max(0, (p - 0.16) / 0.84);
+    const activeReviewIdx = getActiveItemIndex(
+      reviewPhase,
+      INTRO_REVIEWS.length
+    );
     const review = INTRO_REVIEWS[activeReviewIdx] ?? INTRO_REVIEWS[0];
 
     return (
@@ -393,7 +389,7 @@ export function IntroSceneStages({
           Verified Client Feedback
         </p>
 
-        {/* Wide pill review card with landing-page multicolor border & obsidian interior */}
+        {/* Wide pill review card with landing-page multicolor border & crisp obsidian interior */}
         <div
           key={review.client}
           className="intro-snap-in w-full rounded-[44px] sm:rounded-[64px] p-[2px] shadow-[0_24px_70px_rgba(0,0,0,0.6)]"
@@ -402,9 +398,9 @@ export function IntroSceneStages({
           }}
         >
           <div
-            className="w-full rounded-[42px] sm:rounded-[62px] px-6 sm:px-12 py-7 sm:py-10 flex flex-col items-center text-center gap-5 bg-[#0b0b12]/92"
+            className="w-full rounded-[42px] sm:rounded-[62px] px-6 sm:px-12 py-7 sm:py-10 flex flex-col items-center text-center gap-5 bg-[#0b0b12]/94"
             style={{
-              backdropFilter: "blur(16px)",
+              backdropFilter: "blur(14px)",
             }}
           >
             {/* Quote spotlight */}
@@ -426,7 +422,10 @@ export function IntroSceneStages({
                 className="flex items-center gap-2 text-[#FFD012]"
               >
                 {Array.from({ length: review.rating }).map((_, starIdx) => (
-                  <FourPointStar key={starIdx} className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <FourPointStar
+                    key={starIdx}
+                    className="w-4 h-4 sm:w-5 sm:h-5"
+                  />
                 ))}
               </div>
 
@@ -435,13 +434,11 @@ export function IntroSceneStages({
               </span>
             </div>
 
-            <p className="text-xs sm:text-sm text-white/70">
-              {review.project}
-            </p>
+            <p className="text-xs sm:text-sm text-white/75">{review.project}</p>
           </div>
         </div>
 
-        {/* Interactive multicolor review switcher */}
+        {/* Interactive multicolor review switcher — smooth-scrolls to chosen review */}
         <div
           role="tablist"
           aria-label="Client testimonials"
@@ -480,13 +477,13 @@ export function IntroSceneStages({
   }
 
   /* =========================================================================
-     SCENE 6 — Kinetic Color-Block Services Deck (Landing-Page Multicolor)
+     SCENE 6 — Kinetic Services Intro + 3 Readable Scroll-Driven Service Decks
      ========================================================================= */
   if (sceneId === "services-deck") {
-    const showServicesIntro = p < 0.22 && selectedServiceIndex === null;
+    const showServicesIntro = p < 0.18;
 
     if (showServicesIntro) {
-      const slide = Math.min(1, p / 0.09);
+      const slide = Math.min(1, p / 0.07);
       return (
         <div
           data-scene="services-intro"
@@ -498,7 +495,7 @@ export function IntroSceneStages({
               <div
                 className="w-20 h-20 sm:w-28 sm:h-28 overflow-hidden rounded-xl shadow-2xl border-2 border-[#FFA012]/65 bg-[#0b0b12]"
                 style={{
-                  transform: `translateX(${((1 - slide) * -32).toFixed(1)}px)`,
+                  transform: `translateX(${((1 - slide) * -28).toFixed(1)}px)`,
                   opacity: slide,
                 }}
               >
@@ -518,9 +515,9 @@ export function IntroSceneStages({
                   aria-hidden="true"
                 />
                 <div
-                  className="px-4 sm:px-6 py-2 rounded-lg bg-[#0b0b12]/90 border border-[#FFA012]/60 text-[#FFD012] text-3xl sm:text-5xl font-bold tracking-tight shadow-lg"
+                  className="px-4 sm:px-6 py-2 rounded-lg bg-[#0b0b12]/92 border border-[#FFA012]/60 text-[#FFD012] text-3xl sm:text-5xl font-bold tracking-tight shadow-lg"
                   style={{
-                    transform: `translateX(${((1 - slide) * 34).toFixed(1)}px)`,
+                    transform: `translateX(${((1 - slide) * 28).toFixed(1)}px)`,
                   }}
                 >
                   {SERVICES_INTRO_LINES[0]}
@@ -531,7 +528,7 @@ export function IntroSceneStages({
                 <div
                   className="px-4 sm:px-6 py-2 rounded-lg bg-gradient-to-r from-[#3B82F6] to-[#A855F7] text-white text-3xl sm:text-5xl font-bold tracking-tight shadow-lg"
                   style={{
-                    transform: `translateX(${((1 - slide) * -26).toFixed(1)}px)`,
+                    transform: `translateX(${((1 - slide) * -22).toFixed(1)}px)`,
                   }}
                 >
                   {SERVICES_INTRO_LINES[1]}
@@ -550,11 +547,11 @@ export function IntroSceneStages({
       );
     }
 
-    const deckPhase = Math.max(0, (p - 0.22) / 0.78);
-    const activeServiceIdx =
-      selectedServiceIndex !== null
-        ? selectedServiceIndex
-        : getActiveItemIndex(deckPhase, INTRO_SERVICES.length);
+    const deckPhase = Math.max(0, (p - 0.18) / 0.82);
+    const activeServiceIdx = getActiveItemIndex(
+      deckPhase,
+      INTRO_SERVICES.length
+    );
     const service = INTRO_SERVICES[activeServiceIdx] ?? INTRO_SERVICES[0];
 
     return (
@@ -565,7 +562,7 @@ export function IntroSceneStages({
         {/* Landing-page obsidian card with glowing multicolor accent hairline */}
         <div
           key={service.id}
-          className="intro-snap-in relative w-full grid grid-cols-12 gap-0 shadow-[0_24px_65px_rgba(0,0,0,0.62)] overflow-hidden rounded-2xl bg-[#0b0b12]/94"
+          className="intro-snap-in relative w-full grid grid-cols-12 gap-0 shadow-[0_24px_65px_rgba(0,0,0,0.62)] overflow-hidden rounded-2xl bg-[#0b0b12]/95"
           style={{
             border: `1px solid ${service.accent}55`,
           }}
@@ -636,7 +633,7 @@ export function IntroSceneStages({
               <p className="text-base sm:text-lg font-semibold leading-snug text-white">
                 {service.headline}
               </p>
-              <p className="mt-2.5 text-sm leading-relaxed text-gray-300">
+              <p className="mt-2.5 text-sm leading-relaxed text-gray-200">
                 {service.description}
               </p>
               <a
@@ -682,7 +679,7 @@ export function IntroSceneStages({
           </div>
         </div>
 
-        {/* Interactive multicolor service selector tabs */}
+        {/* Interactive multicolor service selector tabs — smooth-scrolls to chosen service */}
         <div
           role="tablist"
           aria-label="Service tracks"
@@ -721,19 +718,17 @@ export function IntroSceneStages({
   }
 
   /* =========================================================================
-     SCENE 7 — Snappy Staggered Multicolor Engagement Bars
+     SCENE 7 — Readable Staggered Multicolor Engagement Tiers
      ========================================================================= */
   if (sceneId === "packages") {
-    const activePkgIdx =
-      selectedPackageIndex !== null
-        ? selectedPackageIndex
-        : getActiveItemIndex(p, INTRO_PACKAGES.length);
-    const activePkg = INTRO_PACKAGES[activePkgIdx] ?? INTRO_PACKAGES[1];
+    const tierPhase = Math.max(0, (p - 0.12) / 0.88);
+    const activePkgIdx = getActiveItemIndex(tierPhase, INTRO_PACKAGES.length);
+    const activePkg = INTRO_PACKAGES[activePkgIdx] ?? INTRO_PACKAGES[0];
 
     return (
       <div
         data-scene="packages"
-        className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 flex flex-col items-center gap-6"
+        className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 flex flex-col items-center gap-5 sm:gap-6"
       >
         <div className="text-center">
           <p className="text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase text-[#FFD012] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
@@ -750,7 +745,7 @@ export function IntroSceneStages({
             const isSelected = idx === activePkgIdx;
             const staggerEnter = Math.min(
               1,
-              Math.max(0, (p - idx * 0.045) * 8.5)
+              Math.max(0.2, (p - idx * 0.03) * 9)
             );
             const offsetStyle =
               idx === 0
@@ -764,7 +759,7 @@ export function IntroSceneStages({
                 key={pkg.id}
                 type="button"
                 onClick={() => onSelectPackage(idx)}
-                className={`group relative overflow-hidden text-left w-full sm:w-auto ${offsetStyle} rounded-xl px-5 sm:px-7 py-4 sm:py-5 transition-all duration-150 cursor-pointer bg-[#0b0b12]/90 backdrop-blur-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012] ${
+                className={`group relative overflow-hidden text-left w-full sm:w-auto ${offsetStyle} rounded-xl px-5 sm:px-7 py-4 sm:py-5 transition-all duration-150 cursor-pointer bg-[#0b0b12]/92 backdrop-blur-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012] ${
                   isSelected
                     ? "scale-[1.015]"
                     : "opacity-85 hover:opacity-100"
@@ -777,7 +772,7 @@ export function IntroSceneStages({
                     ? `0 16px 45px rgba(0,0,0,0.55), 0 0 24px ${pkg.accent}30`
                     : "0 10px 28px rgba(0,0,0,0.4)",
                   maxWidth: `${pkg.barWidthPercent}%`,
-                  transform: `translateX(${((1 - staggerEnter) * -28).toFixed(
+                  transform: `translateX(${((1 - staggerEnter) * -24).toFixed(
                     1
                   )}px)`,
                 }}
@@ -817,7 +812,7 @@ export function IntroSceneStages({
         {/* Selected tier summary */}
         <div
           key={activePkg.id}
-          className="intro-snap-in w-full max-w-2xl rounded-xl bg-[#0b0b12]/90 backdrop-blur-md px-5 py-4 text-center shadow-[0_14px_38px_rgba(0,0,0,0.5)]"
+          className="intro-snap-in w-full max-w-2xl rounded-xl bg-[#0b0b12]/92 backdrop-blur-md px-5 py-4 text-center shadow-[0_14px_38px_rgba(0,0,0,0.5)]"
           style={{
             border: `1px solid ${activePkg.accent}50`,
           }}
@@ -837,10 +832,10 @@ export function IntroSceneStages({
   }
 
   /* =========================================================================
-     SCENE 8 — Snappy Orbital Finale: "Ready?" -> "Let's Start!" -> Portrait Card
+     SCENE 8 — Orbital Finale: "Ready?" -> "Let's Start!" -> Rock-Solid CTA Card
      ========================================================================= */
-  const showReadyBeat = p < 0.17;
-  const showStartBeat = p >= 0.17 && p < 0.34;
+  const showReadyBeat = p < 0.14;
+  const showStartBeat = p >= 0.14 && p < 0.28;
 
   if (showReadyBeat) {
     return (
@@ -867,7 +862,7 @@ export function IntroSceneStages({
   }
 
   if (showStartBeat) {
-    const beatP = Math.min(1, (p - 0.17) / 0.17);
+    const beatP = Math.min(1, (p - 0.14) / 0.14);
     return (
       <div
         data-scene="finale-start"
@@ -876,7 +871,7 @@ export function IntroSceneStages({
         <span
           className="text-4xl sm:text-7xl font-extrabold tracking-tight text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.55)]"
           style={{
-            transform: `translateX(${((1 - beatP) * 20).toFixed(1)}px)`,
+            transform: `translateX(${((1 - beatP) * 18).toFixed(1)}px)`,
           }}
         >
           Let&apos;s
@@ -884,7 +879,7 @@ export function IntroSceneStages({
         <span
           className="text-4xl sm:text-7xl font-extrabold tracking-tight bg-gradient-to-r from-[#FFD012] via-[#FFA012] to-[#EC4899] bg-clip-text text-transparent drop-shadow-[0_10px_30px_rgba(0,0,0,0.55)]"
           style={{
-            transform: `translateX(${((1 - beatP) * -20).toFixed(1)}px)`,
+            transform: `translateX(${((1 - beatP) * -18).toFixed(1)}px)`,
           }}
         >
           Start!
@@ -893,7 +888,7 @@ export function IntroSceneStages({
     );
   }
 
-  // Final interactive client presentation end-card (0.34..1.0)
+  // Final interactive client presentation end-card (generous 0.28..1.0 scroll plateau)
   return (
     <div
       data-scene="finale-cta"
@@ -926,7 +921,7 @@ export function IntroSceneStages({
           </div>
         </div>
 
-        {/* Right: Clear CTA & direct client actions in landing-page multicolor theme */}
+        {/* Right: Clear CTA & direct client actions */}
         <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center text-center md:text-left">
           <p className="text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase text-[#4ADE80]">
             Ready When You Are
@@ -936,7 +931,10 @@ export function IntroSceneStages({
             <span className="text-[#FFD012]">Reliable.</span>
           </h2>
           <p className="mt-3 text-sm sm:text-base leading-relaxed text-gray-300 text-balance">
-            I&apos;m <strong className="text-white font-semibold">Hasan Tareen (Hasan T.)</strong>{" "}
+            I&apos;m{" "}
+            <strong className="text-white font-semibold">
+              Hasan Tareen (Hasan T.)
+            </strong>{" "}
             — Full-Stack Developer, Technical SEO Architect &amp;{" "}
             <span className="text-[#FFA012] font-medium">CEO of Reliablz</span>.
             Explore my complete portfolio or start your next project directly.
@@ -963,7 +961,7 @@ export function IntroSceneStages({
             </a>
           </div>
 
-          {/* Clean unboxed external profile links + Replay */}
+          {/* Clean unboxed external profile links + Back to Top */}
           <div className="mt-6 pt-5 border-t border-white/12 flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-2.5 text-xs sm:text-sm">
             <a
               href={FINALE_LINKS.upwork}
@@ -990,11 +988,11 @@ export function IntroSceneStages({
             </a>
             <button
               type="button"
-              onClick={onReplay}
+              onClick={onBackToTop}
               className="inline-flex items-center gap-1.5 text-[#FFD012] hover:text-white font-semibold cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFA012] rounded"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              Replay Intro
+              <ArrowUp className="w-3.5 h-3.5" />
+              Back to Top
             </button>
           </div>
         </div>

@@ -17,6 +17,9 @@ import {
   getPrevSceneIndex,
   formatTimecode,
   getActiveItemIndex,
+  getScrollProgress,
+  getSceneAtScrollProgress,
+  getScrollFractionForScene,
 } from "./introTimeline";
 
 test("total duration equals sum of all 8 scene durations with snappy video pacing", () => {
@@ -77,6 +80,33 @@ test("getActiveItemIndex maps progress 0..1 to valid array indices", () => {
   assert.equal(getActiveItemIndex(0.49, 4), 1);
   assert.equal(getActiveItemIndex(0.75, 4), 3);
   assert.equal(getActiveItemIndex(1, 4), 3);
+});
+
+test("scroll progress helpers map scrollY cleanly across all 8 chapters", () => {
+  assert.equal(getScrollProgress(0, 1000), 0);
+  assert.equal(getScrollProgress(500, 1000), 0.5);
+  assert.equal(getScrollProgress(1500, 1000), 1);
+  assert.equal(getScrollProgress(-40, 1000), 0);
+  assert.equal(getScrollProgress(100, 0), 0);
+
+  const first = getSceneAtScrollProgress(0);
+  assert.equal(first.sceneIndex, 0);
+  assert.equal(first.scene.id, "profile-scroll");
+
+  const last = getSceneAtScrollProgress(1);
+  assert.equal(last.sceneIndex, INTRO_SCENES.length - 1);
+  assert.equal(last.scene.id, "finale");
+  assert.equal(last.sceneProgress, 1);
+
+  for (let i = 0; i < INTRO_SCENES.length; i++) {
+    const frac = getScrollFractionForScene(i, 0.5);
+    const resolved = getSceneAtScrollProgress(frac);
+    assert.equal(resolved.sceneIndex, i);
+    assert.ok(
+      resolved.sceneProgress >= 0.45 && resolved.sceneProgress <= 0.55,
+      `Expected scene ${i} midpoint near 0.5, got ${resolved.sceneProgress}`
+    );
+  }
 });
 
 test("personalized copy uses first-person voice instead of second-person 'your' template text", () => {

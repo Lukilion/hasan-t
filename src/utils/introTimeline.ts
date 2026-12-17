@@ -450,3 +450,43 @@ export function getActiveItemIndex(
   const clamped = Math.max(0, Math.min(0.9999, progress));
   return Math.floor(clamped * itemCount);
 }
+
+/** Total scroll track height in viewport heights (1100vh = 1000vh of active scroll travel). */
+export const TOTAL_SCROLL_VH = 1100;
+
+/** Convert scrollY and maxScroll into a safe 0..1 progress ratio. */
+export function getScrollProgress(scrollY: number, maxScroll: number): number {
+  if (!Number.isFinite(scrollY) || !Number.isFinite(maxScroll) || maxScroll <= 0) {
+    return 0;
+  }
+  return Math.max(0, Math.min(1, scrollY / maxScroll));
+}
+
+/** Resolve active scene and local progress directly from 0..1 overall scroll progress. */
+export function getSceneAtScrollProgress(
+  scrollProgress: number,
+  scenes: IntroScene[] = INTRO_SCENES
+): SceneResolution {
+  const safeProgress = Number.isFinite(scrollProgress)
+    ? Math.max(0, Math.min(1, scrollProgress))
+    : 0;
+  const total = getTotalDuration(scenes);
+  return getSceneAtTime(safeProgress * total, scenes);
+}
+
+/** Compute the exact 0..1 overall scroll fraction for a target scene and optional progress within that scene. */
+export function getScrollFractionForScene(
+  index: number,
+  withinSceneProgress = 0,
+  scenes: IntroScene[] = INTRO_SCENES
+): number {
+  const total = getTotalDuration(scenes);
+  if (total <= 0 || scenes.length === 0) return 0;
+  const safeIndex = Math.max(0, Math.min(index, scenes.length - 1));
+  const safeWithin = Number.isFinite(withinSceneProgress)
+    ? Math.max(0, Math.min(0.99, withinSceneProgress))
+    : 0;
+  const start = getSceneStartTime(safeIndex, scenes);
+  const targetTime = start + scenes[safeIndex].duration * safeWithin;
+  return Math.max(0, Math.min(1, Number((targetTime / total).toFixed(6))));
+}

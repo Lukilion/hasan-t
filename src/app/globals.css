@@ -91,7 +91,7 @@ body {
   background-attachment: fixed;
   color: var(--brand-text);
   font-family: var(--font-montserrat), system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
     color 220ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -952,7 +952,21 @@ section[id] {
 }
 
 .intro-snap-in {
-  animation: introSnapIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: introSnapIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes scrollCueFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.scroll-cue-float {
+  animation: scrollCueFloat 1.8s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -960,7 +974,8 @@ section[id] {
   .cube-float-shell,
   .cube-ground-shadow,
   .letter-ring,
-  .intro-snap-in {
+  .intro-snap-in,
+  .scroll-cue-float {
     animation: none;
   }
 }
