@@ -39,6 +39,7 @@ export interface AchievementCardData {
   accent: string;
   icon: string;
   backSymbol: string;
+  image?: string;
 }
 
 export interface ExperienceEntry {

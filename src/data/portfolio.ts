@@ -401,6 +401,7 @@ export const TOP_ACHIEVEMENTS: AchievementCardData[] = [
     accent: "#14A800",
     icon: SI("upwork", "14A800"),
     backSymbol: "U",
+    image: "/images/achievements/upwork-toprated.jpg",
   },
   {
     category: "FIVERR LEVEL 2",
@@ -410,6 +411,7 @@ export const TOP_ACHIEVEMENTS: AchievementCardData[] = [
     accent: "#1DBF73",
     icon: SI("fiverr", "1DBF73"),
     backSymbol: "5★",
+    image: "/images/achievements/fiverr-orders.jpg",
   },
   {
     category: "UPWORK RELIABILITY",
@@ -419,6 +421,7 @@ export const TOP_ACHIEVEMENTS: AchievementCardData[] = [
     accent: "#E46CE7",
     icon: SI("checkmk", "E46CE7"),
     backSymbol: "100",
+    image: "/images/achievements/upwork-jss.jpg",
   },
   {
     category: "TECHNICAL SEO SCALE",
@@ -428,6 +431,7 @@ export const TOP_ACHIEVEMENTS: AchievementCardData[] = [
     accent: "#3B82F6",
     icon: SI("googlesearchconsole", "3B82F6"),
     backSymbol: "SEO",
+    image: "/images/achievements/technical-seo.jpg",
   },
   {
     category: "RELIABLZ ECOSYSTEM",
@@ -437,6 +441,7 @@ export const TOP_ACHIEVEMENTS: AchievementCardData[] = [
     accent: "#A855F7",
     icon: SI("nextdotjs", "A855F7"),
     backSymbol: "43",
+    image: "/images/achievements/reliablz-ecosystem.jpg",
   },
   {
     category: "CLIENT RETENTION",
@@ -446,6 +451,7 @@ export const TOP_ACHIEVEMENTS: AchievementCardData[] = [
     accent: "#EC4899",
     icon: SI("starship", "EC4899"),
     backSymbol: "★",
+    image: "/images/achievements/client-retention.jpg",
   },
 ];
 

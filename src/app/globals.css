@@ -861,6 +861,15 @@ html[data-theme="light"] .timeline-track {
   100% { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
+/* 3D Concave Cylindrical Achievements Carousel */
+.concave-achievement-card {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
 /* Contact & Footer Beams */
 @keyframes footerBeam {
   0% { left: -40%; }
