@@ -540,61 +540,10 @@ export function AchievementsBento({
         </div>
       </div>
 
-      {/* Bottom 6-Item Numbered Achievement Strip (mirrors #01..#04 strip in reference) */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10 mt-5 sm:mt-6">
-        <div
-          role="tablist"
-          aria-label="Select one of 6 verified achievements"
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-4 gap-y-4"
-        >
-          {achievements.map((item, idx) => {
-            const isActive = idx === focusedIndex;
-            const num = String(idx + 1).padStart(2, "0");
-            return (
-              <button
-                key={item.category}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => focusItem(idx, true)}
-                className={`group relative flex flex-col items-center text-center py-2.5 px-2 rounded-xl transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E46CE7] ${
-                  isActive
-                    ? "bg-[#9D25A3]/[0.08] dark:bg-[#E46CE7]/[0.08]"
-                    : "hover:bg-black/[0.03] dark:hover:bg-white/[0.03]"
-                }`}
-              >
-                <span className="font-mono text-xs font-bold tracking-wider tabular-nums text-[#222325] dark:text-white">
-                  <span className="text-[#9D25A3] dark:text-[#E46CE7]">#</span>
-                  {num}
-                </span>
-                <span
-                  className={`mt-1 text-xs sm:text-[13px] font-bold tracking-tight transition-colors ${
-                    isActive
-                      ? "text-[#7E1885] dark:text-[#E46CE7]"
-                      : "text-[#222325] dark:text-white/90 group-hover:text-[#7E1885] dark:group-hover:text-[#E46CE7]"
-                  }`}
-                >
-                  {item.metric}
-                </span>
-                <span className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#74767E] dark:text-white/45 line-clamp-1">
-                  {item.category}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className={`mt-2 h-[2px] rounded-full transition-all duration-300 ${
-                    isActive
-                      ? "w-10 brand-gradient-fill opacity-100"
-                      : "w-0 opacity-0 group-hover:w-6 group-hover:opacity-60 bg-[#9D25A3] dark:bg-[#E46CE7]"
-                  }`}
-                />
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Minimal Thin-Line Collapsible Proof Note for Active Achievement */}
-        {focusedItem && (
-          <div className="max-w-2xl mx-auto mt-5 pt-4 border-t border-[#E4E5E7] dark:border-white/10">
+      {/* Minimal Thin-Line Collapsible Proof Note for Active Achievement */}
+      {focusedItem && (
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 mt-5 sm:mt-6">
+          <div className="pt-4 border-t border-[#E4E5E7] dark:border-white/10">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
                 <span className="font-mono text-xs font-bold text-[#9D25A3] dark:text-[#E46CE7] tabular-nums shrink-0">
@@ -630,8 +579,8 @@ export function AchievementsBento({
               </p>
             </CollapsiblePanel>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </section>
   );
 }
