@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { AchievementCardData } from "@/data/types";
 import {
   buildConcaveSlots,
@@ -11,9 +10,7 @@ import {
   MOBILE_CONCAVE_CONFIG,
   TABLET_CONCAVE_CONFIG,
 } from "@/utils/achievementCarouselMath";
-import { buildDisclosurePanelId } from "@/utils/disclosure";
 import { SectionHeading } from "./SectionHeading";
-import { CollapsiblePanel, DropdownIconButton } from "./ThinLineDisclosure";
 
 type ViewportMode = "desktop" | "tablet" | "mobile";
 
@@ -46,7 +43,6 @@ export function AchievementsBento({
   const [isDragging, setIsDragging] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
-  const [detailsOpen, setDetailsOpen] = useState(false);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   // Refs for buttery 60fps spring/drag physics without redundant re-renders at rest
@@ -152,7 +148,7 @@ export function AchievementsBento({
   const centeredSingle = viewportMode === "mobile";
 
   const focusItem = useCallback(
-    (itemIndex: number, openDetails = false) => {
+    (itemIndex: number) => {
       const nextPos = getTargetPositionForItem(
         targetPosRef.current,
         itemIndex,
@@ -160,9 +156,6 @@ export function AchievementsBento({
         centeredSingle
       );
       animateToPosition(nextPos);
-      if (openDetails) {
-        setDetailsOpen(true);
-      }
     },
     [animateToPosition, centeredSingle, count]
   );
@@ -284,11 +277,6 @@ export function AchievementsBento({
   );
 
   const focusedIndex = getFocusedItemIndex(renderPos, count, centeredSingle);
-  const focusedItem = achievements[focusedIndex] ?? achievements[0];
-  const detailPanelId = buildDisclosurePanelId(
-    "achievement-carousel-detail",
-    focusedItem?.category ?? "overview"
-  );
 
   if (count === 0) return null;
 
@@ -296,62 +284,14 @@ export function AchievementsBento({
     <section
       id="achievements"
       aria-label="Verified Achievements Carousel"
-      className="relative w-full py-12 sm:py-16 overflow-x-clip"
+      className="relative w-full py-10 sm:py-14 overflow-x-clip"
     >
-      {/* Top Heading + Centered Action Pill Row (matches reference silhouette) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10">
         <SectionHeading
           highlight="VERIFIED"
           rest="ACHIEVEMENTS"
           subtitle="Proven client delivery metrics across Upwork, Fiverr, GitHub, and the Reliablz ecosystem."
         />
-
-        <div className="flex items-center justify-center gap-3 -mt-3 mb-6 sm:mb-8">
-          <button
-            type="button"
-            data-carousel-control="true"
-            onClick={() => stepCarousel(-1)}
-            aria-label="Previous achievement"
-            className="w-10 h-10 rounded-full flex items-center justify-center border border-[#DADBDD] dark:border-white/14 bg-white/90 dark:bg-white/[0.04] text-[#222325] dark:text-white/80 hover:border-[#9D25A3]/55 dark:hover:border-[#E46CE7]/55 hover:text-[#7E1885] dark:hover:text-[#E46CE7] transition-all cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E46CE7]"
-          >
-            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-          </button>
-
-          <a
-            href="#projects"
-            className="group inline-flex items-center gap-3 pl-5 pr-1.5 py-1.5 rounded-full border border-[#DADBDD] dark:border-white/14 bg-white/95 dark:bg-white/[0.05] text-xs sm:text-sm font-semibold text-[#222325] dark:text-white shadow-[0_6px_24px_rgba(89,11,103,0.08)] dark:shadow-[0_8px_28px_rgba(0,0,0,0.45)] hover:border-[#9D25A3]/55 dark:hover:border-[#E46CE7]/55 transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E46CE7]"
-          >
-            <span>See Verified Work</span>
-            <span className="w-8 h-8 rounded-full brand-gradient-fill text-white flex items-center justify-center shadow-[0_0_16px_rgba(228,108,231,0.45)] group-hover:scale-105 transition-transform">
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </span>
-          </a>
-
-          <button
-            type="button"
-            data-carousel-control="true"
-            onClick={() => stepCarousel(1)}
-            aria-label="Next achievement"
-            className="w-10 h-10 rounded-full flex items-center justify-center border border-[#DADBDD] dark:border-white/14 bg-white/90 dark:bg-white/[0.04] text-[#222325] dark:text-white/80 hover:border-[#9D25A3]/55 dark:hover:border-[#E46CE7]/55 hover:text-[#7E1885] dark:hover:text-[#E46CE7] transition-all cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E46CE7]"
-          >
-            <ChevronRight className="w-4 h-4" aria-hidden="true" />
-          </button>
-
-          <button
-            type="button"
-            data-carousel-control="true"
-            onClick={() => setIsPaused((prev) => !prev)}
-            aria-label={isPaused ? "Resume carousel motion" : "Pause carousel motion"}
-            aria-pressed={isPaused}
-            className="w-10 h-10 rounded-full flex items-center justify-center border border-[#DADBDD] dark:border-white/14 bg-white/90 dark:bg-white/[0.04] text-[#74767E] dark:text-white/65 hover:border-[#9D25A3]/55 dark:hover:border-[#E46CE7]/55 hover:text-[#7E1885] dark:hover:text-[#E46CE7] transition-all cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E46CE7]"
-          >
-            {isPaused ? (
-              <Play className="w-3.5 h-3.5 ml-0.5" aria-hidden="true" />
-            ) : (
-              <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-            )}
-          </button>
-        </div>
       </div>
 
       {/* Full-Bleed 3D Concave Cylindrical Carousel Stage */}
@@ -370,7 +310,7 @@ export function AchievementsBento({
         onKeyDown={handleKeyDown}
         onMouseEnter={() => setIsHovering(true)}
         onMouseLeave={() => setIsHovering(false)}
-        className={`relative w-full overflow-hidden select-none touch-pan-y outline-none focus-visible:ring-2 focus-visible:ring-[#E46CE7]/60 ${
+        className={`relative -mt-6 sm:-mt-8 w-full overflow-hidden select-none touch-pan-y outline-none focus-visible:ring-2 focus-visible:ring-[#E46CE7]/60 ${
           isDragging ? "cursor-grabbing" : "cursor-grab"
         }`}
         style={{
@@ -418,11 +358,7 @@ export function AchievementsBento({
                 aria-current={isFocused ? "true" : undefined}
                 onClick={() => {
                   if (dragStateRef.current.moved) return;
-                  if (isFocused) {
-                    setDetailsOpen((prev) => !prev);
-                  } else {
-                    focusItem(slot.itemIndex, true);
-                  }
+                  focusItem(slot.itemIndex);
                 }}
                 className="concave-achievement-card group absolute left-1/2 top-1/2 text-left rounded-[26px] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E46CE7]"
                 style={{
@@ -539,48 +475,6 @@ export function AchievementsBento({
           })}
         </div>
       </div>
-
-      {/* Minimal Thin-Line Collapsible Proof Note for Active Achievement */}
-      {focusedItem && (
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 mt-5 sm:mt-6">
-          <div className="pt-4 border-t border-[#E4E5E7] dark:border-white/10">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <span className="font-mono text-xs font-bold text-[#9D25A3] dark:text-[#E46CE7] tabular-nums shrink-0">
-                  #{String(focusedIndex + 1).padStart(2, "0")}
-                </span>
-                <span className="text-xs sm:text-sm font-semibold text-[#222325] dark:text-white truncate">
-                  {focusedItem.category}
-                </span>
-                <span aria-hidden="true" className="text-[#74767E] dark:text-white/30">
-                  ·
-                </span>
-                <span
-                  className="text-xs sm:text-sm font-bold whitespace-nowrap shrink-0"
-                  style={{ color: focusedItem.accent }}
-                >
-                  {focusedItem.metric}
-                </span>
-              </div>
-              <DropdownIconButton
-                isOpen={detailsOpen}
-                onClick={() => setDetailsOpen((prev) => !prev)}
-                controls={detailPanelId}
-                label={`Toggle verified details for ${focusedItem.category}`}
-                size="sm"
-                accentColor="#E46CE7"
-                iconClassName="text-[#74767E] dark:text-white/55 group-hover:text-[#7E1885] dark:group-hover:text-[#E46CE7]"
-              />
-            </div>
-
-            <CollapsiblePanel id={detailPanelId} isOpen={detailsOpen}>
-              <p className="pt-3 text-xs sm:text-sm text-[#52545B] dark:text-gray-300 leading-relaxed">
-                {focusedItem.description}
-              </p>
-            </CollapsiblePanel>
-          </div>
-        </div>
-      )}
     </section>
   );
 }
